@@ -1,0 +1,3579 @@
+{
+"season": 2027,
+"games": [
+{
+"d": "2027-02-20",
+"opp": "fighters",
+"home": true,
+"place": "北谷",
+"time": "13:30",
+"kind": "オープン戦"
+},
+{
+"d": "2027-02-21",
+"opp": "swallows",
+"home": true,
+"place": "北谷",
+"time": "13:30",
+"kind": "オープン戦"
+},
+{
+"d": "2027-02-23",
+"opp": "carp",
+"home": true,
+"place": "北谷",
+"time": "13:30",
+"kind": "オープン戦"
+},
+{
+"d": "2027-02-27",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "14:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-02-28",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "13:30",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-02",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "18:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-03",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "18:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-05",
+"opp": "eagles",
+"home": false,
+"place": "静岡",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-06",
+"opp": "eagles",
+"home": false,
+"place": "静岡",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-07",
+"opp": "eagles",
+"home": false,
+"place": "静岡",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-10",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-12",
+"opp": "marines",
+"home": false,
+"place": "ZOZOマリン",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-13",
+"opp": "marines",
+"home": false,
+"place": "ZOZOマリン",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-14",
+"opp": "marines",
+"home": false,
+"place": "ZOZOマリン",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-16",
+"opp": "buffaloes",
+"home": true,
+"place": "岡崎",
+"time": "13:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-17",
+"opp": "buffaloes",
+"home": true,
+"place": "バンテリンドーム",
+"time": "18:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-19",
+"opp": "eagles",
+"home": true,
+"place": "バンテリンドーム",
+"time": "18:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-20",
+"opp": "eagles",
+"home": true,
+"place": "バンテリンドーム",
+"time": "14:00",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-21",
+"opp": "eagles",
+"home": true,
+"place": "バンテリンドーム",
+"time": "13:30",
+"kind": "オープン戦"
+},
+{
+"d": "2027-03-26",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-03-27",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-03-28",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-03-30",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-03-31",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-01",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-02",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-03",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-04",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-06",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-07",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-10",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-11",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-13",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-14",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-15",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-16",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-17",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-18",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-20",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-21",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-22",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-23",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-24",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-25",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-27",
+"opp": "carp",
+"home": true,
+"place": "岐阜",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-28",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-04-29",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-01",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-02",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-03",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-04",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-05",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-08",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-09",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-11",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-12",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-13",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-14",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-15",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-16",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-18",
+"opp": "swallows",
+"home": true,
+"place": "豊橋",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-19",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-20",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-21",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-22",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-23",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-25",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-26",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-27",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-28",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-29",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-05-30",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-06-01",
+"opp": "hawks",
+"home": false,
+"place": "みずほPayPay",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-02",
+"opp": "hawks",
+"home": false,
+"place": "みずほPayPay",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-03",
+"opp": "hawks",
+"home": false,
+"place": "みずほPayPay",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-04",
+"opp": "buffaloes",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-05",
+"opp": "buffaloes",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-06",
+"opp": "buffaloes",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-08",
+"opp": "eagles",
+"home": false,
+"place": "楽天モバイル",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-09",
+"opp": "eagles",
+"home": false,
+"place": "楽天モバイル",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-10",
+"opp": "eagles",
+"home": false,
+"place": "楽天モバイル",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-11",
+"opp": "lions",
+"home": false,
+"place": "ベルーナドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-12",
+"opp": "lions",
+"home": false,
+"place": "ベルーナドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-13",
+"opp": "lions",
+"home": false,
+"place": "ベルーナドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-15",
+"opp": "marines",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-16",
+"opp": "marines",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-17",
+"opp": "marines",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-18",
+"opp": "fighters",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-19",
+"opp": "fighters",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-20",
+"opp": "fighters",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": "交流戦"
+},
+{
+"d": "2027-06-25",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-06-26",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-06-27",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-06-29",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-06-30",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-01",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-02",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-03",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-04",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-06",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-07",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-08",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-09",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-10",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-11",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-13",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-14",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-15",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-17",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-18",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-19",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-24",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-25",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-27",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-28",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-29",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-30",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-07-31",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-01",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-03",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-04",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-05",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-06",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-07",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-08",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-10",
+"opp": "tigers",
+"home": false,
+"place": "京セラD大阪",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-11",
+"opp": "tigers",
+"home": false,
+"place": "京セラD大阪",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-12",
+"opp": "tigers",
+"home": false,
+"place": "京セラD大阪",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-13",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-14",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-15",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-17",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-18",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-19",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-20",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-21",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-22",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-24",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-25",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-26",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-27",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-28",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-29",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-08-31",
+"opp": "giants",
+"home": false,
+"place": "京セラD大阪",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-01",
+"opp": "giants",
+"home": false,
+"place": "京セラD大阪",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-02",
+"opp": "giants",
+"home": false,
+"place": "倉敷",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-03",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-04",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-05",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-07",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-08",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-10",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-11",
+"opp": "swallows",
+"home": true,
+"place": "",
+"time": "",
+"kind": "",
+"off": "予備日"
+},
+{
+"d": "2027-09-12",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-17",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-18",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-19",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-20",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-22",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-23",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-25",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-09-26",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-10-02",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"time": "",
+"kind": ""
+},
+{
+"d": "2027-10-03",
+"opp": "swallows",
+"home": false,
+"place": "",
+"time": "",
+"kind": "",
+"off": "予備日"
+}
+],
+"moves": [
+{
+"d": "2026-12-16",
+"kind": "トレード",
+"name": "仲地 礼亜",
+"pos": "投手",
+"num": "26",
+"note": "中日 → オリックス",
+"url": "https://npb.jp/announcement/2026/pn_traded.html"
+},
+{
+"d": "2026-12-16",
+"kind": "トレード",
+"name": "佐藤 一磨",
+"pos": "投手",
+"num": "69",
+"note": "オリックス → 中日",
+"url": "https://npb.jp/announcement/2026/pn_traded.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "松木平 優太",
+"pos": "投手",
+"num": "29",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "福 敬登",
+"pos": "投手",
+"num": "34",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "福田 幸之介",
+"pos": "投手",
+"num": "36",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "有馬 惠叶",
+"pos": "投手",
+"num": "64",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "牧野 憲伸",
+"pos": "投手",
+"num": "68",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "三浦 瑞樹",
+"pos": "投手",
+"num": "69",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "宇佐見 真吾",
+"pos": "捕手",
+"num": "39",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "辻本 倫太郎",
+"pos": "内野手",
+"num": "0",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "知野 直人",
+"pos": "内野手",
+"num": "65",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "尾田 剛樹",
+"pos": "外野手",
+"num": "00",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "Ｊ．ボスラー",
+"pos": "外野手",
+"num": "24",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "ブライト 健太",
+"pos": "外野手",
+"num": "42",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "自由契約",
+"name": "川越 誠司",
+"pos": "外野手",
+"num": "44",
+"note": "保留されない選手",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-12-02",
+"kind": "FA",
+"name": "上林 誠知",
+"pos": "外野手",
+"num": "51",
+"note": "中日ドラゴンズ → 阪神タイガース",
+"url": "https://npb.jp/announcement/2026/fa_filed.html"
+},
+{
+"d": "2026-11-23",
+"kind": "自由契約",
+"name": "Ｋ．マラー",
+"pos": "投手",
+"num": "93",
+"note": "ウエイバー不請求",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-11-02",
+"kind": "自由契約",
+"name": "Ａ．アブレウ",
+"pos": "投手",
+"num": "28",
+"note": "ウエイバー不請求",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-11-02",
+"kind": "自由契約",
+"name": "Ｈ．メヒア",
+"pos": "投手",
+"num": "91",
+"note": "ウエイバー不請求",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-11-02",
+"kind": "自由契約",
+"name": "Ｏ．カリステ",
+"pos": "内野手",
+"num": "4",
+"note": "ウエイバー不請求",
+"url": "https://npb.jp/announcement/2026/pn_released.html"
+},
+{
+"d": "2026-10-30",
+"kind": "自由契約",
+"name": "土生 翔太",
+"pos": "投手",
+"num": "205",
+"note": "（育成選手）",
+"url": "https://npb.jp/announcement/2026/pndev_released.html"
+},
+{
+"d": "2026-10-30",
+"kind": "自由契約",
+"name": "梅津 晃大",
+"pos": "投手",
+"num": "211",
+"note": "（育成選手）",
+"url": "https://npb.jp/announcement/2026/pndev_released.html"
+},
+{
+"d": "2026-10-30",
+"kind": "自由契約",
+"name": "森山 暁生",
+"pos": "投手",
+"num": "213",
+"note": "（育成選手）",
+"url": "https://npb.jp/announcement/2026/pndev_released.html"
+},
+{
+"d": "2026-10-30",
+"kind": "自由契約",
+"name": "Ｒ．マルティネス",
+"pos": "投手",
+"num": "219",
+"note": "（育成選手）",
+"url": "https://npb.jp/announcement/2026/pndev_released.html"
+},
+{
+"d": "2026-10-30",
+"kind": "自由契約",
+"name": "山浅 龍之介",
+"pos": "捕手",
+"num": "206",
+"note": "（育成選手）",
+"url": "https://npb.jp/announcement/2026/pndev_released.html"
+},
+{
+"d": "2026-10-30",
+"kind": "自由契約",
+"name": "津田 啓史",
+"pos": "内野手",
+"num": "207",
+"note": "（育成選手）",
+"url": "https://npb.jp/announcement/2026/pndev_released.html"
+},
+{
+"d": "2026-10-30",
+"kind": "自由契約",
+"name": "川上 理偉",
+"pos": "内野手",
+"num": "218",
+"note": "（育成選手）",
+"url": "https://npb.jp/announcement/2026/pndev_released.html"
+},
+{
+"d": "2026-10-01",
+"kind": "出場選手登録",
+"name": "大野 雄大",
+"pos": "投手",
+"num": "22",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_1001.html"
+},
+{
+"d": "2026-10-01",
+"kind": "出場選手登録",
+"name": "田中 幹也",
+"pos": "内野手",
+"num": "2",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_1001.html"
+},
+{
+"d": "2026-09-27",
+"kind": "登録抹消",
+"name": "土田 龍空",
+"pos": "内野手",
+"num": "45",
+"note": "10月7日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0927.html"
+},
+{
+"d": "2026-09-26",
+"kind": "出場選手登録",
+"name": "涌井 秀章",
+"pos": "投手",
+"num": "20",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-26",
+"kind": "出場選手登録",
+"name": "味谷 大誠",
+"pos": "捕手",
+"num": "43",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-26",
+"kind": "出場選手登録",
+"name": "森 駿太",
+"pos": "内野手",
+"num": "31",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-26",
+"kind": "出場選手登録",
+"name": "川越 誠司",
+"pos": "外野手",
+"num": "44",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-26",
+"kind": "登録抹消",
+"name": "仲地 礼亜",
+"pos": "投手",
+"num": "26",
+"note": "10月6日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-26",
+"kind": "登録抹消",
+"name": "木下 拓哉",
+"pos": "捕手",
+"num": "35",
+"note": "10月6日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-26",
+"kind": "登録抹消",
+"name": "高橋 周平",
+"pos": "内野手",
+"num": "3",
+"note": "10月6日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-26",
+"kind": "登録抹消",
+"name": "上林 誠知",
+"pos": "外野手",
+"num": "51",
+"note": "10月6日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0926.html"
+},
+{
+"d": "2026-09-25",
+"kind": "登録抹消",
+"name": "Ｋ．マラー",
+"pos": "投手",
+"num": "93",
+"note": "10月5日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0925.html"
+},
+{
+"d": "2026-09-23",
+"kind": "出場選手登録",
+"name": "仲地 礼亜",
+"pos": "投手",
+"num": "26",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0923.html"
+},
+{
+"d": "2026-09-21",
+"kind": "登録抹消",
+"name": "大野 雄大",
+"pos": "投手",
+"num": "22",
+"note": "10月1日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0921.html"
+},
+{
+"d": "2026-09-20",
+"kind": "出場選手登録",
+"name": "櫻井 頼之介",
+"pos": "投手",
+"num": "16",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0920.html"
+},
+{
+"d": "2026-09-20",
+"kind": "出場選手登録",
+"name": "宮内 春輝",
+"pos": "投手",
+"num": "53",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0920.html"
+},
+{
+"d": "2026-09-20",
+"kind": "登録抹消",
+"name": "中西 聖輝",
+"pos": "投手",
+"num": "11",
+"note": "9月30日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0920.html"
+},
+{
+"d": "2026-09-20",
+"kind": "登録抹消",
+"name": "Ａ．アブレウ",
+"pos": "投手",
+"num": "28",
+"note": "9月30日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0920.html"
+},
+{
+"d": "2026-09-19",
+"kind": "出場選手登録",
+"name": "中西 聖輝",
+"pos": "投手",
+"num": "11",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0919.html"
+},
+{
+"d": "2026-09-18",
+"kind": "出場選手登録",
+"name": "土田 龍空",
+"pos": "内野手",
+"num": "45",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0918.html"
+},
+{
+"d": "2026-09-18",
+"kind": "出場選手登録",
+"name": "板山 祐太郎",
+"pos": "内野手",
+"num": "63",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0918.html"
+},
+{
+"d": "2026-09-18",
+"kind": "登録抹消",
+"name": "田中 幹也",
+"pos": "内野手",
+"num": "2",
+"note": "9月28日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0918.html"
+},
+{
+"d": "2026-09-16",
+"kind": "登録抹消",
+"name": "柳 裕也",
+"pos": "投手",
+"num": "17",
+"note": "9月26日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0916.html"
+},
+{
+"d": "2026-09-16",
+"kind": "登録抹消",
+"name": "Ｊ．ボスラー",
+"pos": "外野手",
+"num": "24",
+"note": "9月26日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0916.html"
+},
+{
+"d": "2026-09-13",
+"kind": "出場選手登録",
+"name": "近藤 廉",
+"pos": "投手",
+"num": "70",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0913.html"
+},
+{
+"d": "2026-09-13",
+"kind": "登録抹消",
+"name": "涌井 秀章",
+"pos": "投手",
+"num": "20",
+"note": "9月23日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0913.html"
+},
+{
+"d": "2026-09-02",
+"kind": "出場選手登録",
+"name": "高橋 周平",
+"pos": "内野手",
+"num": "3",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0902.html"
+},
+{
+"d": "2026-09-02",
+"kind": "出場選手登録",
+"name": "村松 開人",
+"pos": "内野手",
+"num": "5",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0902.html"
+},
+{
+"d": "2026-09-02",
+"kind": "登録抹消",
+"name": "藤嶋 健人",
+"pos": "投手",
+"num": "54",
+"note": "9月12日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0902.html"
+},
+{
+"d": "2026-09-02",
+"kind": "登録抹消",
+"name": "Ｃ．ロドリゲス",
+"pos": "内野手",
+"num": "95",
+"note": "9月12日から再登録できる",
+"url": "https://npb.jp/announcement/roster/roster_0902.html"
+},
+{
+"d": "2026-09-01",
+"kind": "出場選手登録",
+"name": "杉浦 稔大",
+"pos": "投手",
+"num": "33",
+"note": "",
+"url": "https://npb.jp/announcement/roster/roster_0901.html"
+},
+{
+"d": "2026-07-31",
+"kind": "支配下登録",
+"name": "福元 悠真",
+"pos": "外野手",
+"num": "209→40",
+"note": "育成選手から移行",
+"url": "https://npb.jp/announcement/2026/pn_registered.html"
+},
+{
+"d": "2026-07-16",
+"kind": "支配下登録",
+"name": "宮内 春輝",
+"pos": "投手",
+"num": "201→53",
+"note": "育成選手から移行",
+"url": "https://npb.jp/announcement/2026/pn_registered.html"
+},
+{
+"d": "2026-07-16",
+"kind": "支配下登録",
+"name": "森 博人",
+"pos": "投手",
+"num": "204→62",
+"note": "育成選手から移行",
+"url": "https://npb.jp/announcement/2026/pn_registered.html"
+},
+{
+"d": "2026-04-14",
+"kind": "トレード",
+"name": "杉浦 稔大",
+"pos": "投手",
+"num": "33",
+"note": "北海道日本ハム → 中日",
+"url": "https://npb.jp/announcement/2026/pn_traded.html"
+},
+{
+"d": "2026-03-23",
+"kind": "支配下登録",
+"name": "牧野 憲伸",
+"pos": "投手",
+"num": "201→68",
+"note": "育成選手から移行",
+"url": "https://npb.jp/announcement/2026/pn_registered.html"
+},
+{
+"d": "2026-01-30",
+"kind": "支配下登録",
+"name": "Ａ．アブレウ",
+"pos": "投手",
+"num": "28",
+"note": "",
+"url": "https://npb.jp/announcement/2026/pn_registered.html"
+},
+{
+"d": "2026-01-30",
+"kind": "支配下登録",
+"name": "Ｍ．サノー",
+"pos": "内野手",
+"num": "23",
+"note": "",
+"url": "https://npb.jp/announcement/2026/pn_registered.html"
+}
+],
+"at": 1798342404947,
+"table": {
+"year": 2026,
+"all": [
+[
+1,
+"tigers",
+79,
+62,
+2,
+""
+],
+[
+2,
+"giants",
+76,
+64,
+3,
+"2.5"
+],
+[
+3,
+"baystars",
+71,
+69,
+3,
+"7.5"
+],
+[
+4,
+"carp",
+61,
+78,
+4,
+"17.0"
+],
+[
+5,
+"swallows",
+61,
+80,
+2,
+"18.0"
+],
+[
+6,
+"dragons",
+60,
+81,
+2,
+"19.0"
+]
+],
+"rank": 6,
+"w": 60,
+"l": 81,
+"t": 2,
+"gap": "19.0",
+"vs": [
+[
+"tigers",
+11,
+14,
+0
+],
+[
+"giants",
+10,
+15,
+0
+],
+[
+"baystars",
+8,
+16,
+1
+],
+[
+"carp",
+9,
+16,
+0
+],
+[
+"swallows",
+15,
+9,
+1
+]
+],
+"inter": [
+7,
+11,
+0
+]
+},
+"past": {
+"2026": [
+{
+"d": "2026-03-27",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+5,
+6
+]
+},
+{
+"d": "2026-03-28",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+1,
+2
+]
+},
+{
+"d": "2026-03-29",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+0,
+1
+]
+},
+{
+"d": "2026-03-31",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+5
+]
+},
+{
+"d": "2026-04-01",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+6
+]
+},
+{
+"d": "2026-04-02",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+1
+]
+},
+{
+"d": "2026-04-03",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+1,
+0
+]
+},
+{
+"d": "2026-04-04",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+6,
+11
+]
+},
+{
+"d": "2026-04-05",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+5,
+7
+]
+},
+{
+"d": "2026-04-07",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+3,
+5
+]
+},
+{
+"d": "2026-04-08",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+6,
+4
+]
+},
+{
+"d": "2026-04-10",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+5
+]
+},
+{
+"d": "2026-04-11",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+9
+]
+},
+{
+"d": "2026-04-12",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+0,
+3
+]
+},
+{
+"d": "2026-04-14",
+"opp": "carp",
+"home": true,
+"place": "豊橋",
+"kind": "",
+"score": [
+6,
+2
+]
+},
+{
+"d": "2026-04-15",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+5
+]
+},
+{
+"d": "2026-04-17",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+1,
+2
+]
+},
+{
+"d": "2026-04-18",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-04-19",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+5,
+7
+]
+},
+{
+"d": "2026-04-21",
+"opp": "giants",
+"home": false,
+"place": "長野",
+"kind": "",
+"score": [
+1,
+2
+]
+},
+{
+"d": "2026-04-22",
+"opp": "giants",
+"home": false,
+"place": "前橋",
+"kind": "",
+"score": [
+1,
+5
+]
+},
+{
+"d": "2026-04-24",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+6,
+4
+]
+},
+{
+"d": "2026-04-25",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+2
+]
+},
+{
+"d": "2026-04-26",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+0
+]
+},
+{
+"d": "2026-04-28",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+0
+]
+},
+{
+"d": "2026-04-29",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+4
+]
+},
+{
+"d": "2026-04-30",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+6
+]
+},
+{
+"d": "2026-05-01",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+3,
+7
+]
+},
+{
+"d": "2026-05-02",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+4,
+0
+]
+},
+{
+"d": "2026-05-04",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+7,
+3
+]
+},
+{
+"d": "2026-05-05",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+7,
+3
+]
+},
+{
+"d": "2026-05-06",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+0,
+2
+]
+},
+{
+"d": "2026-05-08",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+9,
+2
+]
+},
+{
+"d": "2026-05-09",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+4,
+2
+]
+},
+{
+"d": "2026-05-10",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+4,
+9
+]
+},
+{
+"d": "2026-05-12",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+1,
+3
+]
+},
+{
+"d": "2026-05-13",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+0,
+5
+]
+},
+{
+"d": "2026-05-14",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+0,
+0
+]
+},
+{
+"d": "2026-05-15",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+8
+]
+},
+{
+"d": "2026-05-16",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+8,
+0
+]
+},
+{
+"d": "2026-05-17",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+1,
+5
+]
+},
+{
+"d": "2026-05-19",
+"opp": "tigers",
+"home": false,
+"place": "倉敷",
+"kind": "",
+"score": [
+2,
+4
+]
+},
+{
+"d": "2026-05-20",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+7,
+8
+]
+},
+{
+"d": "2026-05-22",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+6,
+2
+]
+},
+{
+"d": "2026-05-23",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+5
+]
+},
+{
+"d": "2026-05-24",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+5
+]
+},
+{
+"d": "2026-05-26",
+"opp": "eagles",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+1,
+0
+]
+},
+{
+"d": "2026-05-27",
+"opp": "eagles",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+7,
+2
+]
+},
+{
+"d": "2026-05-28",
+"opp": "eagles",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+2,
+1
+]
+},
+{
+"d": "2026-05-29",
+"opp": "buffaloes",
+"home": false,
+"place": "京セラD大阪",
+"kind": "交流戦",
+"score": [
+5,
+1
+]
+},
+{
+"d": "2026-05-30",
+"opp": "buffaloes",
+"home": false,
+"place": "京セラD大阪",
+"kind": "交流戦",
+"score": [
+1,
+3
+]
+},
+{
+"d": "2026-05-31",
+"opp": "buffaloes",
+"home": false,
+"place": "京セラD大阪",
+"kind": "交流戦",
+"score": [
+5,
+7
+]
+},
+{
+"d": "2026-06-02",
+"opp": "hawks",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+0,
+3
+]
+},
+{
+"d": "2026-06-03",
+"opp": "hawks",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+5,
+8
+]
+},
+{
+"d": "2026-06-04",
+"opp": "hawks",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+1,
+2
+]
+},
+{
+"d": "2026-06-05",
+"opp": "lions",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+1,
+0
+]
+},
+{
+"d": "2026-06-06",
+"opp": "lions",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+2,
+5
+]
+},
+{
+"d": "2026-06-07",
+"opp": "lions",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "交流戦",
+"score": [
+1,
+4
+]
+},
+{
+"d": "2026-06-09",
+"opp": "marines",
+"home": false,
+"place": "ZOZOマリン",
+"kind": "交流戦",
+"score": [
+1,
+3
+]
+},
+{
+"d": "2026-06-10",
+"opp": "marines",
+"home": false,
+"place": "ZOZOマリン",
+"kind": "交流戦",
+"score": [
+11,
+4
+]
+},
+{
+"d": "2026-06-11",
+"opp": "marines",
+"home": false,
+"place": "ZOZOマリン",
+"kind": "交流戦",
+"score": [
+2,
+3
+]
+},
+{
+"d": "2026-06-12",
+"opp": "fighters",
+"home": false,
+"place": "エスコンフィールド",
+"kind": "交流戦",
+"score": [
+1,
+3
+]
+},
+{
+"d": "2026-06-13",
+"opp": "fighters",
+"home": false,
+"place": "エスコンフィールド",
+"kind": "交流戦",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-06-14",
+"opp": "fighters",
+"home": false,
+"place": "エスコンフィールド",
+"kind": "交流戦",
+"score": [
+9,
+5
+]
+},
+{
+"d": "2026-06-19",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+3,
+2
+]
+},
+{
+"d": "2026-06-20",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+0,
+1
+]
+},
+{
+"d": "2026-06-21",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+5,
+3
+]
+},
+{
+"d": "2026-06-23",
+"opp": "baystars",
+"home": true,
+"place": "岐阜",
+"kind": "",
+"score": [
+5,
+2
+]
+},
+{
+"d": "2026-06-24",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+4,
+6
+]
+},
+{
+"d": "2026-06-25",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+1
+]
+},
+{
+"d": "2026-06-28",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-06-30",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+2,
+3
+]
+},
+{
+"d": "2026-07-02",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+3,
+2
+]
+},
+{
+"d": "2026-07-03",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+1,
+0
+]
+},
+{
+"d": "2026-07-04",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+1
+]
+},
+{
+"d": "2026-07-05",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+0,
+1
+]
+},
+{
+"d": "2026-07-07",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+0,
+4
+]
+},
+{
+"d": "2026-07-08",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-07-09",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+4,
+3
+]
+},
+{
+"d": "2026-07-10",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+10,
+1
+]
+},
+{
+"d": "2026-07-11",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+8,
+1
+]
+},
+{
+"d": "2026-07-12",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+1,
+5
+]
+},
+{
+"d": "2026-07-14",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+5
+]
+},
+{
+"d": "2026-07-15",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+6,
+5
+]
+},
+{
+"d": "2026-07-16",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+1,
+3
+]
+},
+{
+"d": "2026-07-17",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+1,
+4
+]
+},
+{
+"d": "2026-07-18",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+5,
+1
+]
+},
+{
+"d": "2026-07-19",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+1,
+6
+]
+},
+{
+"d": "2026-07-20",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+4,
+2
+]
+},
+{
+"d": "2026-07-21",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+11,
+4
+]
+},
+{
+"d": "2026-07-22",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+5,
+8
+]
+},
+{
+"d": "2026-07-24",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+2
+]
+},
+{
+"d": "2026-07-25",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+0,
+5
+]
+},
+{
+"d": "2026-07-26",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+1
+]
+},
+{
+"d": "2026-07-31",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+1,
+3
+]
+},
+{
+"d": "2026-08-01",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+7,
+1
+]
+},
+{
+"d": "2026-08-02",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-08-04",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+4,
+3
+]
+},
+{
+"d": "2026-08-05",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+4,
+1
+]
+},
+{
+"d": "2026-08-06",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+0
+]
+},
+{
+"d": "2026-08-07",
+"opp": "tigers",
+"home": false,
+"place": "京セラD大阪",
+"kind": "",
+"score": [
+3,
+2
+]
+},
+{
+"d": "2026-08-08",
+"opp": "tigers",
+"home": false,
+"place": "京セラD大阪",
+"kind": "",
+"score": [
+7,
+1
+]
+},
+{
+"d": "2026-08-09",
+"opp": "tigers",
+"home": false,
+"place": "京セラD大阪",
+"kind": "",
+"score": [
+0,
+1
+]
+},
+{
+"d": "2026-08-11",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+2
+]
+},
+{
+"d": "2026-08-12",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+6
+]
+},
+{
+"d": "2026-08-13",
+"opp": "baystars",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+1,
+5
+]
+},
+{
+"d": "2026-08-14",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+0,
+1
+]
+},
+{
+"d": "2026-08-15",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+11,
+2
+]
+},
+{
+"d": "2026-08-16",
+"opp": "giants",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+0,
+11
+]
+},
+{
+"d": "2026-08-18",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+4,
+11
+]
+},
+{
+"d": "2026-08-19",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+1,
+4
+]
+},
+{
+"d": "2026-08-20",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+1,
+2
+]
+},
+{
+"d": "2026-08-21",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+0
+]
+},
+{
+"d": "2026-08-22",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+4
+]
+},
+{
+"d": "2026-08-23",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+2
+]
+},
+{
+"d": "2026-08-25",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+4,
+2
+]
+},
+{
+"d": "2026-08-26",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+4,
+0
+]
+},
+{
+"d": "2026-08-27",
+"opp": "tigers",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-08-28",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+2,
+4
+]
+},
+{
+"d": "2026-08-29",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+0,
+1
+]
+},
+{
+"d": "2026-08-30",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-09-01",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+1,
+5
+]
+},
+{
+"d": "2026-09-02",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+4
+]
+},
+{
+"d": "2026-09-03",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+2,
+5
+]
+},
+{
+"d": "2026-09-04",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+1,
+1
+]
+},
+{
+"d": "2026-09-05",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+8,
+4
+]
+},
+{
+"d": "2026-09-08",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+3,
+0
+]
+},
+{
+"d": "2026-09-09",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+1,
+5
+]
+},
+{
+"d": "2026-09-10",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+3,
+5
+]
+},
+{
+"d": "2026-09-12",
+"opp": "swallows",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+5,
+6
+]
+},
+{
+"d": "2026-09-13",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+1,
+0
+]
+},
+{
+"d": "2026-09-14",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+6,
+0
+]
+},
+{
+"d": "2026-09-15",
+"opp": "tigers",
+"home": false,
+"place": "甲子園",
+"kind": "",
+"score": [
+4,
+1
+]
+},
+{
+"d": "2026-09-18",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+0,
+2
+]
+},
+{
+"d": "2026-09-19",
+"opp": "giants",
+"home": false,
+"place": "東京ドーム",
+"kind": "",
+"score": [
+1,
+14
+]
+},
+{
+"d": "2026-09-20",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+8,
+5
+]
+},
+{
+"d": "2026-09-21",
+"opp": "carp",
+"home": true,
+"place": "バンテリンドーム",
+"kind": "",
+"score": [
+10,
+0
+]
+},
+{
+"d": "2026-09-22",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+3,
+7
+]
+},
+{
+"d": "2026-09-23",
+"opp": "baystars",
+"home": false,
+"place": "横浜スタジアム",
+"kind": "",
+"score": [
+3,
+4
+]
+},
+{
+"d": "2026-09-25",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+4,
+5
+]
+},
+{
+"d": "2026-09-26",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+3,
+5
+]
+},
+{
+"d": "2026-10-01",
+"opp": "carp",
+"home": false,
+"place": "マツダスタジアム",
+"kind": "",
+"score": [
+1,
+5
+]
+},
+{
+"d": "2026-10-03",
+"opp": "swallows",
+"home": false,
+"place": "神宮",
+"kind": "",
+"score": [
+3,
+1
+]
+}
+]
+}
+}
