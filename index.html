@@ -126,6 +126,7 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
 <footer><div id="own" hidden><label><input type="checkbox" id="auto">開いたとき、ドラゴンズのニュースを、前回の取得から6時間以上たっていれば自動で更新する</label>
 <label><input type="checkbox" id="pre">新しい記事の中身を先に用意しておく（Claudeの利用枠を使います）</label></div><p id="mine" hidden>「最新ニュースを取得」は、押した人のClaudeの利用枠を使います。取得した記事は、このブラウザにだけ残ります。</p>
 プロ野球ファン向けの非公式アプリです。日程と公示はNPBと球団の公式サイトをもとにしています。記事はClaudeのWeb検索で集め、要約と詳しい解説もClaudeが書いています。誤りが含まれることがあります。</footer>
+<script src="kiroku.js"></script>
 <script>{
 const $=i=>document.getElementById(i),CATS=['すべて','試合','補強・契約','選手','球団・イベント','保存した記事'];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -245,7 +246,7 @@ function sansen(){
  const G=new Map();for(const g of gs){const w=went(g.d);if(w.length<2)continue;const k=w.length===WHO().length?w.length+'人全員':w.map(nameOf).join('・');G.has(k)||G.set(k,[]);G.get(k).push(g)}
  if(G.size)p.append(el('h2','','いっしょに行った日'),...[...G].map(([k,a])=>({k,...tally(a)})).filter(r=>r.n).sort((a,b)=>b.x-a.x||b.n-a.n).map(r=>line(r.k,[r.n+'回',wlt(r)],pct(r))));
  p.append(el('h2','','参戦の記録'),...(gs.length?[...gs].reverse().map(g=>{const r=el('div','g'),b=el('div'),x=el('div','r',g.score?`${wl(g)} ${g.score.join('-')}`:'結果まち'),k=wd(g.d),d=el('time',k===0?'sun':k===6?'sat':'',`${+g.d.slice(5,7)}/${+g.d.slice(8)}(${'日月火水木金土'[k]})`);d.dateTime=g.d;b.append(el('b','',opp(g)),metas([went(g.d).map(nameOf).join('・'),g.place,g.kind]));r.append(d,b,x);return r}):[el('p','note','まだ記録がありません。')]));
- p.append(by([canW?'記録は、このページを開いた人みんなに見えます。付けたり消したりできるのは、持ち主と「編集できる人」に招待した人だけです。':'記録を付けたいときは、てつやに伝えてください。']))}
+ const e=el('p','by','記録は、このページを開いた人みんなに見えます。');if(canW)e.append('リンクを知っている人は、だれでも付けたり消したりできます。');else if(!window.KIROKU){const a=el('a','','友達用のページ');a.href='https://tetsutaro320.github.io/dragons-news/#sansen';a.target='_blank';a.rel='noopener';e.append('付けたり消したりは、',a,'でできます。ここには、自動更新のあとに出ます。')}p.append(e)}
 // ---- 成績 ----
 let ST=null,VS={},DU=null,da='us',dn=null,sv='vs',so='',sy=0,sk='打者',sq='',sr='';
 const BS={'打率':8,'本塁打':5,'打点':6,'盗塁':7,'安打':4},PS={'防御率':8,'勝利':2,'セーブ':4,'ホールド':5,'奪三振':7};
@@ -460,14 +461,14 @@ async function boot(){
  try{const n=await(await fetch('news.json')).json();for(const[t,f]of Object.entries({dragons:n,...n.teams}))if(feeds[t])put(t,sort(f.items.filter(i=>https(i.url))),f.at);for(const k in n.details)detail[k]={sources:[],...n.details[k],state:'ok'};
   loaded=true;say(stamp());draw();route()}catch{}
  try{const[d,u]=await Promise.all([use('db'),use('user')]);db=d;
-  if(db)try{db.collection('visits').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const n=vset(s.docs.map(x=>x.data()));for(const k of vbusy)vis.has(k)?n.add(k):n.delete(k);const same=n.size===vis.size&&[...n].every(k=>vis.has(k));vis=n;vlive=true;if(!same)redo()},()=>{});db.collection('members').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const n=mset(s.docs.map(x=>x.data())),same=JSON.stringify(n)===JSON.stringify(mem);mem=n;mlive=true;if(!same)redo()},()=>{})}catch{}
+  if(db&&window.KIROKU)try{db.collection('visits').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const n=vset(s.docs.map(x=>x.data()));for(const k of vbusy)vis.has(k)?n.add(k):n.delete(k);const same=n.size===vis.size&&[...n].every(k=>vis.has(k));vis=n;vlive=true;if(!same)redo()},()=>{});db.collection('members').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const n=mset(s.docs.map(x=>x.data())),same=JSON.stringify(n)===JSON.stringify(mem);mem=n;mlive=true;if(!same)redo()},()=>{})}catch{}
   if(db)for(const s of(await db.collection('feed').get()).docs){const t=s.id==='latest'?'dragons':s.id,v=s.data();if(feeds[t]&&(v.at||0)>=feeds[t].at)put(t,sort([...(v.items||[])].filter(i=>https(i.url))),v.at||0)}
   try{uid=u?await u.id():null}catch{}
   if(db)try{for(const s of(await db.collection('details').get()).docs){const v=s.data();if(v?.text)detail[s.id]={sources:[],...v,state:'ok'}}}catch{}
   if(db&&uid)for(const s of(await db.collection('data/users/'+uid).get()).docs){const v=s.data();if(https(v.url))saved[id(v.url)]=v}
   say(stamp())}
  catch{if(!items.length)say('ニュースを読み込めませんでした。',true)}
- clearTimeout(slow);loaded=true;draw();route();await S;canW=editor&&!!db;if(canW)redo();if(!editor){mineLoad();say(stamp());if(!cur)draw();else body(cur);route()}else if(cur)body(cur);
+ clearTimeout(slow);loaded=true;draw();route();await S;canW=editor&&!!db&&!!window.KIROKU;if(canW)redo();if(!editor){mineLoad();say(stamp());if(!cur)draw();else body(cur);route()}else if(cur)body(cur);
  if(sample&&owner&&!cur&&team==='dragons'&&$('auto').checked&&Date.now()-Math.max(at,+ls.get('tried')||0)>216e5)await update();prep()}
 const hot=window.claude?.hot,start=d=>{if(d?.cat)cat=d.cat;if(d?.q)$('q').value=d.q;boot()};
 hot?.snapshot?.(()=>({cat,q:$('q').value}));
