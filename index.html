@@ -246,7 +246,7 @@ function sansen(){
  const G=new Map();for(const g of gs){const w=went(g.d);if(w.length<2)continue;const k=w.length===WHO().length?w.length+'人全員':w.map(nameOf).join('・');G.has(k)||G.set(k,[]);G.get(k).push(g)}
  if(G.size)p.append(el('h2','','いっしょに行った日'),...[...G].map(([k,a])=>({k,...tally(a)})).filter(r=>r.n).sort((a,b)=>b.x-a.x||b.n-a.n).map(r=>line(r.k,[r.n+'回',wlt(r)],pct(r))));
  p.append(el('h2','','参戦の記録'),...(gs.length?[...gs].reverse().map(g=>{const r=el('div','g'),b=el('div'),x=el('div','r',g.score?`${wl(g)} ${g.score.join('-')}`:'結果まち'),k=wd(g.d),d=el('time',k===0?'sun':k===6?'sat':'',`${+g.d.slice(5,7)}/${+g.d.slice(8)}(${'日月火水木金土'[k]})`);d.dateTime=g.d;b.append(el('b','',opp(g)),metas([went(g.d).map(nameOf).join('・'),g.place,g.kind]));r.append(d,b,x);return r}):[el('p','note','まだ記録がありません。')]));
- const e=el('p','by','記録は、このページを開いた人みんなに見えます。');if(canW)e.append('リンクを知っている人は、だれでも付けたり消したりできます。');else if(!window.KIROKU){const a=el('a','','友達用のページ');a.href='https://tetsutaro320.github.io/dragons-news/#sansen';a.target='_blank';a.rel='noopener';e.append('付けたり消したりは、',a,'でできます。ここには、自動更新のあとに出ます。')}p.append(e)}
+ const e=el('p','src','記録は、このページを開いた人みんなに見えます。');if(canW)e.append('リンクを知っている人は、だれでも付けたり消したりできます。');else if(!window.KIROKU){const a=el('a','','友達用のページ');a.href='https://tetsutaro320.github.io/dragons-news/#sansen';a.target='_blank';a.rel='noopener';e.append('付けたり消したりは、',a,'でできます。ここには、自動更新のあとに出ます。')}p.append(e)}
 // ---- 成績 ----
 let ST=null,VS={},DU=null,da='us',dn=null,sv='vs',so='',sy=0,sk='打者',sq='',sr='';
 const BS={'打率':8,'本塁打':5,'打点':6,'盗塁':7,'安打':4},PS={'防御率':8,'勝利':2,'セーブ':4,'ホールド':5,'奪三振':7};
