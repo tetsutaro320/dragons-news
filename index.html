@@ -34,6 +34,8 @@ select{font:inherit;font-weight:700;height:48px;max-width:100%;border:0;border-r
 #top a{color:#fff;text-decoration:none;display:block}#top a:hover h2{text-decoration:underline}
 #top h2{font-size:clamp(30px,4.8vw,44px);line-height:1.25;font-weight:900;margin:6px 0 10px;text-wrap:pretty;overflow-wrap:anywhere}
 #top p{margin:0;max-width:36em}
+body.news:not(.reading) #top:not(:empty){background:var(--bg);color:var(--ink);border-radius:8px;padding:12px 14px!important;margin-top:20px}.news #top a{color:inherit}body.news #top>div:first-child,body.news #top a>div{padding-right:0!important}.news #top p{font-size:16px;line-height:1.6;color:var(--sub)}
+@media(min-width:820px){.news #top{max-width:680px!important}}
 #msg{padding:12px 0 0;margin:0;color:var(--sub);font-size:16px}
 #msg.err{color:light-dark(#b3142a,#ff9aa6);font-weight:700}
 .tools{display:flex;flex-wrap:wrap;gap:10px 16px;padding-block:12px;border-bottom:2px solid var(--ink)}
