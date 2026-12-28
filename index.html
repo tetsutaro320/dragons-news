@@ -438,14 +438,14 @@ function mkGame(p){
  const onew=()=>{O={out:0,st:0,ba:0,bs:[null,null,null],r:0,hr:0,h:0,bf:0,log:[]}},obat=()=>team5[O.bf%team5.length]||nobody,olv=()=>Math.floor(O.bf/5);
  function owind(){const v=olv(),b=obat(),first=O.bf===0&&!O.st&&!O.ba;
   // [名前, 時間ms, 球速, 横の曲がり, 縦の曲がり]。右打者から見て外へ逃げる向きが+
-  const T=[['ストレート',1120,146,0,0],['ストレート',1080,148,0,0],['カーブ',1480,112,20,-46],['スライダー',1240,132,42,-8],...(v>0?[['フォーク',1220,137,0,-48],['シュート',1130,143,-32,-6]]:[]),...(v>1?[['チェンジアップ',1520,121,-8,-24],['剛速球',960,156,0,0]]:[])],t=first?T[0]:T[Math.random()*T.length|0],wild=!first&&Math.random()<Math.min(.36,.24+v*.03),sd=b.left?-1:1;
+  const T=[['ストレート',1120,146,0,0],['ストレート',1080,148,0,0],['カーブ',1480,112,20,-46],['スライダー',1240,132,42,-8],...(v>0?[['フォーク',1220,137,0,-48],['シュート',1130,143,-32,-6]]:[]),...(v>1?[['チェンジアップ',1520,121,-8,-24],['剛速球',960,156,0,0]]:[])],t=first?T[0]:T[Math.random()*T.length|0],wild=!first&&Math.random()<Math.min(.34,.16+v*.03),sd=b.left?-1:1;
   let zx=rnd(-.82,.82),zy=rnd(-.82,.82);if(first)zx=zy=0;if(wild){const g=rnd(1.32,1.6)*(Math.random()<.5?-1:1);if(t[4]<-30)zy=Math.abs(g);else if(Math.random()<.6)zx=g;else zy=g}
-  S={k:'wind',t0:performance.now(),w:first?1300:rnd(700,1250),pt:t,ms:t[1]*rnd(.97,1.03)*Math.max(.62,1-v*.07),bt:b,o:1,wild,tx:180+zx*ZW/2,ty:265+zy*ZH/2,cx:t[3]*sd,cy:t[4],see:Math.min(.8,.3+v*.09)};
+  S={k:'wind',t0:performance.now(),w:first?1300:rnd(700,1250),pt:t,ms:t[1]*rnd(.97,1.03)*Math.max(.68,1.18-v*.07),bt:b,o:1,wild,tx:180+zx*ZW/2,ty:265+zy*ZH/2,cx:t[3]*sd,cy:t[4],see:Math.min(.75,.12+v*.08)};
   cv.dataset.bt=b.n+b.no;cv.dataset.state='wind';cv.dataset.wild=wild?1:0;ui()}
  // 画面の上での球の場所。曲がりは後半に出る
  const opos=u=>{const m=P(0,2,17),t=Math.pow(cl(u),1.7),k=Math.pow(cl(u),3),X=S.tx-S.cx,Y=S.ty+S.cy;return[lerp(m[0]-8,X,t)+S.cx*k,lerp(m[1],Y,t)-S.cy*k,lerp(2.6,13,t)]};
  function oswing(X,Y,ts){if(S.k!=='pitch'||S.sw)return;const now=performance.now(),t=ts>0&&Math.abs(now-ts)<300?ts:now;if(t-S.rel<S.ms*.25)return;S.sw=now;S.tap=[X,Y];
-  const o=oHit({dx:X-S.tx,dy:Y-S.ty,e:t-10-S.due,sw:big,b:S.bt,ez:[1.3,1.15][olv()]||1});if(o.k==='miss'){play('miss');S.res=o;return}
+  const o=oHit({dx:X-S.tx,dy:Y-S.ty,e:t-10-S.due,sw:big,b:S.bt,ez:[1.6,1.45,1.3,1.15][olv()]||1.05});if(o.k==='miss'){play('miss');S.res=o;return}
   S={...S,k:'fly',f0:now,ang:o.ang,d:o.d,hr:o.hr,h:o.h??20,b0:[(S.tx-180)/57,1,.3],fl:o.hr?2000:o.k==='foul'?900:o.h<1?1050:cl(900+o.h*22,1000,1700),res:o};cv.dataset.state='fly';play(o.k==='foul'?'foul':'hit');if(o.hr)try{navigator.vibrate?.(60)}catch{}}
  // 1球の終わり
  function ojudge(o){const b=S.bt,nm=b.n||'打者';let t=o.txt,over=0,wait=850,run=0;
