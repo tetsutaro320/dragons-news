@@ -376,18 +376,19 @@ function seiseki(){
 // 世界の座標はメートル（x=右, y=高さ, z=奥）。打つ所から見た絵にして描く。eは打ったタイミングのずれ（ミリ秒、マイナスが早い）
 // 3アウト勝負の計算。画面とは別。守備: [角度, 本塁からの距離, 名前]
 const DF=[[-33,37,'サード'],[-13,43,'ショート'],[13,43,'セカンド'],[33,37,'ファースト'],[-27,86,'レフト'],[0,93,'センター'],[27,86,'ライト']];
-// dx,dy=押した所と球のずれ(下が+), e=タイミングのずれ(ms), sw=強振, b=打者{pw,mt,sp,left}
-function oHit({dx,dy,e,sw,b,ez=1,rnd=Math.random}){
- const cl=(v,a=0,z=1)=>Math.max(a,Math.min(z,v)),L=(a,z,t)=>a+(z-a)*t,R=(sw?23:38)*L(.88,1.14,b.mt)*ez,T=(sw?66:98)*L(.92,1.08,b.mt)*ez,a=Math.abs(e),pn=Math.hypot(dx,dy)/R,tn=a/T,tip=(tn<=.22?pn<=.3?'ドンピシャ':'タイミングよし':(tn<=1?'少し':'')+(e<0?'早い':'おそい'))+(pn>.3?dy/R>.3?'・球の下':dy/R<-.3?'・球の上':'・少しずれた':'');
- if(tn>1||pn>1)return{k:'miss',txt:'からぶり',tip:tn>1?tip.split('・')[0]:'コースがずれた'};
- const q=cl(1-.62*tn**1.4-.5*pn**1.5),ang=(b.left?-1:1)*(e/T)*60+L(-4,4,rnd()),la=21+dy/R*46+L(-5,5,rnd());
- if(Math.abs(ang)>45||pn>.9)return{k:'foul',txt:'ファウル',tip,ang:Math.abs(ang)>45?ang:(ang<0?-1:1)*52,d:L(35,75,rnd()),la:40};
+// 押す場所は関係ない。zy=球の高さ(-1が高め,1が低め), wild=ボール球, e=タイミングのずれ(ms), sw=強振, b=打者{pw,mt,sp,left}
+const oEz=v=>Math.max(.55,1.32-v*.11);
+function oHit({zy=0,wild=0,e,sw,b,ez=1,rnd=Math.random}){
+ const cl=(v,a=0,z=1)=>Math.max(a,Math.min(z,v)),L=(a,z,t)=>a+(z-a)*t,T=(sw?56:92)*L(.92,1.08,b.mt)*ez,a=Math.abs(e),pn=wild?.62:0,tn=a/T,tip=(tn<=.22?wild?'タイミングよし':'ドンピシャ':(tn<=1?'少し':'')+(e<0?'早い':'おそい'))+(wild?'・ボール球':'');
+ if(tn>1||wild&&rnd()<.3)return{k:'miss',txt:'からぶり',tip};
+ const q=cl(1-.62*tn**1.4-.5*pn**1.5),ang=(b.left?-1:1)*(e/T)*60+L(-4,4,rnd()),la=22-cl(zy,-1.2,1.2)*7+(rnd()+rnd()-1)*(sw?24+tn*52:11+tn*46);
+ if(Math.abs(ang)>45)return{k:'foul',txt:'ファウル',tip,ang:Math.abs(ang)>45?ang:(ang<0?-1:1)*52,d:L(35,75,rnd()),la:40};
  const wall=122-22*cl(Math.abs(ang)/45),rad=Math.PI/180,pos=(t,z)=>[Math.sin(t*rad)*z,Math.cos(t*rad)*z],o={k:'in',ang,la,tip,q};
  if(la<7){const f=DF.slice(0,4).map((p,i)=>({i,m:Math.abs(ang-p[0])*rad*p[1]})).sort((x,y)=>x.m-y.m)[0],hold=f.m<L(10,3.8,q),slow=q<.5&&f.m>4.5&&b.sp>.55;
   if(!hold||slow){const line=!hold&&Math.abs(ang)>40;return{...o,h:.6,d:hold?38:line?84:72,base:line?2:1,fi:hold?f.i:4+(ang<-14?0:ang>14?2:1),txt:hold?'内野安打':line?'線をやぶる二塁打！':'ヒット！'}}
   return{...o,h:.6,d:DF[f.i][1],out:1,go:1,fi:f.i,txt:DF[f.i][2]+'ゴロ'}}
  if(la>54){const d=L(18,42,q),f=DF.slice(0,4).map((p,i)=>({i,m:Math.abs(ang-p[0])})).sort((x,y)=>x.m-y.m)[0];return{...o,d,h:26,out:1,fi:f.i,txt:DF[f.i][2]+'フライ'}}
- let d=(sw?152:130)*L(.9,1.08,b.pw)*L(.42,1,q)*cl(1-((la-28)/42)**2,.2);
+ let d=(sw?139:122)*L(.9,1.08,b.pw)*L(.34,1,q)*cl(1-((la-28)/42)**2,.2);
  const hr=d>wall&&la>12;if(!hr)d=Math.min(d,wall-1);
  if(hr)return{...o,hr:1,base:4,d,h:Math.max(20,d*Math.tan(la*rad)/4),txt:d>140?'特大ホームラン！':'ホームラン！'};
  const h=d*Math.tan(la*rad)/4,t=2*Math.sqrt(2*h/9.8),P=pos(ang,d),near=DF.map((p,i)=>{const z=pos(p[0],p[1]),m=Math.hypot(z[0]-P[0],z[1]-P[1]);return{i,m,g:m-(i<4?Math.max(2,(t-.5)*3.5):Math.max(3,(t-.5)*6.2))}}).sort((x,y)=>x.g-y.g)[0];
@@ -434,18 +435,18 @@ function mkGame(p){
   if(lv==='out'){const f=a=>a.reduce((x,b)=>x+b.pw+b.mt,0)/a.length;let bst=null;for(let t=0;t<60&&L.length>9;t++){L.sort(()=>Math.random()-.5);const c=L.slice(0,9),e=Math.abs(f(c)-.95);if(!bst||e<bst.e)bst={c,e};if(e<.04)break}team5=bst?bst.c:L.slice(0,9)}};
  const mark=[],tot=()=>mark.reduce((a,m)=>a+(m.hr?m.gold?2:1:0),0),far=()=>Math.max(0,...mark.map(m=>m.hr?m.d:0));
  // ---- 3アウト勝負 ----
- let O=null,big=false,cur={x:180,y:265};const PN=['先発','2番手','3番手','中継ぎエース','抑え','守護神'],ZX=112,ZY=200,ZW=136,ZH=130,nobody={n:'',no:'90',left:false,pw:.5,mt:.5,sp:.3};
+ let O=null,big=false;const PN=['先発','2番手','3番手','中継ぎエース','抑え','守護神'],ZX=112,ZY=200,ZW=136,ZH=130,nobody={n:'',no:'90',left:false,pw:.5,mt:.5,sp:.3};
  const onew=()=>{O={out:0,st:0,ba:0,bs:[null,null,null],r:0,hr:0,h:0,bf:0,log:[]}},obat=()=>team5[O.bf%team5.length]||nobody,olv=()=>Math.floor(O.bf/5);
  function owind(){const v=olv(),b=obat(),first=O.bf===0&&!O.st&&!O.ba;
   // [名前, 時間ms, 球速, 横の曲がり, 縦の曲がり]。右打者から見て外へ逃げる向きが+
   const T=[['ストレート',1120,146,0,0],['ストレート',1080,148,0,0],['カーブ',1480,112,20,-46],['スライダー',1240,132,42,-8],...(v>0?[['フォーク',1220,137,0,-48],['シュート',1130,143,-32,-6]]:[]),...(v>1?[['チェンジアップ',1520,121,-8,-24],['剛速球',960,156,0,0]]:[])],t=first?T[0]:T[Math.random()*T.length|0],wild=!first&&Math.random()<Math.min(.34,.16+v*.03),sd=b.left?-1:1;
   let zx=rnd(-.82,.82),zy=rnd(-.82,.82);if(first)zx=zy=0;if(wild){const g=rnd(1.32,1.6)*(Math.random()<.5?-1:1);if(t[4]<-30)zy=Math.abs(g);else if(Math.random()<.6)zx=g;else zy=g}
-  S={k:'wind',t0:performance.now(),w:first?1300:rnd(700,1250),pt:t,ms:t[1]*rnd(.97,1.03)*Math.max(.68,1.18-v*.07),bt:b,o:1,wild,tx:180+zx*ZW/2,ty:265+zy*ZH/2,cx:t[3]*sd,cy:t[4],see:Math.min(.75,.12+v*.08)};
+  S={k:'wind',t0:performance.now(),w:first?1300:rnd(700,1250),pt:t,ms:t[1]*rnd(.97,1.03)*Math.max(.68,1.18-v*.07),bt:b,o:1,wild,zy,tx:180+zx*ZW/2,ty:265+zy*ZH/2,cx:t[3]*sd,cy:t[4],see:Math.min(.75,.12+v*.08)};
   cv.dataset.bt=b.n+b.no;cv.dataset.state='wind';cv.dataset.wild=wild?1:0;ui()}
  // 画面の上での球の場所。曲がりは後半に出る
  const opos=u=>{const m=P(0,2,17),t=Math.pow(cl(u),1.7),k=Math.pow(cl(u),3),X=S.tx-S.cx,Y=S.ty+S.cy;return[lerp(m[0]-8,X,t)+S.cx*k,lerp(m[1],Y,t)-S.cy*k,lerp(2.6,13,t)]};
- function oswing(X,Y,ts){if(S.k!=='pitch'||S.sw)return;const now=performance.now(),t=ts>0&&Math.abs(now-ts)<300?ts:now;if(t-S.rel<S.ms*.25)return;S.sw=now;S.tap=[X,Y];
-  const o=oHit({dx:X-S.tx,dy:Y-S.ty,e:t-10-S.due,sw:big,b:S.bt,ez:[1.6,1.45,1.3,1.15][olv()]||1.05});if(o.k==='miss'){play('miss');S.res=o;return}
+ function oswing(ts){if(S.k!=='pitch'||S.sw)return;const now=performance.now(),t=ts>0&&Math.abs(now-ts)<300?ts:now;if(t-S.rel<S.ms*.25)return;S.sw=now;
+  const o=oHit({zy:S.zy,wild:S.wild,e:t-10-S.due,sw:big,b:S.bt,ez:oEz(olv())});if(o.k==='miss'){play('miss');S.res=o;return}
   S={...S,k:'fly',f0:now,ang:o.ang,d:o.d,hr:o.hr,h:o.h??20,b0:[(S.tx-180)/57,1,.3],fl:o.hr?2000:o.k==='foul'?900:o.h<1?1050:cl(900+o.h*22,1000,1700),res:o};cv.dataset.state='fly';play(o.k==='foul'?'foul':'hit');if(o.hr)try{navigator.vibrate?.(60)}catch{}}
  // 1球の終わり
  function ojudge(o){const b=S.bt,nm=b.n||'打者';let t=o.txt,over=0,wait=850,run=0;
@@ -468,7 +469,7 @@ function mkGame(p){
   say.textContent=`${n}本でした。${m?`最長は${m}m。`:''}${isNew?'自己ベストです！':''}`;ui();share()}
  const start=()=>{mark.length=0;pickB();onew();play('');wind();ui();cv.scrollIntoView({block:'nearest'});loop()};
  function tap(ts){const now=performance.now();if(S.k==='title')return start();if(S.k==='over'){if(now-over>700)start();return}
-  if(S.o)return oswing(cur.x,cur.y,ts);
+  if(S.o)return oswing(ts);
   if(S.k!=='pitch'||S.sw)return;const t=ts>0&&Math.abs(now-ts)<300?ts:now;S.sw=now;
   const e=t-10-S.due,a=Math.abs(e)/(lv==='hard'?.72:1)/lerp(.88,1.12,S.bt.mt),sg=e<0?-1:1,tip=a<=20?'ドンピシャ':(a<=110?'少し':'')+(e<0?'早い':'おそい');
   if(a>110){play('miss');S.res={hr:0,d:0,txt:'からぶり',tip};return}
@@ -526,9 +527,7 @@ function mkGame(p){
  function ozone(now){if(S.k!=='pitch'&&S.k!=='wind')return;x.fillStyle='#ffffff14';x.fillRect(ZX,ZY,ZW,ZH);x.lineWidth=2;x.strokeStyle='#ffffffcc';x.strokeRect(ZX,ZY,ZW,ZH);x.lineWidth=1;x.strokeStyle='#ffffff40';for(let i=1;i<3;i++){x.beginPath();x.moveTo(ZX+ZW*i/3,ZY);x.lineTo(ZX+ZW*i/3,ZY+ZH);x.moveTo(ZX,ZY+ZH*i/3);x.lineTo(ZX+ZW,ZY+ZH*i/3);x.stroke()}
   if(S.k!=='pitch')return;const u=(now-S.rel)/S.ms,q=opos(u);
   if(!S.sw&&u>S.see&&u<1.05){const a=cl((u-S.see)*8);x.globalAlpha=a;x.lineWidth=2.5;x.strokeStyle='#fff';x.beginPath();x.arc(S.tx,S.ty,15,0,7);x.stroke();x.lineWidth=4;x.strokeStyle='#ffd34d';x.beginPath();x.arc(S.tx,S.ty,15+Math.max(0,1-u)*75,0,7);x.stroke();x.globalAlpha=1}
-  if(!S.end||S.sw||S.wild){circ(q[0],q[1],q[2]+1.8,'#0b1738');circ(q[0],q[1],q[2],'#fff');x.lineWidth=1.4;x.strokeStyle='#d8263c';x.beginPath();x.arc(q[0]-q[2]*.9,q[1],q[2]*.8,-.8,.8);x.stroke()}
-  if(S.tap){x.lineWidth=3;x.strokeStyle='#ff4d5e';x.beginPath();x.moveTo(S.tap[0]-9,S.tap[1]-9);x.lineTo(S.tap[0]+9,S.tap[1]+9);x.moveTo(S.tap[0]+9,S.tap[1]-9);x.lineTo(S.tap[0]-9,S.tap[1]+9);x.stroke()}
-  if(key){x.lineWidth=2;x.strokeStyle='#7fd0ff';x.beginPath();x.arc(cur.x,cur.y,big?14:20,0,7);x.stroke()}}
+  if(!S.end||S.sw||S.wild){circ(q[0],q[1],q[2]+1.8,'#0b1738');circ(q[0],q[1],q[2],'#fff');x.lineWidth=1.4;x.strokeStyle='#d8263c';x.beginPath();x.arc(q[0]-q[2]*.9,q[1],q[2]*.8,-.8,.8);x.stroke()}}
  function ohud(now){const b=S.bt;x.fillStyle='#0b1738e6';x.fillRect(0,0,W,52);text(O.r+'点',12,37,27,'#ffd34d','left','');
   [['B',O.ba,3,'#4cd07d'],['S',O.st,2,'#ffd34d'],['O',O.out,2,'#ff4d5e']].forEach(([k,n,m,c],i)=>{J(k,112,15+i*16,13,'#fff');for(let j=0;j<m;j++)circ(132+j*14,10.5+i*16,5,j<n?c:'#ffffff2b')});
   [[1,0],[0,-1],[-1,0]].forEach(([a,c],i)=>{x.save();x.translate(212+a*15,32+c*15);x.rotate(Math.PI/4);x.fillStyle=O.bs[i]!=null?'#ffd34d':'#ffffff2b';x.fillRect(-7,-7,14,14);x.restore()});
@@ -559,7 +558,7 @@ function mkGame(p){
   if(S.k==='pitch'&&!S.o&&(S.end||S.res)){const m=S.res||mark.at(-1);text(m.txt,W/2,100,32,'#fff');if(m.tip)text(m.tip,W/2,136,21,'#ffd34d')}
   if(!S.o&&(S.k==='pitch'||S.k==='fly')&&S.end){x.fillStyle='#0b1738cc';x.fillRect(W-150,H-34,150,34);text(`${S.pt[0]} ${Math.round(S.pt[2]*S.pt[1]/S.ms)}km/h`,W-8,H-12,13,'#fff','right','','"Zen Kaku Gothic New"')}
   if(S.k==='title'||S.k==='over'){x.fillStyle=S.k==='over'?'#07102cee':'#07102ccc';x.fillRect(0,0,W,H)}
-  if(S.k==='title'&&lv==='out'){text('3アウト勝負',W/2,92,38,'#ffd34d');['3アウトになるまでに何点取れる？','白い丸が、球の来るところ','黄色い輪が重なる瞬間に、','その場所を指で押す','ワクの外に来る球は押さない（ボール）','球の少し下を押すと、上がる','5人ごとに投手が代わって、きびしくなる'].forEach((t,i)=>J(t,W/2,140+i*33,17,'#fff','center'))}
+  if(S.k==='title'&&lv==='out'){text('3アウト勝負',W/2,92,38,'#ffd34d');['3アウトになるまでに何点取れる？','白い丸が、球の来るところ','黄色い輪が重なる瞬間に押す','押す場所は、画面のどこでもOK','ワクの外に来る球は押さない（ボール）','早く押すか遅く押すかで、左右に飛ぶ','5人ごとに投手が代わって、きびしくなる'].forEach((t,i)=>J(t,W/2,140+i*33,17,'#fff','center'))}
   if(S.k==='title'&&lv!=='out'){text('ホームラン競争',W/2,128,38,'#ffd34d');['球が来たら、タイミングよく押す','黄色い輪が白い輪に重なったら打つ！','打者は1球ごとに変わる。ぜんぶで5球','★が多い選手ほど、飛ぶ・当てやすい'].forEach((t,i)=>text(lv==='hard'&&i===1?'むずかしいは、黄色い輪が出ません':t,W/2,186+i*34,17,'#fff','center','','"Zen Kaku Gothic New"'))}
   if(S.k==='over'){text(S.isNew?'自己ベスト！':'けっか',W/2,52,22,'#fff');text(unit(lv,S.n),W/2,128,66,'#ffd34d');text(S.r,W/2,172,24,'#fff');
    if(lv==='out'){J(`打者${O.bf}人　ヒット${O.h}本　本塁打${O.hr}本`,W/2,206,16,'#fff','center');const G=O.log.some(m=>m.run)?O.log.filter(m=>m.run):O.log,L=G.slice(-5);J(G===O.log?'さいごの打席':`点が入った打席${G.length>5?'（さいごの5つ）':''}`,W/2,236,13,'#b9c4e2','center');L.forEach((m,i)=>{const Y=262+i*27;J(m.n,28,Y,16,'#fff');J(m.t+(m.run?` ＋${m.run}`:''),W-28,Y,16,m.run?'#ffd34d':'#b9c4e2','right')})}
@@ -570,10 +569,12 @@ function mkGame(p){
   if(!live){row.append(chips([['out','3アウト勝負'],['easy','ホームラン競争'],['hard','ホームラン競争（難）']],lv,v=>{lv=v;ls.set('hrMd',v);rank();if(S.k==='over'){S={k:'title'};say.textContent=''}ui();draw(performance.now())}));const s=el('button','btn',snd?'音 あり':'音 なし');s.setAttribute('aria-pressed',snd);s.onclick=()=>{snd=!snd;ls.set('hrSnd',snd?'1':'0');ui();play('hit')};row.append(s);
    if(S.k==='over'&&window.KIROKU&&navigator.share){const b=el('button','btn','結果を友達に送る');b.onclick=()=>navigator.share({text:`${lname(lv)}で${unit(lv,S.n)}${S.m?`、${sub(lv,S.m)}`:''}！`,url:location.origin+location.pathname+'#game'}).catch(()=>{});row.append(b)}}
   const b=rec();best.textContent=(S.k==='title'?`パワーは過去3年の本塁打、ミートは打率${lv==='out'?'、足は盗塁':''}で決まります。`:'')+(b.n?`自己ベスト　${unit(lv,b.n)}（${sub(lv,b.m)}）`:'まだ自己ベストがありません。')}
- let key=0;const press=e=>{if(e.button>0)return;e.preventDefault();if(S.o&&e.currentTarget===cv){const q=cv.getBoundingClientRect();key=0;oswing((e.clientX-q.left)/q.width*W,(e.clientY-q.top)/q.height*H,e.timeStamp);return}tap(e.timeStamp)};cv.addEventListener('pointerdown',e=>{if(S.k==='title'||S.k==='over')return;press(e)});cv.addEventListener('click',()=>{if(S.k==='title')tap(0)});
+ const press=e=>{if(e.button>0)return;e.preventDefault();tap(e.timeStamp)};cv.addEventListener('pointerdown',e=>{if(S.k==='title'||S.k==='over')return;press(e)});cv.addEventListener('click',()=>{if(S.k==='title')tap(0)});
+ // 3アウト勝負は、画面のどこを押しても打つ（ボタンとランキングは別）
+ addEventListener('pointerdown',e=>{if(p.hidden||!S.o||S.k!=='pitch'||e.button>0||e.target===cv||e.target.closest?.('button,a,.grk'))return;tap(e.timeStamp)});
  // 指ではpointerdownで、キーボードではkeydownで打つ。始めるときはclick
  let eat=0;hit.addEventListener('pointerdown',e=>{eat=0;if(S.k==='title'||S.k==='over')return;eat=1;press(e)});hit.addEventListener('click',()=>{if(eat){eat=0;return}if(S.k==='title'||S.k==='over')tap(0)});
- addEventListener('keydown',e=>{const a=!p.hidden&&S.o&&{ArrowLeft:[-9,0],ArrowRight:[9,0],ArrowUp:[0,-9],ArrowDown:[0,9]}[e.key];if(a){e.preventDefault();key=1;cur={x:cl(cur.x+a[0],80,280),y:cl(cur.y+a[1],165,365)};return}if(S.o&&e.target.closest?.('.osw'))return;if(p.hidden||e.repeat||!(e.key===' '||e.key==='Enter')||S.k==='title'||S.k==='over')return;e.preventDefault();tap(e.timeStamp)});
+ addEventListener('keydown',e=>{if(S.o&&e.target.closest?.('.osw'))return;if(p.hidden||e.repeat||!(e.key===' '||e.key==='Enter')||S.k==='title'||S.k==='over')return;e.preventDefault();tap(e.timeStamp)});
  const size=()=>{const w=cv.clientWidth;if(!w)return;const d=Math.min(3,devicePixelRatio||1);cv.width=Math.round(w*d);cv.height=Math.round(w*d*H/W);draw(performance.now())};
  p.replaceChildren(cv,hit,say,row,best,rk);ui();rank();share();addEventListener('resize',size);size();document.fonts?.load?.('900 30px "Dela Gothic One"','ホームラン競争').then(()=>draw(performance.now()),()=>{});
  return{rank(){if(!p.hidden)share();const b=S.k==='title'||S.k==='over';if(b)ui()},wake(){share();if(S.k==='title')ui();size();if(S.k!=='title')loop()}}}
