@@ -35,11 +35,31 @@ def read(s, home):
     st = '試合終了' if end else f'{int(m[1])}回{m[2]}' if m else f"{len(a[0])}回{'裏' if len(b[0]) >= len(a[0]) else '表'}"
     if home: a, b = b, a
     return {'st': st, 'us': a[1], 'them': b[1], 'in': [a[0][:15], b[0][:15]], 'end': end}
+def subs(s, home):
+    """成績のページ → 途中から出た選手 [中日, 相手]。1人は [打順, 守備, 選手番号, 名前]"""
+    out = []
+    for k in ('b', 't') if home else ('t', 'b'):
+        part = lambda i: s.split(f'id="{i}"', 1)[1].split('id="tablefix', 1)[0] if f'id="{i}"' in s else ''
+        L, seen, no = [], set(), ''
+        for r in re.findall(r'(?s)<tr\b.*?</tr>', part(f'tablefix_{k}_b')):
+            c = [tx(x) for x in re.findall(r'(?s)<t[dh][^>]*>(.*?)</t[dh]>', r)]; i = re.search(r'players/(\d{8})', r)
+            if not i or len(c) < 3: continue
+            no = c[0] or no; seen.add(i[1])
+            if not re.match(r'[(（]', c[1]): L.append([no, c[1], i[1], c[2]])      # スタメンの守備は (二) のようにかっこ付き
+        for n, (i, nm) in enumerate(re.findall(r'(?s)players/(\d{8})[^>]*>(.*?)</a>', part(f'tablefix_{k}_p'))):
+            if n and i not in seen: L.append(['', '投', i, tx(nm)]); seen.add(i)     # DHの試合では、投手は打者の表に出ない
+        out.append(L[:20])
+    return out
 def put(v, key=KEY):
     body = json.dumps({'fields': {key: {'stringValue': json.dumps(v, ensure_ascii=False, separators=(',', ':'))}}}).encode()
     urllib.request.urlopen(urllib.request.Request(FS + key, data=body, method='PATCH', headers={'Content-Type': 'application/json'}), timeout=20).read()
+SUB = {}
 def step(day, u):
     home = bool(re.search(r'/d-\w+-\d+/$', u)); r = read(get(u), home)
+    if r and r['end'] != 2:
+        try: SUB[u] = subs(get(u + 'box.html'), home)
+        except Exception as e: print('途中出場を読めない:', e, flush=True)
+        if SUB.get(u): r['sub'] = SUB[u]
     if r: put({'d': day, 'home': int(home), 'u': u, 'at': int(time.time()*1000), **r}); print(datetime.now(JST).strftime('%H:%M'), r['st'], r['us'], '-', r['them'], flush=True)
     return r
 TEAM = {'巨人': 'giants', '阪神': 'tigers', 'DeNA': 'baystars', 'ＤｅＮＡ': 'baystars', '広島': 'carp', 'ヤクルト': 'swallows', '中日': 'dragons', 'ソフトバンク': 'hawks', '日本ハム': 'fighters', 'ロッテ': 'marines', '楽天': 'eagles', 'オリックス': 'buffaloes', '西武': 'lions'}
