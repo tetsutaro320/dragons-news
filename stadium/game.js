@@ -102,7 +102,7 @@ function bgmTick(){if(!AC||AC.state!=='running')return;
  if(!bus){bus=AC.createGain();bus.gain.value=0;bus.connect(AC.destination);nz=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate);const a=nz.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
  const own=bgm==='own'&&song,on=snd&&!document.hidden&&bgm!=='off',play=G&&!G.demo;
  if(own&&!songSrc){songSrc=AC.createMediaElementSource(song);songSrc.connect(bus)}
- bus.gain.setTargetAtTime(!on?0:G?.cut.length?.22:G?.pause||!play?.42:own?.6:.75,AC.currentTime,.08);
+ bus.gain.setTargetAtTime(!on?0:G?.cut.length?.14:G?.pause||!play?.42:own?.6:.75,AC.currentTime,.08);
  if(song){if(on&&own){if(song.paused)song.play().catch(()=>{})}else if(!song.paused)song.pause()}
  if(!on||own){nextT=0;return}
  // だれかの残りが1になったら、少し速くなる
@@ -127,7 +127,15 @@ function setS(f,s){f.s=s;f.t=0;f.pt=0;f.cing=0}
 function start(f,mv){f.mv=mv;setS(f,'atk');f.chg=0;f.aid++;f.sq=.12;sfx.swing()}
 const gain=(f,n)=>{if(G.t-f.ut<110)return;const a=f.mp;f.mp=Math.min(100,f.mp+n);if(a<100&&f.mp>=100&&!f.cpu&&!G.demo)[660,880,1320].forEach((h,i)=>tone(h,h,.12,'triangle',.1,i*.07))};
 // カットインの間は全員の画面を止める。通信中は、相手の技が届いた端末から順に止まる
-function cutIn(f){if(f.ca===f.aid)return;f.ca=f.aid;if(G.demo)return;G.cut.push({f,t:62});tone(180,900,.35,'sawtooth',.08);tone(90,45,.6,'triangle',.2,.3)}
+const CUT=88;
+// 技名のさけび声。端末の読み上げ音声を使う。[読み, 高さ, 速さ]。本人の声をまねたものではない
+const CRY=[['しっぷう！ダイビングキャッチ！',1.25,1.35],['じょうがい！フルスイング！',.7,1.2],['でんこうせっか！ベースラン！',1.5,1.5],['そうこうしゅ！トルネード！',1.1,1.35],['だいじしん！ストンプ！',.5,1.15],['てっぺき！ホームベース！',.85,1.25],['ごうきゅう！どまんなか！',1.15,1.25],['きえるまきゅう！さんれんとう！',.95,1.4]];
+const SY=window.speechSynthesis;let spoke=false;
+// iPhoneは、画面をさわったときに一度使っておかないと、あとから声が出ない
+const wakeVoice=()=>{if(spoke||!SY||!window.SpeechSynthesisUtterance)return;spoke=true;try{const u=new SpeechSynthesisUtterance(' ');u.lang='ja-JP';u.volume=0;SY.speak(u)}catch{}};
+for(const e of['pointerup','keydown'])addEventListener(e,wakeVoice,true);
+function cry(k){if(!snd||!SY||!window.SpeechSynthesisUtterance)return;try{if(SY.speaking||SY.pending)SY.cancel();const[t,p,r]=CRY[k],u=new SpeechSynthesisUtterance(t),v=SY.getVoices().find(v=>/^ja/i.test(v.lang));u.lang='ja-JP';if(v)u.voice=v;u.pitch=p;u.rate=r;u.volume=1;cry.u=u;SY.speak(u)}catch{}}
+function cutIn(f){if(f.ca===f.aid)return;f.ca=f.aid;if(G.demo)return;G.cut.push({f,t:CUT});tone(180,900,.35,'sawtooth',.08);tone(90,45,.6,'triangle',.2,.3)}
 function puff(x,y,n,col,sp=4){for(let i=0;i<n;i++){const a=Math.random()*TAU,v=sp*(.4+Math.random());fx.push({k:'p',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1,r:4+Math.random()*7,c:col,l:22,m:22})}}
 function hitFx(x,y,p){fx.push({k:'s',x,y,r:26+p*2.2,a:Math.random()*3,l:12,m:12});puff(x,y,Math.min(12,4+p/3|0),'#ffc62b',5+p*.15);shake=Math.max(shake,Math.min(16,p*.55));sfx.hit(p)}
 
@@ -288,7 +296,7 @@ function readHuman(n,two){const o=blank(),K=two?K2[n]:K1;for(const k in K)if(K[k
 /* ---------- step ---------- */
 function step(){
  if(G.pause&&!G.net)return;
- if(G.cut.length){if(--G.cut[0].t<=0)G.cut.shift();return}
+ if(G.cut.length){const q=G.cut[0];if(!q.said){q.said=1;cry(q.f.c)}if(--q.t<=0)G.cut.shift();return}
  if(G.cd>0){G.cd--;if(G.cd===180||G.cd===120||G.cd===60)sfx.cnt();if(G.cd===20)sfx.go()}
  G.t++;PL=plats();const ready=G.cd<=20;
  let h=0;
@@ -449,7 +457,7 @@ function render(){
  const say=(t,s)=>{g.font=`${s}px "Dela Gothic One",sans-serif`;g.textAlign='center';g.lineJoin='round';g.lineWidth=s*.2;g.strokeStyle=INK;g.strokeText(t,W/2,H*(H<500?.36:.4));g.fillStyle='#fffaf0';g.fillText(t,W/2,H*(H<500?.36:.4))};
  const bg=Math.min(130,W/5);if(G.cd>20)say(String(Math.min(3,Math.ceil((G.cd-20)/60))),bg);else if(G.cd>0)say('プレイボール！',bg*.62);if(G.over&&G.over<110)say('ゲームセット！',bg*.62);$('pad').style.opacity=G.cut.length?0:1;if(G.cut.length)drawCut(G.cut[0])}
 function drawCut(q){
- const f=q.f,k=f.c,e=62-q.t,I=calm?1:1-(1-Math.min(1,e/11))**3,O=q.t<9?q.t/9:1,h=Math.min(H*.52,330),cy=H*.5,ac=COL[k][4],sl=h*.16;
+ const f=q.f,k=f.c,e=CUT-q.t,I=calm?1:1-(1-Math.min(1,e/11))**3,O=q.t<9?q.t/9:1,h=Math.min(H*.52,330),cy=H*.5,ac=COL[k][4],sl=h*.16;
  g.save();g.globalAlpha=.62*I*O;g.fillStyle='#120a1c';g.fillRect(0,0,W,H);g.globalAlpha=1;
  const hh=h/2*(O<1?O:Math.min(1,.2+I));g.beginPath();g.moveTo(0,cy-hh+sl);g.lineTo(W,cy-hh-sl);g.lineTo(W,cy+hh-sl);g.lineTo(0,cy+hh+sl);g.closePath();g.fillStyle=ac;g.fill();g.save();g.clip();
  g.fillStyle='#ffffff38';for(let i=0;i<16;i++){const y=cy-hh-sl+(i*67%100)/100*(hh*2+sl*2),w=W*(.25+(i*37%50)/100),x=calm?(i*173)%W:W-((e*(26+i%5*9)+i*211)%(W+w));g.save();g.translate(x,y);g.rotate(-Math.atan2(sl*2,W));g.fillRect(0,0,w,3+i%4*3);g.restore()}
@@ -568,7 +576,7 @@ for(const b of document.querySelectorAll('[data-bgm]'))b.onclick=()=>{if(b.datas
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const t=new Audio(),u=URL.createObjectURL(f),ok=await new Promise(r=>{t.onloadedmetadata=()=>r(true);t.onerror=()=>r(false);t.src=u;setTimeout(()=>r(false),8000)});URL.revokeObjectURL(u);
  if(!ok){$('songname').textContent='この曲は再生できませんでした。MP3かM4Aのファイルを選んでください。';return}setSong(f);setBgm('own');try{await dbDo('readwrite',o=>o.put({b:f,n:f.name},'song'))}catch{$('songname').textContent+='（保存できなかったので、次に開いたときは選び直してください）'}};
 dbDo('readonly',o=>o.get('song')).then(v=>{if(v?.b&&!song){setSong(v.b);songName=v.n||songName;bgmUi()}}).catch(()=>{});
-$('snd').onclick=()=>{snd=!snd;sndUi();try{localStorage.setItem('bk-snd',snd?'1':'0')}catch{}};const sndUi=()=>{$('snd').textContent='音 '+(snd?'オン':'オフ');$('snd').setAttribute('aria-pressed',snd)};sndUi();
+$('snd').onclick=()=>{snd=!snd;sndUi();if(!snd)try{SY?.cancel()}catch{}try{localStorage.setItem('bk-snd',snd?'1':'0')}catch{}};const sndUi=()=>{$('snd').textContent='音 '+(snd?'オン':'オフ');$('snd').setAttribute('aria-pressed',snd)};sndUi();
 $('keys').innerHTML=[['移動','A・D（または矢印キー）'],['ジャンプ','Space'],['攻撃','J（またはZ）'],['必殺','K（またはX）'],['ガード','L（またはC）'],['超必殺','I（またはV）。MPが満タンのとき'],['ふたり対戦','P1は WASD・F攻撃・G必殺・Hガード・Space・R超必殺。P2は 矢印・K攻撃・L必殺・;ガード・Oジャンプ・I超必殺'],['そのほか','ゲームパッドとスマホのタッチ操作も使えます']].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
 demo();if(/^#\d{4}$/.test(location.hash)){$('code').value=location.hash.slice(1);history.replaceState(null,'',location.pathname);opts();show('online');err('名前を入れて「入る」を押してください。')}else show('title');
 let lt=performance.now(),acc=0;
