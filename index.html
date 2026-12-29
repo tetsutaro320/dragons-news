@@ -382,8 +382,20 @@ function kouji(){
 // 他球団は salary-npb.json: {season, asof, src, teams:{球団id:[[名前, 守備, 年俸, 前の年]]}}。押したときに読む
 let YN=null,yo=TEAMS.some((t,i)=>i&&t[0]===ls.get('yo'))?ls.get('yo'):'giants',yp='全員',ynS='';const POS=['全員','投手','捕手','内野手','外野手'];
 async function loadYN(){if(ynS==='wait'||YN)return;ynS='wait';try{const r=await fetch('salary-npb.json',{cache:'no-cache'});if(!r.ok)throw 0;const v=await r.json();if(!v?.teams)throw 0;YN=v;ynS=''}catch{ynS='err'}if(tab==='nenpo')nenpo()}
+// MLBは salary-mlb.json: {season, asof, rate:1ドルの円, src, rows:[{n:名前, c:球団, pos, d:契約の1年あたり（万ドル）, bd, jp:日本人なら1, note}]}。日本人のほかは3,000万ドル以上
+let ML=null,mlS='',mv='日本人選手';
+async function loadML(){if(mlS==='wait'||ML)return;mlS='wait';try{const r=await fetch('salary-mlb.json',{cache:'no-cache'});if(!r.ok)throw 0;const v=await r.json();if(!Array.isArray(v?.rows))throw 0;ML=v;mlS=''}catch{mlS='err'}if(tab==='nenpo'&&yk==='MLB')nenpo()}
+const usd=v=>v.toLocaleString()+'万ドル',oku=v=>{const o=v/1e4;return`約${o>=10?Math.round(o):Math.round(o*10)/10}億円`};
+function mlb(p,top){
+ const S=ML||{rows:[]},jp=mv==='日本人選手',a=S.rows.filter(x=>jp?x.jp:x.d>=3000).sort((x,y)=>y.d-x.d);
+ p.replaceChildren(...top,chips(['日本人選手','全体ランキング'].map(x=>[x,x]),mv,v=>{mv=v;nenpo()}),el('h2','',`${S.season?S.season+'年 ':''}MLB ${jp?'日本人選手の年俸':'年俸ランキング'}`));
+ if(a.length)p.append(el('p','note',`契約の総額を年数で割った、1年あたりの金額です。円は1ドル${S.rate}円で計算した目安です。${jp?'契約が決まっていない選手や、金額がわからない選手は載っていません。':'3,000万ドル以上の選手です。色つきは日本人選手。'}`),...a.map(x=>{const r=el('div','y'+(!jp&&x.jp?' dr':'')),w=el('div'),v=el('div','r',oku(x.d*S.rate));
+  w.append(el('b','',x.n),el('span','ps',[x.c,x.pos,age(x)].filter(Boolean).join('　')));if(x.note)w.append(metas([x.note]));v.append(el('small','',usd(x.d)));r.append(el('span','',1+a.filter(q=>q.d>x.d).length),w,v);return r}));
+ else p.append(el('p','empty',mlS==='err'?'年俸を読み込めませんでした。もう一度「MLB」を押してください。':'読み込み中…'));
+ if(S.asof)p.append(by([`${day(S.asof)}時点の一覧をもとにしています。`,...S.src.map(s=>site(s.url,s.title))]))}
 function nenpo(){
- const all=yk==='全球団ランキング',o=all||yk==='他球団',p=$('p-nenpo'),S=o?YN||{}:Y,top=[chips([...POS,'他球団','全球団ランキング'].map(x=>[x,x]),yk,v=>{yk=v;if(!POS.includes(v)&&!YN){ynS='';loadYN()}nenpo()})];
+ const all=yk==='全球団ランキング',o=all||yk==='他球団',p=$('p-nenpo'),S=o?YN||{}:Y,top=[chips([...POS,'他球団','全球団ランキング','MLB'].map(x=>[x,x]),yk,v=>{yk=v;if(v==='MLB'){if(!ML){mlS='';loadML()}}else if(!POS.includes(v)&&!YN){ynS='';loadYN()}nenpo()})];
+ if(yk==='MLB')return mlb(p,top);
  if(o)top.push(...(all?[]:[pickBox('球団',TEAMS.slice(1).map(t=>[t[0],t[1]]),yo,v=>{yo=v;ls.set('yo',v);nenpo()})]),chips(POS.map(x=>[x,x]),yp,v=>{yp=v;nenpo()}));
  const obj=(t,r)=>({name:r[0],pos:r[1]||'',y:r[2],prev:r[3],c:t}),src=!o?Y.rows.map(x=>({...x,c:'dragons'})):!YN?[]:all?[...Y.rows.map(x=>({...x,c:'dragons'})),...Object.entries(YN.teams).flatMap(([t,L])=>L.map(r=>obj(t,r)))]:(YN.teams[yo]||[]).map(r=>obj(yo,r)),k=o?yp:yk;
  const rs=src.filter(x=>k==='全員'||x.pos===k),a=rs.filter(x=>x.y!=null).sort((x,y)=>y.y-x.y).slice(0,all?100:999),z=all?[]:rs.filter(x=>x.y==null),row=(x,n)=>{const r=el('div','y'+(all&&x.c==='dragons'?' dr':'')),w=el('div'),v=el('div','r',x.y==null?'未発表':yen(x.y)),d=x.prev==null||x.y==null?null:x.y-x.prev;
