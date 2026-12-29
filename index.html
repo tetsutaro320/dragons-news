@@ -199,7 +199,11 @@ function cheer(){if(winOn||WIN&&winDemo||document.hidden)return;let g=WIN?{d:'�
  size();addEventListener('resize',size);addEventListener('keydown',key);if(!calm)raf=requestAnimationFrame(step);o.onclick=()=>{if(performance.now()-t0>500)close()};b.focus({preventScroll:true})}
 function mood(){heat();if(got)cheer();const g=last(),k=REN!=null?REN>0?'win':'lose':g?{'○':'win','●':'lose'}[wl(g)]||'':'',r=$('ryu');const f=form(),big=k==='win'&&(REN>2||f.k==='○'&&f.n>2);if((r.dataset.mood||'')!==k)r.dataset.mood=k;r.classList.toggle('streak',big);r.setAttribute('aria-label',{win:'勝って喜ぶ竜とコアラの絵',lose:'負けて怒る竜とコアラの絵'}[k]||'野球をする竜とコアラの絵')}
 // 開いたとき、開幕までの日数を画面いっぱいで見せる。上の数字を押すと、もう一度見られる
-let kopSeen=false,kopOn=false,kopTouch=false;for(const e of['pointerdown','keydown'])addEventListener(e,()=>{kopTouch=true},{once:true,capture:true});
+let kopSeen=false,kopOn=false,hidAt=0;
+// 古いページが端末に残っていたら、新しいほうを一度だけ読み直す（友達用ページだけ）
+const newer=async()=>{if(!window.KIROKU)return;try{const r=await fetch(location.pathname,{method:'HEAD',cache:'no-store'}),m=r.ok&&r.headers.get('last-modified'),t=Date.parse(m);if(t&&t-Date.parse(document.lastModified)>2000&&sessionStorage.getItem('newer')!==m){sessionStorage.setItem('newer',m);location.reload()}}catch{}};newer();
+// しばらく離れてから戻ったときも、開いたときと同じように見せる
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();return}const back=hidAt&&Date.now()-hidAt>6e5;if(back)newer();if(back||!kopSeen){kopSeen=false;if(tab===''&&got)hero()}});
 function kaiShow(N,g){if(kopOn||document.hidden)return;kopOn=true;
  const o=el('div'),c=el('canvas'),x=c.getContext('2d'),w=el('div','in'),num=el('div','num'+(N>99?' k3':'')),nb=el('b'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,set=v=>{nb.textContent=num.dataset.n=v},y=$('ryu').cloneNode(true),b=el('button','','とじる');
  o.id='kop';o.setAttribute('role','dialog');o.setAttribute('aria-label',`開幕まで あと${N}日`);y.removeAttribute('id');y.removeAttribute('role');y.setAttribute('class','');y.dataset.mood='win';y.querySelectorAll('.n,.lose').forEach(e=>e.remove());y.setAttribute('aria-hidden','true');num.append(nb);num.setAttribute('aria-hidden','true');
@@ -234,7 +238,7 @@ function hero(){
  const L=now?liveOf(t):null,going=L&&!L.end&&!g.score;
  box.append(el('div',going?'lnow':'',going?`試合中　${L.st}`:L?.end===2?'きょうの試合　中止':now&&g.score?'きょうの試合　終了':now?op?.n===0?'きょう開幕！':'きょうの試合':wait?g.d.slice(0,4)+'年 開幕まで':`次の試合　あと${n}日`),el('h2','',going?`中日 ${L.us}-${L.them} ${opp(g)}`:now&&g.score?`${wl(g)} ${g.score.join('-')} ${opp(g)}`:`${opp(g)}戦`),el('p','',[day(g.d).replace(/^\d+年/,''),g.time||'開始時刻は未発表',g.place,g.kind].filter(Boolean).join('　')));
  const h2=box.children[1];
- if(wait){const w=el('div','kai'+(op.n>99?' k3':'')),b=el('b','',op.n);w.setAttribute('aria-label',`あと${op.n}日`);w.append(el('span','','あと'),b,el('span','','日'));h2.before(w);w.onclick=()=>kaiShow(op.n,op.g);w.title='押すと、もう一度見られます';if(got&&!kopSeen){kopSeen=true;if(!kopTouch&&scrollY<60&&!winOn)kaiShow(op.n,op.g)}h2.className='sc';h2.textContent='開幕戦　'+opp(g)+'戦';const m=op.n===1?'いよいよ、あした！':op.n<4?'もう目の前！':op.n<8?'あと1週間を切った！':op.n<11?'カウントダウン開始！':op.n<31?'あと1か月を切った！':op.n<51?'もうすぐ春！':'';if(m)w.after(el('p','kmsg',(KAI!=null?'見本　':'')+m));
+ if(wait){const w=el('div','kai'+(op.n>99?' k3':'')),b=el('b','',op.n);w.setAttribute('aria-label',`あと${op.n}日`);w.append(el('span','','あと'),b,el('span','','日'));h2.before(w);w.onclick=()=>kaiShow(op.n,op.g);w.title='押すと、もう一度見られます';if(got&&!kopSeen&&!winOn&&!document.hidden){kopSeen=true;kaiShow(op.n,op.g)}h2.className='sc';h2.textContent='開幕戦　'+opp(g)+'戦';const m=op.n===1?'いよいよ、あした！':op.n<4?'もう目の前！':op.n<8?'あと1週間を切った！':op.n<11?'カウントダウン開始！':op.n<31?'あと1か月を切った！':op.n<51?'もうすぐ春！':'';if(m)w.after(el('p','kmsg',(KAI!=null?'見本　':'')+m));
   if(!kaiRun&&got&&!kopOn&&!matchMedia('(prefers-reduced-motion:reduce)').matches){kaiRun=true;w.classList.add('pop');const s=performance.now(),N=op.n,f=q=>{const p=Math.min(1,(q-s)/1100),v=Math.round(N+(1-p)**3*(365-N));if(b.isConnected){b.textContent=v;if(p<1)requestAnimationFrame(f)}};requestAnimationFrame(f)}}
  else if(op?.n>0&&KAI==null)box.append(el('p','kl',`開幕まで あと${op.n}日`));
  if(now&&(going||g.score))h2.className='sc';
