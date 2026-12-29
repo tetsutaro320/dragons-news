@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>てつやのドラゴンズニュース</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#003f9e">
+<meta name="theme-color" content="#0b2a78">
 <meta name="apple-mobile-web-app-title" content="てつやのドラゴンズ">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Oxanium:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#081027);--ink:light-dark(#0b1738,#eef2ff);--sub:light-dark(#525d7a,#a9b5d6);--line:light-dark(#d5dbea,#26345c);--blue:light-dark(#003f9e,#06307c);--link:light-dark(#0a3fa8,#9dbcff);--red:#e0263c;--soft:light-dark(#e9effc,#142149)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -112,10 +112,113 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
 #kop.calm *{animation:none!important}#kop.calm .k2,#kop.calm .k3t,#kop.calm svg{opacity:1}
 @keyframes ksp{to{transform:rotate(360deg)}}@keyframes kshake{0%,100%{transform:none}10%{transform:translate(-18px,12px) rotate(-1.5deg)}25%{transform:translate(16px,-12px) rotate(1.5deg)}45%{transform:translate(-11px,-7px)}65%{transform:translate(8px,6px)}85%{transform:translate(-4px,2px)}}@keyframes kslam{from{transform:scale(3.4) rotate(-9deg);opacity:0}to{transform:none;opacity:1}}@keyframes kbeat{to{transform:scale(1.06)}}@keyframes kshine{to{background-position:-60% 0,0 0}}@keyframes kpop{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}@keyframes kin{from{transform:translateX(-110vw) skewX(-8deg);opacity:1}to{transform:skewX(-8deg);opacity:1}}@keyframes kjump{to{transform:translateY(-14px)}}@keyframes kbu{from{transform:translate(-2px,1px)}to{transform:translate(2px,-1px)}}
 #top .kai{cursor:pointer}@media(prefers-reduced-motion:no-preference){#top .kai b{animation:kglow 1.1s ease-in-out infinite alternate}@keyframes kglow{from{filter:drop-shadow(0 0 2px #ffb01f)}to{filter:drop-shadow(0 0 16px #ff8a00) drop-shadow(0 0 30px #ff4d5e)}}}
+</style>
+<style>
+/* ===== 見た目（夜のスタジアム）。上の<style>より後に効く ===== */
+:root,:root[data-theme]{color-scheme:dark;--bg:light-dark(#fff,#050b1e);--ink:light-dark(#0b1738,#f3f6ff);--sub:light-dark(#525d7a,#b3c0e2);--line:light-dark(#d5dbea,#223058);--blue:light-dark(#003f9e,#2160f0);--link:light-dark(#0a3fa8,#9cc3ff);--red:#e0263c;--soft:light-dark(#e9effc,#172650);--pan:light-dark(#fff,#0d1735);--edge:light-dark(#d5dbea,#26376b);--gold:#ffd34d;--dock:calc(84px + env(safe-area-inset-bottom,0px))}
+html{background:#050b1e}
+body{background:linear-gradient(#0b2a78 0,#07174a 260px,#050b1e 620px) no-repeat #050b1e;padding-bottom:var(--dock);min-height:100svh}
+button,select{border-radius:12px}
+:focus-visible{outline-color:var(--gold)}
+/* 上 */
+header,body.sub header[data-fx],header[data-fx]{background:none;border:0;box-shadow:none;padding-block:calc(12px + env(safe-area-inset-top,0px)) 0;overflow:visible;z-index:1}
+header[data-fx^=f]{padding-bottom:0!important}
+.other header{background:linear-gradient(var(--blue),transparent)}
+h1,.reading h1{font-size:19px;line-height:1.2;color:#fff!important}h1 span{display:inline;font-size:1em}
+.bar{min-height:44px}
+#fx{height:calc(100% + 20px)}
+#ren{margin:6px auto 0;border-radius:99px;font-size:16px;position:relative;z-index:2}header:not([data-fx=""]):has(#ren:not([hidden])) #ryu{margin-top:-74px}
+/* ホームの輪 */
+#stage{position:relative;display:grid;justify-items:center;padding-top:4px}
+#stage .floor{position:absolute;left:50%;bottom:-4px;width:min(100vw,620px);transform:translateX(-50%);z-index:-1;height:auto}
+#ring{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(196px,54vw,236px) minmax(0,1fr);align-items:center;justify-items:center}
+#ring.solo{grid-template-columns:clamp(270px,78vw,330px);justify-content:center}
+#ring .core{position:relative;width:100%;aspect-ratio:1;display:grid;place-content:center;justify-items:center;text-align:center;line-height:1.3;padding:0 22px 26px}
+#ring .core>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#ring .core p{margin:0;font-size:16px;font-weight:700;color:#d3e0ff;white-space:nowrap}
+#ring .core .st{color:var(--gold)}#ring .core .on{background:var(--red);color:#fff;border-radius:99px;padding:1px 12px}
+#ring .sc{font:700 clamp(46px,14.5vw,62px)/1.1 "Oxanium","Zen Kaku Gothic New",sans-serif;white-space:nowrap;text-shadow:0 0 22px #4f8dff}
+#ring .core.w .sc{color:var(--gold);text-shadow:0 0 22px #ff9d1f}
+#ring .tm{text-align:center;line-height:1.3;font-size:16px;color:#d3e0ff}#ring .tm b{display:grid;place-items:center;width:clamp(66px,19vw,88px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;background:var(--c);border:3px solid #fff;color:#fff;font-size:clamp(17px,5vw,21px);font-weight:900;letter-spacing:-.04em;box-shadow:0 0 22px color-mix(in srgb,var(--c) 65%,#fff 10%)}#ring .tm b.l{font-size:clamp(11px,3.2vw,15px)}
+#ring .kai{display:grid;justify-items:center;gap:0;margin:0;font-size:22px;cursor:pointer}#ring .kai b,#ring .kai.k3 b{font:700 clamp(112px,34vw,148px)/.95 "Oxanium","Dela Gothic One",sans-serif;background:linear-gradient(100deg,#ffc21f 20%,#fff7cf 45%,#ffc21f 60%,#ff9d1f 90%) 0/220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px #ff8a0088)}#ring .kai.k3 b{font-size:clamp(84px,26vw,112px)}
+#ryu,header:has(.kai) #ryu,.sub #ryu{--w:148px;position:relative;top:auto!important;right:auto!important;bottom:auto!important;width:var(--w);margin-top:-74px;z-index:1}
+/* ホーム以外は小さく右上 */
+.sub #stage,.news #stage{position:absolute;right:max(14px,calc((100vw - 1080px)/2));top:calc(8px + env(safe-area-inset-top,0px));padding:0;z-index:1}
+.sub #ring,.news #ring,.sub .floor,.news .floor,.reading #stage{display:none}
+.sub #ryu,.news #ryu,header:not([data-fx=""]):has(#ren:not([hidden])) .sub #ryu{--w:92px;width:92px;margin:0!important}
+.sub #ren,.news #ren{margin-left:0}
+/* 上の文字 */
+#top,body.sub #top{max-width:680px!important;margin:12px auto 0;padding-right:0}body.sub #top,.news #top{margin-inline:0}
+#top>*,body:not(.other) #top>div:first-child,body:not(.news) #top h2,body.sub #top p{padding-right:0;min-height:0}
+body.sub #top h2{font-size:32px;margin:0 0 2px;line-height:1.2}body.sub #top p{font-size:16px;font-weight:700;color:#c4d4ff}
+body:not(.sub):not(.news) #top{text-align:center}body:not(.sub):not(.news) #top .spb,body:not(.sub):not(.news) #top .lsw{margin-inline:auto}
+body:not(.sub):not(.news) #top h2{font-size:clamp(22px,6.4vw,30px);margin:0 0 2px}
+#top .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#top .btn,#top a.btn{display:inline-flex;align-items:center;justify-content:center;width:auto;background:var(--blue);color:#fff;border-radius:99px;padding:0 22px;margin:12px 5px 0;min-height:48px}
+#top .kmsg{margin:8px auto 0;border-radius:99px}#top .kl{margin-top:8px}
+#top .tvh,#top .tkh{background:#0d1735cc;border:1px solid var(--edge);border-radius:14px;padding:11px 14px;font-size:16px;line-height:1.5;text-align:left}
+#top .tdy{background:var(--pan);color:var(--ink);color-scheme:dark;border:1px solid var(--edge);border-radius:16px;text-align:left}#top .tdy .err{color:#ff9aa6}#top .hero .mv,.tdy .mv{border-color:var(--line)}
+.spb div,.lsw{background:var(--pan);color:var(--ink);border:1px solid var(--edge);border-radius:14px}.spb span,.spb small,.lsc th{color:var(--sub)}.lsc td{border-color:var(--line)}.lsc .tot{color:var(--gold)}
+.air{background:#0d1735cc;border:1px solid var(--edge);border-radius:14px;text-align:left}
+/* 下のメニュー */
+#tabs{position:fixed;inset:auto 0 0;top:auto;z-index:20;margin:0 auto;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(8px + env(safe-area-inset-bottom,0px));background:#081230;border:0;border-top:1px solid #2a3d78;gap:2px}
+#tabs button,#tabs button[aria-current=page]{flex:1 1 0;min-height:60px;display:grid;place-content:center;justify-items:center;gap:2px;border:0;border-radius:18px;font-size:13px;font-weight:700;line-height:1.2;color:#b3c0e2}
+#tabs svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tabs button[aria-current=page]{color:#fff;background:linear-gradient(#2a6bff,#1546c4);box-shadow:0 0 18px #2a6bff88}
+@media(min-width:700px){#tabs{width:560px;bottom:14px;border:1px solid #2a3d78;border-radius:26px;padding:6px}}
+@media(max-height:460px){#tabs{position:static;width:auto}body{padding-bottom:0}}
+#seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:16px max(16px,calc((100vw - 1080px)/2)) 0;padding:4px;border-radius:16px;background:var(--pan);border:1px solid var(--edge)}#seg:empty,.reading #seg{display:none}
+#seg button{min-height:46px;color:var(--sub)}#seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+/* 中身 */
+main{padding-top:4px}footer{font-size:14px;color:#a9b6d8}
+.chips{gap:8px;scrollbar-width:none}.chips::-webkit-scrollbar,#cats::-webkit-scrollbar{display:none}#cats{scrollbar-width:none}
+.chips button,#cats button{border-radius:99px;padding:0 17px}.btn{border-radius:99px}
+.rec,.box{background:var(--pan);border:1px solid var(--edge);border-radius:20px;padding:16px 14px;margin-top:16px}
+.rec .t{align-items:center;font-size:20px}.rec .t strong{font:700 54px/1 "Oxanium","Zen Kaku Gothic New",sans-serif;color:#fff;text-shadow:0 0 22px #4f8dff}
+.vs{gap:6px;margin-top:12px}.vs div{border-radius:12px;padding:8px 0 10px;position:relative;overflow:hidden}.vs div::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:calc(var(--p)*1%);background:var(--gold)}
+.r,.p1 .r,.s .r,.vs div,.st td{font-family:"Oxanium","Zen Kaku Gothic New",sans-serif;font-weight:700}.r small{font-family:"Zen Kaku Gothic New",sans-serif}
+.g,.y,.s,.mv,.p1,.tvr,.p1.top,.g.now,.y.dr{background:var(--pan);border:1px solid var(--edge);border-radius:16px;padding:12px 14px;margin:8px 0 0}
+.box .s,.box .g,.box .tvr,.tdy .mv,.box .mv{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;margin:0}
+.g{grid-template-columns:78px minmax(0,1fr) auto}.g.now,.y.dr,.p1.top{border-color:#4f8dff;background:light-dark(#e9effc,#13245a)}
+.y{grid-template-columns:28px minmax(0,1fr) auto;position:relative;overflow:hidden;gap:0 8px}.y::after,.p1::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:calc(var(--p,0)*1%);background:linear-gradient(90deg,#2160f0,#8fc0ff)}
+.p1{position:relative;overflow:hidden;grid-template-columns:54px minmax(0,1fr) auto;padding:14px 14px 18px}.p1::after{height:6px}.p1.top::after{background:linear-gradient(90deg,#ff9d1f,#ffd34d)}
+.p1 .av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-size:22px;font-weight:900;position:relative}.p1 .av i{position:absolute;right:-5px;bottom:-5px;font-style:normal;font-size:13px;line-height:22px;min-width:22px;border-radius:99px;background:#fff;color:#0b1738;text-align:center;padding:0 4px;white-space:nowrap}.p1.top .av{background:#c97a00}.p1.top .av i{background:var(--gold)}.p1 .r{font-size:36px}.p1.top .r{color:var(--gold)}
+.p1 b{font-size:22px}.bdg,.k,.ha{border-radius:99px!important}.p1 .bdg{font-size:14px;padding:0 10px}
+.pane h3{border:0;padding:0;font-size:20px}.pane h3::before{content:"";display:inline-block;width:10px;height:10px;margin-right:9px;transform:rotate(45deg) translateY(-2px);background:#4f8dff}.pane h3.bad::before{background:#ff5a6c}.tvr h3::before,.pf h3::before,.grk h3::before{display:none}
+.day{border:0;display:block}.day h3{margin-top:22px}
+.pf,.rko,.lk,.mg,#q,.ppl input,.sel select{border-radius:12px}.who button{border-radius:14px}
+.stad{border-radius:20px}#p-game canvas{border-radius:20px;width:min(100%,520px,calc((100svh - 250px)*.9));scroll-margin:16px 0 180px}.ghit{border-radius:16px}.golink{border-radius:16px}
+.more{background:var(--pan);border:1px solid var(--edge);border-radius:16px;padding:14px;margin-top:8px}
+/* 日程のカレンダー */
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px}.ch h2{margin:0}.ch .chips{padding:0;flex:none}.ch .chips button{min-height:40px;padding:0 13px;font-size:15px}
+.mc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 0}.mc>span{text-align:center;font-size:14px;color:var(--sub)}
+.mc>div,.mc>button{min-height:66px;border-radius:12px;padding:5px 0;display:grid;align-content:start;justify-items:center;line-height:1.25;font-size:14px;color:#8d9cc4;white-space:nowrap;overflow:hidden}
+.mc>button{background:var(--pan);border:1px solid var(--edge);color:var(--ink)}.mc>button.h{background:#1c4fd0;border-color:#5f93ff}.mc>button b{font-size:clamp(12px,3.5vw,15px);font-weight:900;letter-spacing:-.05em}.mc>button small{font:700 clamp(12px,3.3vw,14px)/1.3 "Oxanium","Zen Kaku Gothic New",sans-serif}.mc small.win{color:var(--gold)}.mc small.lose{color:#ff9aa6}
+.mc>button.t{outline:2px solid #fff;outline-offset:-2px}.mc>button[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:-1px}.mc .off{opacity:.55}.mc i{width:18px;height:4px;border-radius:9px;background:var(--gold);margin-top:3px}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--sub);margin:8px 0 0}.lg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--pan);border:1px solid var(--edge)}.lg .a::before{background:#1c4fd0}.lg .c::before{background:var(--gold);height:4px;width:16px;vertical-align:4px;border:0}
+/* ニュースは白い紙 */
+.news main,.reading main{color-scheme:light;background:var(--bg);color:var(--ink);border-radius:26px 26px 0 0;margin-top:18px;padding-top:6px;padding-bottom:20px}
+.news #home .day{border-bottom:1px solid var(--line)}
+body.news:not(.reading) #top:not(:empty){background:#fff;color:#0b1738;color-scheme:light;border-radius:20px;padding:16px!important;margin-top:18px}.news #top p{color:#525d7a}
+.news .pick{margin-top:10px;max-width:calc(100% - 112px)!important}#big{border-radius:18px;padding:14px 16px 6px}#big span{border-radius:99px}
+.act button,.nav button{border-radius:14px}
+.news footer,.reading footer{margin-top:0;padding-top:24px}
+@media(prefers-reduced-motion:no-preference){main.in{animation:pin .32s cubic-bezier(.2,.8,.3,1)}@keyframes pin{from{opacity:0;transform:translateY(18px)}}#ring .tk2{animation:tw 2.4s ease-in-out infinite alternate}@keyframes tw{from{opacity:.55}}}
+@media(min-width:820px){body:not(.sub):not(.news) #top{padding-right:0}.other #ryu{display:none}}
+@media(max-width:359px){#ring .core p{font-size:14px}}
+#stage .floor{-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.p1>.av{color:#fff}#top>p{text-wrap:balance}#ring .kai span{font-size:26px;line-height:1.1}
+.y{padding-inline:12px}.y b{font-size:20px}.y .r{font-size:19px}.y .ps,.y .meta{font-size:15px}.y .bit{margin-right:9px}
+#ring .kai span{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900}
+#top .tvh,#top .tkh{text-wrap:pretty;max-width:none}#top .sp{display:inline-block;margin:0 .5em}
+.vs span{font-size:min(14px,3.5vw)}.rec .t{margin-top:8px}.vs div,.vs span{font-weight:900}
+#stage .floor{-webkit-mask:radial-gradient(50% 62% at 50% 50%,#000 45%,transparent);mask:radial-gradient(50% 62% at 50% 50%,#000 45%,transparent)}
+body:has(#p-game:not([hidden]) canvas.live) #tabs{display:none}
+body.sub header #ryu,body.news header #ryu{--w:92px!important;width:92px!important;margin:0!important}
 </style></head><body>
 <header><canvas id="fx" aria-hidden="true"></canvas><p id="ren" hidden></p>
 <div class="bar"><h1><span>てつやの</span>ドラゴンズニュース</h1><button id="go" hidden>最新ニュースを取得</button></div>
-<svg id="ryu" viewBox="0 0 292 206" role="img" aria-label="野球をする竜とコアラの絵"><g stroke="#0b1738" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<div id="stage"><svg class="floor" viewBox="0 0 620 190" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6bff" stop-opacity="0"/><stop offset="1" stop-color="#2f6bff" stop-opacity=".5"/></linearGradient></defs><path d="M310 178 620 60V190H0V60z" fill="url(#fl)"/><path d="M310 178 660 45M310 178-40 45M310 178 455 122 310 84 165 122zM60 83Q310-22 560 83" fill="none" stroke="#7fb0ff" stroke-width="2.5" opacity=".75"/><g fill="#fff"><path d="m455 116 14 6-14 6-14-6zM310 79l12 5-12 5-12-5zM165 116l14 6-14 6-14-6z"/></g></svg><div id="ring"></div><svg id="ryu" viewBox="0 0 292 206" role="img" aria-label="野球をする竜とコアラの絵"><g stroke="#0b1738" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M58 172Q18 184 10 150Q8 138 18 132Q20 158 48 150Z" fill="#3f86f5"/><path d="M18 134L4 128L10 112L24 120Z" fill="#ff4d5e"/>
 <path d="M44 118Q18 100 10 76Q30 78 36 88Q38 76 34 66Q56 78 62 104Z" fill="#ff4d5e"/>
 <path d="M50 108Q42 196 60 198H112Q130 196 122 108Z" fill="#3f86f5"/><path d="M64 134Q58 192 70 196H102Q114 192 106 134Z" fill="#fff1cf"/><path d="M63 156H108M63 174H109" fill="none" stroke="#e3c98f" stroke-width="3"/>
@@ -135,10 +238,11 @@ summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var
 <path d="M186 50C224 50 238 74 236 102C234 130 214 142 186 142C158 142 138 130 136 102C134 74 148 50 186 50Z" fill="#c3cad8"/>
 <path d="M140 82Q142 38 186 36Q230 38 232 82Q186 62 140 82Z" fill="#1557cf"/><path d="M146 76Q186 56 226 76Q232 88 222 88Q186 72 150 88Q140 88 146 76Z" fill="#fff"/><circle cx="186" cy="36" r="4" fill="#fff"/>
 <path d="M186 98Q199 98 198 112Q196 126 186 126Q176 126 174 112Q173 98 186 98Z" fill="#2a3147"/><g class="n"><path d="M178 131Q186 138 194 131" fill="none" stroke-width="3.5"/></g><path class="win" d="M174 129Q186 133 198 129Q196 141 186 141Q176 141 174 129Z" fill="#b3142a" stroke-width="3"/><path class="lose" d="M176 136Q186 127 196 136" fill="none" stroke-width="4"/></g>
-<g><g class="n"><ellipse cx="159" cy="105" rx="10" ry="13" fill="#0b1738"/><ellipse cx="213" cy="105" rx="10" ry="13" fill="#0b1738"/><path d="M150 110a10 10 0 0 0 18 0ZM204 110a10 10 0 0 0 18 0Z" fill="#3f86f5"/><circle cx="155" cy="99" r="4.6" fill="#fff"/><circle cx="209" cy="99" r="4.6" fill="#fff"/><circle cx="163" cy="111" r="2.4" fill="#fff"/><circle cx="217" cy="111" r="2.4" fill="#fff"/></g><path class="win" d="M148 110Q159 90 170 110M202 110Q213 90 224 110" fill="none" stroke="#0b1738" stroke-width="5.5" stroke-linecap="round"/><g class="lose"><path d="M149 98L171 107Q171 119 160 119Q149 117 149 98ZM223 98L201 107Q201 119 212 119Q223 117 223 98Z" fill="#0b1738"/><circle cx="162" cy="110" r="2.6" fill="#fff"/><circle cx="210" cy="110" r="2.6" fill="#fff"/><path d="M145 93L172 104M227 93L200 104" stroke="#0b1738" stroke-width="5.5" stroke-linecap="round"/></g><ellipse cx="149" cy="124" rx="7" ry="4.5" fill="#ff8fa3"/><ellipse cx="223" cy="124" rx="7" ry="4.5" fill="#ff8fa3"/><ellipse cx="181" cy="104" rx="4" ry="2.6" fill="#8f9ab3"/><path d="M155 58Q166 47 182 45" fill="none" stroke="#7fb0ff" stroke-width="5" stroke-linecap="round"/></g></g><g class="win"><path transform="translate(160 22) scale(1.4)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#ffd34d"/><path transform="translate(18 34) scale(1.1)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#ffd34d"/><path transform="translate(278 30) scale(1.1)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#fff"/><path transform="translate(148 52) scale(0.7)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#fff"/><path transform="translate(14 96) scale(0.8)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#fff"/><path transform="translate(246 14) scale(0.8)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#ff8fa3"/></g><g class="lose" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round"><path d="M158 12Q158 24 146 24M170 12Q170 24 182 24M158 46Q158 34 146 34M170 46Q170 34 182 34"/><path d="M6 52Q-2 42 8 36M22 40Q14 30 24 24" stroke="#fff" stroke-width="4.5"/></g><g class="party"><rect x="2" y="11" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(159 6 14)"/><rect x="26" y="3" width="9" height="6" rx="1" fill="#ff4d5e" transform="rotate(65 30 6)"/><rect x="146" y="5" width="9" height="6" rx="1" fill="#fff" transform="rotate(91 150 8)"/><rect x="162" y="41" width="9" height="6" rx="1" fill="#7fe0a8" transform="rotate(166 166 44)"/><rect x="186" y="11" width="9" height="6" rx="1" fill="#ff8fa3" transform="rotate(135 190 14)"/><rect x="208" y="23" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(7 212 26)"/><rect x="258" y="7" width="9" height="6" rx="1" fill="#ff4d5e" transform="rotate(119 262 10)"/><rect x="280" y="55" width="9" height="6" rx="1" fill="#fff" transform="rotate(63 284 58)"/><rect x="282" y="101" width="9" height="6" rx="1" fill="#7fe0a8" transform="rotate(166 286 104)"/><rect x="0" y="67" width="9" height="6" rx="1" fill="#ff8fa3" transform="rotate(13 4 70)"/><rect x="6" y="117" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(40 10 120)"/><rect x="282" y="147" width="9" height="6" rx="1" fill="#ff4d5e" transform="rotate(28 286 150)"/><rect x="136" y="147" width="9" height="6" rx="1" fill="#fff" transform="rotate(95 140 150)"/><rect x="146" y="183" width="9" height="6" rx="1" fill="#7fe0a8" transform="rotate(120 150 186)"/><rect x="222" y="5" width="9" height="6" rx="1" fill="#ff8fa3" transform="rotate(63 226 8)"/><rect x="126" y="1" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(97 130 4)"/></g></svg>
+<g><g class="n"><ellipse cx="159" cy="105" rx="10" ry="13" fill="#0b1738"/><ellipse cx="213" cy="105" rx="10" ry="13" fill="#0b1738"/><path d="M150 110a10 10 0 0 0 18 0ZM204 110a10 10 0 0 0 18 0Z" fill="#3f86f5"/><circle cx="155" cy="99" r="4.6" fill="#fff"/><circle cx="209" cy="99" r="4.6" fill="#fff"/><circle cx="163" cy="111" r="2.4" fill="#fff"/><circle cx="217" cy="111" r="2.4" fill="#fff"/></g><path class="win" d="M148 110Q159 90 170 110M202 110Q213 90 224 110" fill="none" stroke="#0b1738" stroke-width="5.5" stroke-linecap="round"/><g class="lose"><path d="M149 98L171 107Q171 119 160 119Q149 117 149 98ZM223 98L201 107Q201 119 212 119Q223 117 223 98Z" fill="#0b1738"/><circle cx="162" cy="110" r="2.6" fill="#fff"/><circle cx="210" cy="110" r="2.6" fill="#fff"/><path d="M145 93L172 104M227 93L200 104" stroke="#0b1738" stroke-width="5.5" stroke-linecap="round"/></g><ellipse cx="149" cy="124" rx="7" ry="4.5" fill="#ff8fa3"/><ellipse cx="223" cy="124" rx="7" ry="4.5" fill="#ff8fa3"/><ellipse cx="181" cy="104" rx="4" ry="2.6" fill="#8f9ab3"/><path d="M155 58Q166 47 182 45" fill="none" stroke="#7fb0ff" stroke-width="5" stroke-linecap="round"/></g></g><g class="win"><path transform="translate(160 22) scale(1.4)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#ffd34d"/><path transform="translate(18 34) scale(1.1)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#ffd34d"/><path transform="translate(278 30) scale(1.1)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#fff"/><path transform="translate(148 52) scale(0.7)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#fff"/><path transform="translate(14 96) scale(0.8)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#fff"/><path transform="translate(246 14) scale(0.8)" d="M0-10L3-3L10 0L3 3L0 10L-3 3L-10 0L-3-3Z" fill="#ff8fa3"/></g><g class="lose" fill="none" stroke="#ff4d5e" stroke-width="6" stroke-linecap="round"><path d="M158 12Q158 24 146 24M170 12Q170 24 182 24M158 46Q158 34 146 34M170 46Q170 34 182 34"/><path d="M6 52Q-2 42 8 36M22 40Q14 30 24 24" stroke="#fff" stroke-width="4.5"/></g><g class="party"><rect x="2" y="11" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(159 6 14)"/><rect x="26" y="3" width="9" height="6" rx="1" fill="#ff4d5e" transform="rotate(65 30 6)"/><rect x="146" y="5" width="9" height="6" rx="1" fill="#fff" transform="rotate(91 150 8)"/><rect x="162" y="41" width="9" height="6" rx="1" fill="#7fe0a8" transform="rotate(166 166 44)"/><rect x="186" y="11" width="9" height="6" rx="1" fill="#ff8fa3" transform="rotate(135 190 14)"/><rect x="208" y="23" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(7 212 26)"/><rect x="258" y="7" width="9" height="6" rx="1" fill="#ff4d5e" transform="rotate(119 262 10)"/><rect x="280" y="55" width="9" height="6" rx="1" fill="#fff" transform="rotate(63 284 58)"/><rect x="282" y="101" width="9" height="6" rx="1" fill="#7fe0a8" transform="rotate(166 286 104)"/><rect x="0" y="67" width="9" height="6" rx="1" fill="#ff8fa3" transform="rotate(13 4 70)"/><rect x="6" y="117" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(40 10 120)"/><rect x="282" y="147" width="9" height="6" rx="1" fill="#ff4d5e" transform="rotate(28 286 150)"/><rect x="136" y="147" width="9" height="6" rx="1" fill="#fff" transform="rotate(95 140 150)"/><rect x="146" y="183" width="9" height="6" rx="1" fill="#7fe0a8" transform="rotate(120 150 186)"/><rect x="222" y="5" width="9" height="6" rx="1" fill="#ff8fa3" transform="rotate(63 226 8)"/><rect x="126" y="1" width="9" height="6" rx="1" fill="#ffd34d" transform="rotate(97 130 4)"/></g></svg></div>
 <label class="pick"><span>球団</span><select id="team"></select></label>
 <div id="top"></div></header>
 <nav id="tabs" aria-label="画面の切り替え"></nav>
+<nav id="seg" aria-label="データの種類"></nav>
 <main><section class="pane" id="p-nittei" hidden></section><section class="pane" id="p-sansen" hidden></section><section class="pane" id="p-seiseki" hidden></section><section class="pane" id="p-kouji" hidden></section><section class="pane" id="p-game" hidden></section><section class="pane" id="p-nenpo" hidden></section><div id="home"><p id="msg" role="status">読み込み中…</p>
 <section id="big" hidden></section>
 <div class="tools"><div id="cats" role="group" aria-label="分野"></div><input id="q" type="search" placeholder="選手名や言葉で探す" aria-label="記事を探す"></div>
@@ -163,7 +267,9 @@ function setTeam(t){team=t;ls.set('team',t);cat='すべて';$('q').value='';pain
 let owner=false,editor=false;
 // ---- 日程・公示・年俸 ----
 const TABS=[['','日程','nittei'],['sansen','参戦','sansen'],['seiseki','成績','seiseki'],['kouji','公示','kouji'],['nenpo','年俸','nenpo'],['news','ニュース','news'],['game','ゲーム','game']];
-let tab='',D={games:[],moves:[],at:0},Y={rows:[],src:[]},got=false,mon='',mk='すべて',yk='全員';
+const NAV=[['','ホーム','M4 11 12 4l8 7v9H4zM10 20v-5h4v5'],['sansen','参戦','M4 7h16v3.5a1.8 1.8 0 0 0 0 3V17H4v-3.5a1.8 1.8 0 0 0 0-3zM14 7v10'],['seiseki','データ','M5 20v-7M12 20V4M19 20V9'],['news','ニュース','M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7.5 9h6M7.5 12.5h6M7.5 16h3'],['game','ゲーム','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M6 5.5c3 3.500 3 9.500 0 13M18 5.500c-3 3.500-3 9.500 0 13']],DATA=[['seiseki','成績'],['nenpo','年俸'],['kouji','公示']],NAME={sansen:'参戦',seiseki:'データ',nenpo:'データ',kouji:'データ',game:'ゲーム'};
+const go2=v=>{if(location.hash.slice(1)!==v)location.hash=v;scrollTo(0,0)};
+let shown=null,tab='',D={games:[],moves:[],at:0},Y={rows:[],src:[]},got=false,mon='',mk='すべて',yk='全員';
 const chips=(a,on,f)=>{const w=el('div','chips');w.append(...a.map(([v,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',v===on);b.onclick=()=>f(v);return b}));requestAnimationFrame(()=>{const p=w.querySelector('[aria-pressed=true]');if(p)w.scrollLeft=p.offsetLeft-w.offsetLeft-40});return w};
 const metas=a=>{const m=el('div','meta');m.append(...a.filter(Boolean).map(t=>el('span','bit',t)));return m};
 const wd=d=>new Date(d+'T00:00').getDay(),md=d=>`${+d.slice(8)}日(${'日月火水木金土'[wd(d)]})`,opp=g=>T(g.opp)[2],hm=a=>new Date(a).toLocaleString('ja-JP',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -228,20 +334,24 @@ function kaiShow(N,g){if(kopOn||document.hidden)return;kopOn=true;
   for(const p of P){p.x+=p.u*q;p.y+=p.v*q;p.v+=.05*q;p.u*=.98**q;p.v*=.98**q;p.l-=p.f*q;if(p.l<=0)continue;x.globalAlpha=p.l;x.strokeStyle=p.c;x.lineWidth=p.s;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.u*2.4,p.y-p.v*2.4);x.stroke()}x.globalAlpha=1;P=P.filter(p=>p.l>0);raf=requestAnimationFrame(step)};
  size();addEventListener('resize',size);addEventListener('keydown',key);if(calm){set(N);o.classList.add('calm')}else{set(365);o.classList.add('roll');raf=requestAnimationFrame(step)}
  o.onclick=()=>{if(performance.now()-t0>400)close()};b.focus({preventScroll:true})}
+// 光る輪。目もりを a（0〜1）の分だけ光らせる
+const dial=(kids,a)=>{const N=60,c=el('div','core'),ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),on=Math.round(N*Math.max(0,Math.min(1,a||0))),P=(r,t)=>`${(100+r*Math.sin(t)).toFixed(1)} ${(100-r*Math.cos(t)).toFixed(1)}`,add=(t,o)=>{const e=document.createElementNS(ns,t);for(const k in o)e.setAttribute(k,o[k]);s.append(e)},ticks=(f,t)=>{let d='';for(let i=f;i<t;i++){const w=i*Math.PI*2/N;d+=`M${P(86,w)}L${P(i%5?93:97,w)}`}return d};
+ s.setAttribute('viewBox','0 0 200 200');s.setAttribute('aria-hidden','true');add('circle',{cx:100,cy:100,r:80,fill:'#06102ecc',stroke:'#3f7bff','stroke-width':1.5});add('path',{d:ticks(0,N),stroke:'#2d4a96','stroke-width':3,'stroke-linecap':'round',fill:'none'});if(on)add('path',{d:ticks(0,on),stroke:'#ffd34d','stroke-width':3.4,'stroke-linecap':'round',fill:'none',class:'tk2'});c.append(s,...kids);return c};
 function hero(){
  useLive();
- const t=today(),live=D.games.filter(g=>!g.off),op=opener(),wait=op&&op.n>0&&!(KAI==null&&live.some(g=>g.d===t)),g=wait?op.g:live.find(g=>g.d===t)||live.find(g=>g.d>t),box=$('top');box.replaceChildren();
+ const t=today(),live=D.games.filter(g=>!g.off),op=opener(),wait=op&&op.n>0&&!(KAI==null&&live.some(g=>g.d===t)),g=wait?op.g:live.find(g=>g.d===t)||live.find(g=>g.d>t),box=$('top'),ring=$('ring');box.replaceChildren();if(tab)box.append(el('h2','',NAME[tab]||''));else ring.replaceChildren();
+ if(!g&&tab)return;
  if(!g){box.append(el('h2','',got?'次の試合の日程はまだ出ていません':'読み込んでいます'));return}
  if(tab&&wait){box.append(el('p','kl',`開幕まで あと${op.n}日`));return}
  if(tab){box.append(el('p','',`${g.d===t?'きょう':'次は'+day(g.d).replace(/^\d+年/,'')}　${opp(g)}戦${g.d===t&&g.score?' '+wl(g)+' '+g.score.join('-'):liveOf(g.d)?' '+(liveOf(g.d).end===2?'中止':liveOf(g.d).st+' '+liveOf(g.d).us+'-'+liveOf(g.d).them):''}`));return}
  const n=Math.round((new Date(g.d+'T00:00')-new Date(t+'T00:00'))/864e5),now=g.d===t;
  const L=now?liveOf(t):null,going=L&&!L.end&&!g.score;
- box.append(el('div',going?'lnow':'',going?`試合中　${L.st}`:L?.end===2?'きょうの試合　中止':now&&g.score?'きょうの試合　終了':now?op?.n===0?'きょう開幕！':'きょうの試合':wait?g.d.slice(0,4)+'年 開幕まで':`次の試合　あと${n}日`),el('h2','',going?`中日 ${L.us}-${L.them} ${opp(g)}`:now&&g.score?`${wl(g)} ${g.score.join('-')} ${opp(g)}`:`${opp(g)}戦`),el('p','',[day(g.d).replace(/^\d+年/,''),g.time||'開始時刻は未発表',g.place,g.kind].filter(Boolean).join('　')));
+ box.append(el('div',going?'lnow':'',going?`試合中　${L.st}`:L?.end===2?'きょうの試合　中止':now&&g.score?'きょうの試合　終了':now?op?.n===0?'きょう開幕！':'きょうの試合':wait?g.d.slice(0,4)+'年 開幕まで':`次の試合　あと${n}日`),el('h2','',going?`中日 ${L.us}-${L.them} ${opp(g)}`:now&&g.score?`${wl(g)} ${g.score.join('-')} ${opp(g)}`:`${opp(g)}戦`),(()=>{const e=el('p');e.append(...[day(g.d).replace(/^\d+年/,''),g.time||'開始時刻は未発表',g.place,g.kind].filter(Boolean).map(x=>el('span','sp',x)));return e})());
  const h2=box.children[1];
- if(wait){const w=el('div','kai'+(op.n>99?' k3':'')),b=el('b','',op.n);w.setAttribute('aria-label',`あと${op.n}日`);w.append(el('span','','あと'),b,el('span','','日'));h2.before(w);w.onclick=()=>kaiShow(op.n,op.g);w.title='押すと、もう一度見られます';if(got&&!kopSeen&&!winOn&&!document.hidden){kopSeen=true;kaiShow(op.n,op.g)}h2.className='sc';h2.textContent='開幕戦　'+opp(g)+'戦';const m=op.n===1?'いよいよ、あした！':op.n<4?'もう目の前！':op.n<8?'あと1週間を切った！':op.n<11?'カウントダウン開始！':op.n<31?'あと1か月を切った！':op.n<51?'もうすぐ春！':'';if(m)w.after(el('p','kmsg',(KAI!=null?'見本　':'')+m));
+ if(wait){const w=el('div','kai'+(op.n>99?' k3':'')),b=el('b','',op.n);w.setAttribute('aria-label',`あと${op.n}日`);w.append(b,el('span','','日'));{const z=D.past?.[t.slice(0,4)]?.at(-1)||Object.values(D.past||{}).flat().at(-1),a=z?(new Date(t)-new Date(z.d))/(new Date(g.d)-new Date(z.d)):1-op.n/180;ring.className='solo';ring.append(dial([el('p','',g.d.slice(0,4)+'年 開幕まで あと'),w],a))}box.children[0].className='vh';w.onclick=()=>kaiShow(op.n,op.g);w.title='押すと、もう一度見られます';if(got&&!kopSeen&&!winOn&&!document.hidden){kopSeen=true;kaiShow(op.n,op.g)}h2.className='sc';h2.textContent='開幕戦　'+opp(g)+'戦';const m=op.n===1?'いよいよ、あした！':op.n<4?'もう目の前！':op.n<8?'あと1週間を切った！':op.n<11?'カウントダウン開始！':op.n<31?'あと1か月を切った！':op.n<51?'もうすぐ春！':'';if(m)w.after(el('p','kmsg',(KAI!=null?'見本　':'')+m));
   if(!kaiRun&&got&&!kopOn&&!matchMedia('(prefers-reduced-motion:reduce)').matches){kaiRun=true;w.classList.add('pop');const s=performance.now(),N=op.n,f=q=>{const p=Math.min(1,(q-s)/1100),v=Math.round(N+(1-p)**3*(365-N));if(b.isConnected){b.textContent=v;if(p<1)requestAnimationFrame(f)}};requestAnimationFrame(f)}}
  else if(op?.n>0&&KAI==null)box.append(el('p','kl',`開幕まで あと${op.n}日`));
- if(now&&(going||g.score))h2.className='sc';
+ if(!wait){box.children[0].className=h2.className='vh';ring.className='';const S=L&&!L.end&&!g.score?[L.us,L.them]:g.score,k=S&&g.score?wl(g):'',q=going&&/(\d+)回/.exec(L.st),tm=(id,nm,s)=>{const d=el('div','tm'),b=el('b',nm.length>4?'l':'',nm);d.style.setProperty('--c',id==='dragons'?'#1b56e0':T(id)[3]);d.append(b,s);return d},c=dial([el('p',going?'on':'st',going?`試合中 ${L.st}`:L?.end===2?'中止':now&&g.score?'試合終了':now?'きょう':n===1?'あした':`あと${n}日`),el('div','sc',S&&now?S.join('-'):L?.end===2?'-':g.time||'VS'),el('p','',now&&k?{'○':'勝ち！','●':'負け…','△':'引き分け'}[k]:going?'':dd(g.d))],going?(q?Math.min(1,q[1]/9):.05):now?1:Math.max(.05,1-n/7));if(now&&k==='○')c.classList.add('w');ring.append(tm('dragons','中日',g.home?'ホーム':'ビジター'),c,tm(g.opp,opp(g),g.home?'ビジター':'ホーム'))}
  if(g.sp){const q=n=>n.replace(/[\s　]/g,'').replace(/髙/g,'高'),w=el('div','spb'),one=(t,nm,n)=>{const d=el('div'),L=n&&ST?.teams[t]?.p||[],r=L.find(r=>q(r[0])===q(n))||L.find(r=>q(r[0]).startsWith(q(n)));d.append(el('span','',nm),el('b','',n||'未定'));if(n&&ST){const m=el('small');m.append(...(r?[`防御率${r[8]}`,`${r[2]}勝${r[3]}敗`]:['1軍の記録なし']).map(x=>el('i','',x)));d.append(m)}return d};
   w.append(one('dragons','中日',g.sp[0]),one(g.opp,opp(g),g.sp[1]));box.insertBefore(el('p','spt','先発ピッチャー'+(ST?`（${ST.year}年の成績）`:'')),box.children[2]);box.insertBefore(w,box.children[3])}
  else if(now&&!g.score&&g.kind!=='オープン戦')box.insertBefore(el('p','spt','先発ピッチャーは、まだ発表されていません'),box.children[2]);
@@ -283,7 +393,7 @@ function record(){
  const t=D.table;if(!t)return[];const b=el('section','rec'),h=el('div','t'),v=el('div','vs'),z=n=>n?n+'分':'',end=t.w+t.l+t.t>=143;
  h.append(el('strong','',t.rank+'位'),el('span','',`${t.w}勝${t.l}敗${z(t.t)}`));
  b.append(el('div','note',`${t.year}年の成績${end?'（最終）':''}`),h,el('div','note',[t.gap&&`首位と${t.gap}ゲーム差`,t.inter[0]+t.inter[1]+t.inter[2]?`交流戦 ${t.inter[0]}勝${t.inter[1]}敗${z(t.inter[2])}`:''].filter(Boolean).join('　')));
- v.append(...t.vs.map(([k,w,l,d])=>{const c=el('div');c.append(el('span','',T(k)[2]),w+'勝',el('br'),l+'敗');if(d)c.append(el('small','',d+'分'));return c}));b.append(v);t.vs.forEach(([,w,l],i)=>v.children[i]?.classList.add(w>l?'win':w<l?'lose':'even'));
+ v.append(...t.vs.map(([k,w,l,d])=>{const c=el('div');c.append(el('span','',T(k)[2]),w+'勝',el('br'),l+'敗');if(d)c.append(el('small','',d+'分'));return c}));b.append(v);t.vs.forEach(([,w,l],i)=>{const c=v.children[i];if(c){c.classList.add(w>l?'win':w<l?'lose':'even');c.style.setProperty('--p',w+l?100*w/(w+l):0)}});
  const f=form();if(f.five.length){const w=el('div','fm');w.append(el('span','note',`最近${f.five.length}試合`),el('i','',f.five.join('')));if(f.n>1)w.append(el('span',f.k==='○'?'up':'down',f.n+(f.k==='○'?'連勝中':'連敗中')));b.insertBefore(w,v)}
  if(t.all){const d=el('details'),x=el('table','st'),tr=(c,h,k)=>{const r=el('tr',k);r.append(...c.map(z=>el(h,'',z)));return r};d.open=stOpen;d.ontoggle=()=>{stOpen=d.open};
   x.append(tr(['順位','球団','勝','敗','分','差'],'th'),...t.all.map(([n,k,...c])=>tr([n,k==='dragons'?'中日':T(k)[2],...c.slice(0,3),c[3]||'-'],'td',k==='dragons'?'me':'')));d.append(el('summary','','セ・リーグの順位表'),x);b.append(d)}
@@ -362,16 +472,22 @@ function stamen(){
  if(LG?.d===LU.d&&LG.sub){const S=LG.sub[lt==='us'?0:1];d.append(el('h3','','途中から出た選手'),...(S.length?[el('p','note','数字は入った打順です。'),...S.flatMap(x=>row(x[0],x[1],x[2],x[3]))]:[el('p','note','まだいません。')]))}
  b.append(d);
  b.append(el('p','note',`${hm(LU.at)}に公式サイトで確認。タイトルは2006年からの分です。`));return[b]}
+let nv=ls.get('nv')==='list'?'list':'cal',cd='';const SH={hawks:'ソフト',fighters:'日ハム',swallows:'ヤク',buffaloes:'オリ'};
+const monthCal=(gs,y,m,row)=>{const t=today(),b=el('div','mc'),n=new Date(y,m,0).getDate(),k0=new Date(y,m-1,1).getDay(),of=d=>gs.filter(g=>g.d===d),sel=gs.some(g=>g.d===cd)?cd:(gs.find(g=>g.d>=t&&!g.off)||gs.at(-1))?.d;
+ b.append(...[...'日月火水木金土'].map(x=>el('span','',x)));for(let i=0;i<k0;i++)b.append(el('div'));
+ for(let i=1;i<=n;i++){const d=`${y}-${String(m).padStart(2,'0')}-${String(i).padStart(2,'0')}`,G=of(d),g=G.find(g=>!g.off)||G[0];if(!g){b.append(el('div','',i));continue}
+  const c=el('button',(g.home?'h':'')+(g.off?' off':'')+(d===t?' t':'')),w=g.score?wl(g):'';c.append(String(i),el('b','',SH[g.opp]||opp(g)),el('small',w==='○'?'win':w==='●'?'lose':'',g.off?'中止':g.score?w+g.score.join('-'):g.time||'未定'));if(went(d).length)c.append(el('i'));c.setAttribute('aria-pressed',d===sel);c.setAttribute('aria-label',`${dd(d)} ${opp(g)}戦を見る`);c.onclick=()=>{cd=d;nittei()};b.append(c)}
+ const lg=el('div','lg');lg.append(el('span','a','ホーム'),el('span','','敵地'),el('span','c','参戦'));return[b,lg,...of(sel).map(row)]};
 function nittei(){
  const p=$('p-nittei'),t=today(),ms=[...new Set(D.games.map(g=>g.d.slice(0,7)))];if(!ms.length){p.replaceChildren(el('p','empty',got?'日程を読み込めませんでした。時間をおいて開き直してください。':'読み込み中…'));return}
  // 自分で月を選んでいなければ、その日の月を出す（試合のない月は次の試合の月）
  const cur=ms.includes(mon)?mon:ms.find(m=>m>=t.slice(0,7))||ms.at(-1),gs=D.games.filter(g=>g.d.slice(0,7)===cur),c=k=>gs.filter(g=>wl(g)===k&&g.kind!=='オープン戦').length,[w,l,e]=['○','●','△'].map(c),[y,m]=cur.split('-').map(Number);
  const rec=w+l+e?`公式戦 ${w}勝${l}敗${e?e+'分':''}`:'',noT=gs.some(g=>!g.time&&!g.off);
- const sm=stamen(),td=D.games.some(g=>g.d===t&&!g.off);p.replaceChildren(...(canW&&noMe()?[askMe()]:[]),...(td?sm:[]),...hoka(),...record(),...(td?[]:sm),...tvBox(),...tickets(),...calBox(),chips(ms.map(x=>[x,+x.slice(5)+'月']),cur,v=>{mon=v;nittei()}),el('h2','',`${y}年${m}月の試合`),el('p','note',[rec,noT?'開始時刻は、発表されしだい入ります。':''].filter(Boolean).join('　')),...gs.map(g=>{
+ const sm=stamen(),td=D.games.some(g=>g.d===t&&!g.off);p.replaceChildren(...(canW&&noMe()?[askMe()]:[]),...(td?sm:[]),...hoka(),...record(),...(td?[]:sm),chips(ms.map(x=>[x,+x.slice(5)+'月']),cur,v=>{mon=v;nittei()}),(()=>{const h=el('div','ch');h.append(el('h2','',`${y}年${m}月`),chips([['cal','カレンダー'],['list','一覧']],nv,v=>{nv=v;ls.set('nv',v);nittei()}));return h})(),el('p','note',[rec,noT?'開始時刻は、発表されしだい入ります。':''].filter(Boolean).join('　')),...(f=>nv==='cal'?monthCal(gs,y,m,f):gs.map(f))(g=>{
   const r=el('div','g'+(g.off?' off':'')+(g.d===t?' now':'')),k=wd(g.d),d=el('time',k===0?'sun':k===6?'sat':'',md(g.d)),b=el('div'),h=el('div'),x=el('div','r');d.dateTime=g.d;
   h.append(el('span','ha'+(g.home?' h':''),g.home?'ホーム':'敵地'),el('b','',opp(g)));const go=g.off?[]:went(g.d);b.append(h,metas([g.place,g.kind,g.note,...(g.pit||[]),g.sp&&!g.score&&`先発 ${g.sp.map(x=>x||'未定').join(' × ')}`]));if(go.length)b.append(el('div','go',`${g.d>t?'行く予定':'参戦'}　${go.map(nameOf).join('・')}`));if(g.d>=t&&!g.off&&!g.score&&airOf(g))b.append(el('div','meta','中継　'+airOf(g).slice(0,3).flat().join('・')));if(g.home&&!g.off){const s=TK?.sales.find(s=>s.games.includes(g.d)&&gen(s)[0]>=t);if(s)b.append(el('div','meta',`${rank==='none'?'チケット一般発売':'チケット'+kind()}　${dd(gen(s)[0])} ${gen(s)[1]}`))}
   x.append(g.off||(g.score?`${wl(g)} ${g.score.join('-')}`:g.time||''));r.append(d,b,x);return r}));
- const nw=feeds.dragons.items.slice(0,3);if(nw.length)p.append(el('h2','','最新ニュース'),...nw.map(i=>{const a=open(i.url);a.className='more';a.textContent=name(i);return a}));
+ p.append(...tvBox(),...tickets(),...calBox());const nw=feeds.dragons.items.slice(0,3);if(nw.length)p.append(el('h2','','最新ニュース'),...nw.map(i=>{const a=open(i.url);a.className='more';a.textContent=name(i);return a}));
  p.append(by([`${hm(D.at)}に確認`,site(`https://npb.jp/games/${D.season}/`,'NPB公式の日程'),site('https://dragons.jp/game/schedule/','球団公式の日程'),site('https://dragons.jp/game/airdate/','球団公式の放送予定')]))}
 function kouji(){
  const G={'登録・抹消':['出場選手登録','登録抹消'],'支配下・育成':['支配下登録','育成登録'],'移籍・退団':['トレード','FA','自由契約','任意引退']},ms=D.moves.filter(m=>mk==='すべて'||G[mk].includes(m.kind)),ds=new Map();
@@ -399,7 +515,7 @@ function nenpo(){
  if(o)top.push(...(all?[]:[pickBox('球団',TEAMS.slice(1).map(t=>[t[0],t[1]]),yo,v=>{yo=v;ls.set('yo',v);nenpo()})]),chips(POS.map(x=>[x,x]),yp,v=>{yp=v;nenpo()}));
  const obj=(t,r)=>({name:r[0],pos:r[1]||'',y:r[2],prev:r[3],c:t}),src=!o?Y.rows.map(x=>({...x,c:'dragons'})):!YN?[]:all?[...Y.rows.map(x=>({...x,c:'dragons'})),...Object.entries(YN.teams).flatMap(([t,L])=>L.map(r=>obj(t,r)))]:(YN.teams[yo]||[]).map(r=>obj(yo,r)),k=o?yp:yk;
  const rs=src.filter(x=>k==='全員'||x.pos===k),a=rs.filter(x=>x.y!=null).sort((x,y)=>y.y-x.y).slice(0,all?100:999),z=all?[]:rs.filter(x=>x.y==null),row=(x,n)=>{const r=el('div','y'+(all&&x.c==='dragons'?' dr':'')),w=el('div'),v=el('div','r',x.y==null?'未発表':yen(x.y)),d=x.prev==null||x.y==null?null:x.y-x.prev;
-  w.append(el('b','',x.name),el('span','ps',[all&&T(x.c)[2],x.pos,ageOf(x.c,x.name)||age(x),x.tag].filter(Boolean).join('　')));{const q=n=>n.replace(/[\s　・]/g,'').replace(/髙/g,'高').replace(/﨑/g,'崎').replace(/會/g,'会').replace(/澤/g,'沢'),k=x.pos==='投手'?'p':'b',L=t=>ST?.teams[t]?.[k].find(r=>q(r[0])===q(x.name)),c=L(x.c)||(o&&x.name.length>3&&!/^[ァ-ー]+$/.test(x.name)?TEAMS.map(t=>L(t[0])).find(Boolean):null);if(c)w.append(metas(k==='b'?['打率 '+c[8],c[5]+'本',c[6]+'打点']:['防御率 '+c[8],`${c[2]}勝${c[3]}敗`,c[4]&&c[4]+'セーブ']))}if(d!=null)v.append(el('small',d>0?'up':d<0?'down':'',d?(d>0?'↑ ':'↓ ')+yen(Math.abs(d)):'変わらず'));r.append(el('span','',n),w,v);return r};
+  w.append(el('b','',x.name),el('span','ps',[all&&T(x.c)[2],x.pos,ageOf(x.c,x.name)||age(x),x.tag].filter(Boolean).join('　')));{const q=n=>n.replace(/[\s　・]/g,'').replace(/髙/g,'高').replace(/﨑/g,'崎').replace(/會/g,'会').replace(/澤/g,'沢'),k=x.pos==='投手'?'p':'b',L=t=>ST?.teams[t]?.[k].find(r=>q(r[0])===q(x.name)),c=L(x.c)||(o&&x.name.length>3&&!/^[ァ-ー]+$/.test(x.name)?TEAMS.map(t=>L(t[0])).find(Boolean):null);if(c)w.append(metas(k==='b'?['打率 '+c[8],c[5]+'本',c[6]+'打点']:['防御率 '+c[8],`${c[2]}勝${c[3]}敗`,c[4]&&c[4]+'セーブ']))}if(d!=null)v.append(el('small',d>0?'up':d<0?'down':'',d?(d>0?'↑ ':'↓ ')+yen(Math.abs(d)):'変わらず'));if(x.y&&a[0]?.y)r.style.setProperty('--p',100*x.y/a[0].y);r.append(el('span','',n),w,v);return r};
  p.replaceChildren(...top,el('h2','',all?`${S.season?S.season+'年 ':''}全球団の年俸ランキング`:(o?T(yo)[2]+' ':'')+(S.season?`${S.season}年の年俸`:'年俸')),el('p','note',`${all?'12球団の上位100人です。色つきはドラゴンズの選手。':''}報道などによる推定額です。矢印は前の年との差、名前の下は${ST?ST.year+'年の':''}1軍の成績です。${o?'金額が報道された選手だけなので、契約がまだの選手や外国人選手の多くは載っていません。':''}`),...a.map(x=>row(x,1+a.filter(q=>q.y>x.y).length)),...z.map(x=>row(x,'')));
  if(!rs.length)p.append(el('p','empty',o?ynS==='wait'?'読み込み中…':ynS==='err'?'年俸を読み込めませんでした。もう一度ボタンを押してください。':'この守備の選手は、まだ見つかっていません。':got?'年俸を読み込めませんでした。':'読み込み中…'));
  if(S.asof)p.append(by([`${day(S.asof)}時点の一覧をもとにしています。`,...(all?[...S.src,...Y.src]:S.src).map(s=>site(s.url,s.title))]))}
@@ -442,7 +558,7 @@ function sansen(){
  if(ys.length>1)p.append(chips([['','全部'],...ys.map(x=>[x,x+'年'])],y,x=>{vy=x;sansen()}));
  p.append(el('h2','','だれが行くと勝つ？'));
  const R=WHO().map(({n:i,name:who})=>({who,i,...tally(gs.filter(g=>vis.has(g.d+'_'+i)))})).sort((a,b)=>b.x-a.x||b.n-a.n);
- p.append(...R.map(r=>{const k=1+R.filter(q=>q.x>r.x).length,top=k===1&&r.x>0,e=el('div','p1'+(top?' top':'')),w=el('div'),b=el('b','',r.who);w.append(b);if(top)w.append(el('span','bdg','勝ち運1位'));if(canW&&String(r.i)===me)w.append(el('span','bdg you','あなた'));w.append(metas(r.n?[r.n+'回参戦',wlt(r)]:['まだ記録がありません']));e.append(el('span','',r.x<0?'':k+'位'),w,el('div','r',pct(r)));return e}));
+ p.append(...R.map(r=>{const k=1+R.filter(q=>q.x>r.x).length,top=k===1&&r.x>0,e=el('div','p1'+(top?' top':'')),w=el('div'),b=el('b','',r.who);w.append(b);if(top)w.append(el('span','bdg','勝ち運1位'));if(canW&&String(r.i)===me)w.append(el('span','bdg you','あなた'));w.append(metas(r.n?[r.n+'回参戦',wlt(r)]:['まだ記録がありません']));const av=el('span','av',r.who[0]);if(r.x>=0)av.append(el('i','',k+'位'));e.style.setProperty('--p',Math.max(0,r.x)*100);e.append(av,w,el('div','r',pct(r)));return e}));
  const base=tally(done.filter(g=>y?g.d.startsWith(y):ys.length?ys.includes(g.d.slice(0,4)):false));
  p.append(el('p','note end','右の数字は勝率です。引き分けは勝率に入れません。オープン戦も数えません。'+(base.n?`参考：同じ年の中日ぜんぶの試合は${wlt(base)}で、勝率${pct(base)}です。`:'')));
  const soon=D.games.filter(g=>!g.off&&g.d>t),plan=soon.filter(g=>went(g.d).length),gd=g=>`${+g.d.slice(5,7)}/${+g.d.slice(8)}(${'日月火水木金土'[wd(g.d)]})`;
@@ -484,7 +600,7 @@ function versus(p){
    hi=t=>L(t).filter(z=>z.x<=2.5).sort((a,b)=>a.x-b.x||b.a[3]-a.a[3]).slice(0,5).map(row(t)),lo=t=>L(t).filter(z=>z.x>=4.5).sort((a,b)=>b.x-a.x).slice(0,5).map(row(t));
   c.append(block(`${nm}に強い中日の投手`,false,hi('dragons')),block(`${nm}に弱い中日の投手`,true,lo('dragons')),block(`中日が苦手な${nm}の投手`,true,hi(o)),block(`中日が得意な${nm}の投手`,false,lo(o)));p.append(c);
   if(tm[o]&&ST.year===y)p.append(block(`${nm}の主な投手（${y}年の年間成績）`,null,[...tm[o].p].sort((a,b)=>b[6]-a[6]).slice(0,9).map(r=>line(r[0],seasonP(r),r[8],'防御率'))))}
- const b=el('button','btn',`${nm}の選手の成績を全部見る`);b.onclick=()=>{sv='all';sr=o;seiseki();scrollTo(0,$('tabs').offsetTop)};p.append(b);
+ const b=el('button','btn',`${nm}の選手の成績を全部見る`);b.onclick=()=>{sv='all';sr=o;seiseki();scrollTo(0,document.querySelector('header').offsetHeight)};p.append(b);
  p.append(el('p','note',`打率は${sk==='打者'?'対戦した打席だけの数字です。.280以上を「強い・苦手」、.220以下を「弱い・得意」としています。':''}`.replace(/^打率は$/,'防御率は対戦した試合だけの数字です。2.50以下を「強い・苦手」、4.50以上を「弱い・得意」としています。')))}
 // 投手と打者の一対一。[打席,打数,安打,本塁打,打点,四死球,三振]
 const plus=(a,b)=>a?a.map((x,i)=>x+b[i]):[...b];
@@ -759,7 +875,9 @@ function mkGame(p){
 function panes(){
  mood();
  document.body.classList.toggle('news',tab==='news');document.body.classList.toggle('sub',!!tab&&tab!=='news');for(const x of TABS)if(x[2]!=='news')$('p-'+x[2]).hidden=x[0]!==tab;
- $('tabs').replaceChildren(...TABS.map(([v,t])=>{const b=el('button','',t);if(v===tab)b.setAttribute('aria-current','page');b.onclick=()=>{location.hash=v;scrollTo(0,0)};return b}));
+ const dt=DATA.some(x=>x[0]===tab);if(!$('tabs').firstChild)for(const[v,t,d]of NAV){const b=el('button'),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),q=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');q.setAttribute('d',d);s.append(q);b.append(s,t);b.dataset.v=v;b.onclick=()=>go2(v);$('tabs').append(b)}
+ for(const b of $('tabs').children)b.dataset.v===(dt?'seiseki':tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+ if(shown!==tab){$('seg').replaceChildren(...(dt?DATA.map(([v,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',v===tab);b.onclick=()=>go2(v);return b}):[]));if(shown!=null){const m=document.querySelector('main');m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}shown=tab}
  if(tab!=='news'){hero();({'':nittei,sansen,seiseki,kouji,nenpo,game})[tab]()}}
 addEventListener('visibilitychange',()=>{if(!document.hidden&&got&&tab!=='news'&&!document.body.classList.contains('reading')){panes();if(Date.now()-factAt>18e4)facts()}});
 let factAt=0;async function facts(){factAt=Date.now();const j=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),vj=j('visits.json').then(v=>{if(v&&!vlive)vis=vset(v.rows||[]);if(v&&!mlive)mem=mset(v.members||[])}),tk=Promise.all([j('ticket.json').then(v=>{if(v)TK=v}),j('tv.json').then(v=>{if(v&&Array.isArray(v.items))TV=v})]),lu=Promise.all([j('lineup.json'),j('players.json')]).then(([a,b])=>{if(b)PL=b;if(a&&b)LU=a}),sp=j('stats.json').then(async s=>{const ys=s?[s.year,s.year-1].filter(y=>y>2025):[],v=await Promise.all(ys.map(y=>j(`vs-${y}.json`)));return[s,ys.map((y,i)=>[y,v[i]]).filter(x=>x[1])]}),[d,y]=await Promise.all([j('data.json'),j('salary.json')]);await tk;if(d)D=d;if(y)Y=y;mood();if(tab!=='news'&&tab!=='seiseki')panes();const[s,v]=await sp;await vj;await lu;if(s)ST=s;VS=Object.fromEntries(v);DU=null;got=true;mood();if(tab!=='news')panes()}
