@@ -175,7 +175,7 @@ const by=t=>{const d=el('p','src');d.append(...t);return d};
 const site=(u,t)=>{const a=link(u);a.textContent=t;return a};
 // 直近の試合（きょう、なければきのう）の結果で、絵の表情を変える
 // 試合中の点数。1分半おきに保存先へ届く。終わったら結果としても使う（夜の更新で正式な記録に置きかわる）
-let LG=null;const okL=v=>v&&/^\d{4}-\d\d-\d\d$/.test(v.d)&&[v.us,v.them].every(n=>Number.isInteger(n)&&n>=0&&n<100)&&typeof v.st==='string'&&Array.isArray(v.in)&&v.in.length===2&&v.in.every(a=>Array.isArray(a)&&a.length<16)?{...v,sub:Array.isArray(v.sub)&&v.sub.length===2?v.sub.map(a=>Array.isArray(a)?a.filter(r=>Array.isArray(r)&&r.length===4&&r.every(x=>typeof x==='string')&&/^\d{8}$/.test(r[2])).slice(0,20).map(r=>[r[0].slice(0,2),r[1].slice(0,4),r[2],r[3].slice(0,12)]):[]):null,st:v.st.slice(0,8),u:/^https:\/\/npb\.jp\/scores\/[\w/-]+$/.test(v.u)?v.u:''}:null;
+let LG=null;const okL=v=>v&&/^\d{4}-\d\d-\d\d$/.test(v.d)&&[v.us,v.them].every(n=>Number.isInteger(n)&&n>=0&&n<100)&&typeof v.st==='string'&&Array.isArray(v.in)&&v.in.length===2&&v.in.every(a=>Array.isArray(a)&&a.length<16)?{...v,bat:v.bat&&typeof v.bat==='object'?Object.fromEntries(Object.entries(v.bat).filter(([k,a])=>/^\d{8}$/.test(k)&&Array.isArray(a)&&a.length===4&&a.every(n=>Number.isInteger(n)&&n>=0&&n<30)).slice(0,60)):{},sub:Array.isArray(v.sub)&&v.sub.length===2?v.sub.map(a=>Array.isArray(a)?a.filter(r=>Array.isArray(r)&&r.length===4&&r.every(x=>typeof x==='string')&&/^\d{8}$/.test(r[2])).slice(0,20).map(r=>[r[0].slice(0,2),r[1].slice(0,4),r[2],r[3].slice(0,12)]):[]):null,st:v.st.slice(0,8),u:/^https:\/\/npb\.jp\/scores\/[\w/-]+$/.test(v.u)?v.u:''}:null;
 // セ・リーグのほかの試合。OT = {d, at, g:[[ホーム,ビジター,点,点,'5回裏',0=試合中か前/1=終了/2=中止,開始時刻,公式のページ]]}
 let OT=null;const okO=v=>v&&/^\d{4}-\d\d-\d\d$/.test(v.d)&&Array.isArray(v.g)?{d:v.d,at:+v.at||0,g:v.g.filter(r=>Array.isArray(r)&&TEAMS.some(t=>t[0]===r[0])&&TEAMS.some(t=>t[0]===r[1])&&[r[2],r[3]].every(n=>Number.isInteger(n)&&n>=0&&n<100)&&typeof r[4]==='string').slice(0,8).map(r=>[...r.slice(0,4),r[4].slice(0,8),r[5],/^\d{1,2}:\d\d$/.test(r[6])?r[6]:'',/^https:\/\/npb\.jp\/scores\/[\w/-]+$/.test(r[7])?r[7]:''])}:null;
 const hoka=()=>{if(OT?.d!==today()||!OT.g.length)return[];const b=el('section','box hoka'),go=OT.g.some(r=>!r[5]&&r[4]);b.append(el('h2','','ほかの球場の試合'));
@@ -329,7 +329,12 @@ function tickets(){
 let PL=null,LU=null,lt='us',lo='',lopen=null;
 const pq=n=>n.replace(/[\s　]/g,'').replace(/^([Ａ-ＺA-Z][．.])+/,'').replace(/髙/g,'高').replace(/﨑/g,'崎'),pid=(t,n)=>{if(!PL)return null;if(!PL.ix){PL.ix=new Map();for(const[i,v]of Object.entries(PL.p))if(v.t){const k=v.t+pq(v.n);PL.ix.has(k)||PL.ix.set(k,i)}}return PL.ix.get(t+pq(n))||null};
 const now1=(v)=>v&&ST?.teams[v.t]?.[v.p?'p':'b'].find(r=>pq(r[0])===pq(v.n));
-const nowTx=v=>{const r=now1(v);return r?v.p?['防御率 '+r[8],`${r[2]}勝${r[3]}敗`,r[4]&&r[4]+'セーブ']:['打率 '+r[8],r[5]+'本',r[6]+'打点']:['1軍の記録なし']};
+const rate3=(h,a)=>(h/a).toFixed(3).replace(/^0/,'');
+// スタメンの名前の下。公式戦の当日はその年の成績だけを出し、打者にはきょうの打席も足す（夜の更新できょうの分が入ったら足さない）
+const nowTx=(v,i)=>{const d=LU?.d,y=ST?.year,day1=d===today()&&D.games.find(g=>g.d===d&&!g.off)?.kind!=='オープン戦',yr=day1?+d.slice(0,4):y,r=y===yr?now1(v):null,L=day1&&LG?.d===d&&LG.end!==2?LG.bat?.[i]:null;
+ if(v.p)return r?[yr+'年','防御率 '+r[8],`${r[2]}勝${r[3]}敗`,r[4]&&r[4]+'セーブ']:[yr+'年は1軍の記録なし'];
+ const b=r?[r[3],r[4],r[5],r[6]]:[0,0,0,0],add=L&&!(y===yr&&ST.at>new Date(d+'T12:00').getTime()),t=add?b.map((n,k)=>n+L[k]):b;
+ return[...(r||add?[yr+'年','打率 '+(t[0]?add?rate3(t[1],t[0]):r[8]:'-'),t[2]+'本',t[3]+'打点']:[yr+'年は1軍の記録なし']),L&&`きょう ${L[0]}打数${L[1]}安打${L[2]?`（${L[2]}本塁打）`:''}`]};
 function prof(i){
  const v=PL?.p[i],w=el('div','pf');if(!v){w.append(el('p','note','この選手の成績は、まだありません。'));return w}
  w.append(metas([v.pos,v.hand,v.dr]));
@@ -346,9 +351,9 @@ function stamen(){
  if(!LU)return[b];
  const T2={us:'dragons',them:LU.opp},d=el(has?'div':'details'),dd1=`${+LU.d.slice(5,7)}月${+LU.d.slice(8)}日`;
  if(has)b.append(el('h2','','きょうのスタメン'));else{d.open=!!lopen;d.ontoggle=()=>{lopen=d.open};d.append(el('summary','',`前の試合のスタメン（${dd1} ${T(LU.opp)[2]}戦）`))}
- const row=(n,pos,i,nm)=>{const v=PL?.p[i],e=el('div','lu'),w=el('div');w.append(el('b','',v?v.n.replace(/ /g,''):nm),metas(v?nowTx(v):[]));e.append(el('span','no',n),el('span','ps1',pos),w,el('span','ar',lo===i?'▲':'▼'));tapRow(e,i,lo===i,()=>{lo=lo===i?'':i;nittei()});return lo===i?[e,prof(i)]:[e]};
+ const row=(n,pos,i,nm)=>{const v=PL?.p[i],e=el('div','lu'),w=el('div');w.append(el('b','',v?v.n.replace(/ /g,''):nm),metas(v?nowTx(v,i):[]));e.append(el('span','no',n),el('span','ps1',pos),w,el('span','ar',lo===i?'▲':'▼'));tapRow(e,i,lo===i,()=>{lo=lo===i?'':i;nittei()});return lo===i?[e,prof(i)]:[e]};
  const L=LU[lt],sp=LU.sp?.[lt==='us'?0:1];
- d.append(chips([['us','中日'],['them',T(LU.opp)[2]]],lt,x=>{lt=x;lo='';nittei()}),el('p','note',`選手を押すと、過去3年の成績とタイトルが出ます。名前の下は${ST?ST.year+'年':'今年'}の成績です。`));
+ d.append(chips([['us','中日'],['them',T(LU.opp)[2]]],lt,x=>{lt=x;lo='';nittei()}),el('p','note',`選手を押すと、過去3年の成績とタイトルが出ます。名前の下は1軍の成績です。${has&&g?.kind!=='オープン戦'&&LG?.d===LU.d&&Object.keys(LG.bat||{}).length?'打者の打率には、きょうの打席も入っています。':''}`));
  if(sp&&!L.some(x=>x[1]==='投'))d.append(...row('先発','投',sp,'先発ピッチャー'));d.append(...L.flatMap(x=>row(x[0],x[1],x[2]||x[3],x[3])));
  if(LG?.d===LU.d&&LG.sub){const S=LG.sub[lt==='us'?0:1];d.append(el('h3','','途中から出た選手'),...(S.length?[el('p','note','数字は入った打順です。'),...S.flatMap(x=>row(x[0],x[1],x[2],x[3]))]:[el('p','note','まだいません。')]))}
  b.append(d);
