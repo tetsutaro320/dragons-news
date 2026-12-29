@@ -71,7 +71,7 @@ body.rot{left:100%;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-are
 @media(prefers-reduced-motion:no-preference){#pad #ult{animation:glow .5s ease-in-out infinite alternate}@keyframes glow{to{transform:scale(1.09)}}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="ゲーム画面"></canvas>
-<div id="bar"><button id="snd" aria-pressed="true">音 オン</button><button id="pause" hidden>メニュー</button></div>
+<div id="bar"><button id="bBgm">BGM</button><button id="snd" aria-pressed="true">音 オン</button><button id="pause" hidden>メニュー</button></div>
 <div id="pad" hidden><div id="stick"><div id="knob"></div></div>
 <button data-k="a" style="right:calc(92px + var(--r));bottom:calc(22px + var(--b));background:#dd3a24;color:#fff">攻撃</button>
 <button data-k="j" style="right:calc(14px + var(--r));bottom:calc(42px + var(--b));background:#ffc62b">ジャンプ</button>
@@ -108,6 +108,12 @@ body.rot{left:100%;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-are
 <dl id="keys"></dl>
 <dl><dt>強攻撃</dt><dd>地上で方向＋攻撃でメガホンをふる。押しっぱなしでためると強くなる</dd><dt>空中攻撃</dt><dd>ジャンプ中に方向＋攻撃。下は相手をたたき落とす</dd><dt>必殺技</dt><dd>必殺だけ／横／上／下で4種類。上＋必殺は復帰に使える</dd><dt>超必殺技</dt><dd>攻撃を当てたり受けたりするとMPがたまる。満タンで「超必殺」を押すと、カットインのあとに選手ごとの大技が出る</dd><dt>復帰</dt><dd>2段ジャンプと上必殺で戻り、足場のふちにつかまる</dd><dt>回避</dt><dd>ガード中に横で転がる。空中でガードを押すと空中回避</dd><dt>すりぬけ</dt><dd>うすい足場の上で下を押すと降りる</dd></dl>
 <button data-home>もどる</button></div></section>
+
+<section class="scr" id="bgm" hidden><div class="sheet" style="width:min(100%,560px)"><h2>BGM</h2>
+<div class="row"><button data-bgm="march">スタンドマーチ</button><button data-bgm="own">自分の曲</button><button data-bgm="off">なし</button></div>
+<div class="row"><button id="bPick">曲ファイルをえらぶ</button><span id="songname" role="status"></span></div><input type="file" id="file" accept="audio/*,.mp3,.m4a,.aac,.wav" hidden>
+<p>自分の曲は、この端末の中だけで流れます。友達の画面には流れず、どこにも送られません。</p>
+<button id="bBgmBack">もどる</button></div></section>
 
 <section class="scr" id="paused" hidden><div class="sheet" style="width:min(100%,360px)"><h2>メニュー</h2><button class="go" id="bResume">つづける</button><button id="bQuit">対戦をやめる</button></div></section>
 <section class="scr" id="result" hidden style="align-items:flex-end"><div class="sheet" style="width:min(100%,460px);margin:auto auto 10px"><h2 id="rh"></h2><ul id="rl"></ul><div class="row"><button class="go" id="bAgain">もう一度</button><button id="bHome">やめる</button></div></div></section>
