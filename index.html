@@ -80,7 +80,7 @@ label{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink)}
 .tvr{border-top:1px solid var(--line);padding:10px 0}.tvr .w{color:var(--link);font-weight:900}.tvr .w i{font-style:normal;background:var(--red);color:#fff;border-radius:4px;padding:1px 8px;margin-right:6px}.tvr h3{font-size:18px;margin:2px 0;overflow-wrap:anywhere}.tvr p{margin:2px 0}.tvr a{color:var(--link);display:inline-block;padding:8px 0}#top .tvh{font-weight:700;margin-top:12px}
 .box{border:2px solid var(--blue);border-radius:6px;padding:10px 12px 14px;margin-top:20px}.box h2{margin:0 0 4px}.box .res{font-weight:900;font-size:20px;margin:12px 0 0}.box .err{color:light-dark(#b3142a,#ff9aa6);font-weight:700;margin:10px 0 0}
 .p1{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.p1>span{font-weight:900;font-size:20px;color:var(--sub)}.p1 b{font-size:24px;font-weight:900}.p1 .r{font-size:32px;line-height:1.1}.p1.top{background:var(--soft);margin-inline:-10px;padding-inline:10px;border-radius:6px}.p1.top>span,.p1.top .r{color:var(--link)}.p1 .bdg{display:inline-block;background:var(--red);color:#fff;border-radius:4px;font-size:16px;font-weight:700;padding:0 8px;margin-left:10px;vertical-align:4px}
-#top .tkh{font-weight:700;margin-top:12px}.tk{margin-top:14px}.tk p{margin:4px 0}.tkr{padding:4px 0}.tkr strong{color:var(--link);font-size:25px;font-weight:900;line-height:1.3}.tkr div{overflow-wrap:anywhere}.tk details .tkr,.tks{border-top:1px solid var(--line);padding:8px 0}.tks b{display:inline-block;margin-right:10px}.tk .src{margin-top:8px}.tk .sel{margin:6px 0 8px}.tks.me{background:var(--soft);padding-inline:8px;border-radius:4px;font-weight:700}
+#top .tkh{font-weight:700;margin-top:12px}.tk{margin-top:14px}.tk p{margin:4px 0}.tkr{padding:4px 0}.tkr strong{color:var(--link);font-size:25px;font-weight:900;line-height:1.3}.tkr div{overflow-wrap:anywhere}.tk details .tkr,.tks{border-top:1px solid var(--line);padding:8px 0}.tks b{display:inline-block;margin-right:10px}.tk .src{margin-top:8px}.tk .sel{margin:6px 0 8px}.tkp .sel span{flex:0 0 5.2em}.tkp .sel select,.tkp .sel input{flex:1 1 0;min-width:0}.tkp .sel input{min-height:44px;font:inherit;font-size:17px;padding:0 10px;border:1px solid var(--sub);border-radius:12px;background:var(--bg);color:var(--ink)}.tkp ol{margin:6px 0 14px;padding-left:1.6em;line-height:1.6}.tkp li{padding:4px 0;overflow-wrap:anywhere}.pmx{display:block;color:var(--sub)}.tks.me{background:var(--soft);padding-inline:8px;border-radius:4px;font-weight:700}
 #top .spt{font-size:16px;font-weight:700;margin-top:4px}.spb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px;max-width:560px}.spb div{background:#fff;color:#0b1738;border-radius:6px;padding:8px 6px;text-align:center;line-height:1.35}.spb span{display:block;font-size:16px;font-weight:700;color:#525d7a}.spb b{display:block;font-size:clamp(19px,6.2vw,25px);font-weight:900;overflow-wrap:anywhere}.spb i{font-style:normal;display:inline-block;margin:0 5px}.spb small{display:block;font-size:16px;color:#525d7a}
 #top .tdy .who{padding:0 0 10px;margin-top:0}#top .tdy+p,#top .btn+p{margin-top:12px}#top .tdy .err{color:#b3142a;font-weight:700}
 .g .go{display:inline-block;background:var(--soft);color:var(--link);border-radius:4px;padding:1px 8px;margin-top:4px;font-size:17px;font-weight:700;line-height:1.45}.box .chips{padding:8px 0 10px}
@@ -514,6 +514,30 @@ function tvBox(){
  if(!TV)return[];const L=tvOn(),D1=L.filter(i=>i.k==='dragons'),N=L.filter(i=>i.k!=='dragons'),b=el('section','box');b.append(el('h2','','ドラゴンズのテレビ出演'),...(D1.length?D1.slice(0,4).map(tvRow):[el('p','','これからの出演は、まだ見つかっていません。')]));
  if(D1.length>4||N.length){const d=el('details');d.open=tvAll;d.ontoggle=()=>{tvAll=d.open};d.append(el('summary','',D1.length>4?`ほかの${D1.length-4+N.length}番組も見る`:`ほかのプロ野球の番組（${N.length}）`),...D1.slice(4).map(tvRow),...N.map(tvRow));b.append(d)}
  b.append(el('p','note',`${hm(TV.at)}に確認。放送の時間や出演者は変わることがあり、地域によって見られない番組もあります。`));return[b]}
+// チケットの作戦メモ。{日付:{a:[希望の場所3つ],y:1席の予算,n:枚数,m:auto|self,x:席種の名前など}}。この携帯だけに残る。ドラチケの規約（第13条）が自動入力を禁じているので、サイトを開くところまでにする
+const PA=['1塁側の内野','3塁側の内野','バックネット裏','ライト側の外野','レフト側の外野','どこでも'],DT='https://dragons-ticket.jp/Calendar.aspx?CalendarKind=1';
+let PM=(()=>{try{const v=JSON.parse(ls.get('tkplan'));return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch{return{}}})(),pmD='';
+function plan(){
+ const t=today(),G=D.games.filter(g=>g.home&&!g.off&&g.d>=t&&g.kind!=='オープン戦');if(!G.length)return[];
+ if(!G.some(g=>g.d===pmD))pmD=G.find(g=>PM[g.d])?.d||'';
+ const b=el('section','box tkp'),out=el('div'),pick=(name,opts,val,f)=>{const l=el('label','sel'),s=el('select');for(const[v,n]of opts){const o=el('option','',n);o.value=v;s.append(o)}s.value=val;s.onchange=()=>f(s.value);l.append(el('span','',name),s);return l};
+ b.append(el('h2','','チケットの作戦メモ'),el('p','note','先に決めておくと、発売の日に迷わず押せます。メモは、この携帯だけに残ります。'),pick('試合',[['','選んでください'],...G.map(g=>[g.d,`${PM[g.d]?'★ ':''}${dd(g.d)} ${opp(g)}戦`])],pmD,v=>{pmD=v;nittei()}));
+ if(!pmD)return[b];
+ const g=G.find(g=>g.d===pmD),q=PM[pmD]||{},c={a:[0,1,2].map(i=>PA.includes(q.a?.[i])?q.a[i]:''),y:String(q.y||''),n:Math.min(10,Math.max(1,+q.n||2)),m:q.m==='self'?'self':'auto',x:String(q.x||'')},
+  save=()=>{PM[pmD]=c;for(const d of Object.keys(PM))if(d<t)delete PM[d];ls.set('tkplan',JSON.stringify(PM));show()};
+ function show(){
+  const w=c.a.filter(Boolean),s=TK.sales.find(s=>s.games.includes(g.d)),o=el('ol'),li=(...x)=>{const e=el('li');e.append(...x);o.append(e)};
+  li('ログインしておく');li(el('b','',dd(g.d)),' の「発売中」を押す');
+  li(w.length?el('b','',w.join(' → ')):'席の種類',w.length?' の順に、空いている席種を選ぶ':'を選ぶ',...(c.x?[el('span','pmx',c.x)]:[]),...(c.y?[el('span','pmx',`1席 ${(+c.y).toLocaleString()}円まで`)]:[]));
+  li(...(c.m==='auto'?['「座席はおまかせ」で ']:['会場図で、席を ']),el('b','',c.n+'枚'),c.m==='auto'?' と入れる':' 選ぶ');
+  li('「仮押さえする」を押す');li('10分以内に、支払いまで終える');
+  const a=el('a','golink','ドラチケを開く');a.href=DT;a.target='_blank';a.rel='noopener';
+  let when='発売日は、まだ発表されていません。';if(s){const[d,h]=gen(s),ms=new Date(`${d}T${h.padStart(5,'0')}:00+09:00`)-Date.now(),m=Math.ceil(ms/6e4);when=ms<=0?'もう発売が始まっています。':`${kind()}は ${dd(d)} ${h}。あと${m>=1440?Math.floor(m/1440)+'日':m>=60?Math.floor(m/60)+'時間'+m%60+'分':m+'分'}です。`}
+  out.replaceChildren(el('p','res',when),el('h3','','当日、押す順番'),o,a,el('p','note','ドラチケの決まりで自動入力は禁止されているので、開いたあとは自分で押してください。'));
+ }
+ [0,1,2].forEach(i=>b.append(pick(`第${i+1}希望`,[['','選ばない'],...PA.map(x=>[x,x])],c.a[i],v=>{c.a[i]=v;save()})));
+ b.append(pick('枚数',Array.from({length:10},(_,i)=>[i+1,i+1+'枚']),c.n,v=>{c.n=+v;save()}),pick('1席の予算',[['','決めない'],...[2000,3000,4000,5000,6000,8000,10000,15000].map(v=>[v,v.toLocaleString()+'円まで'])],c.y,v=>{c.y=v;save()}),pick('選び方',[['auto','おまかせ（早い）'],['self','会場図で自分で選ぶ']],c.m,v=>{c.m=v;save()}));
+ const l=el('label','sel'),x=el('input');x.id='pmx';x.maxLength=60;x.value=c.x;x.placeholder='席種の名前、通路側など';x.oninput=()=>{c.x=x.value.trim();save()};l.append(el('span','','メモ'),x);b.append(l,out);show();return[b]}
 function tickets(){
  if(!TK||D.season&&TK.year<D.season)return[];const t=today(),b=el('section','rec tk'),up=TK.sales.filter(s=>gen(s)[0]>=t).sort((x,y)=>gen(x)[0]<gen(y)[0]?-1:1),row=(s,big)=>{const w=el('div','tkr'),[d,h]=gen(s);w.append(el(big?'strong':'b','',`${dd(d)} ${h}`),el('div','',cards(s).join('、')));return w},
   list=(a,all)=>a.filter(s=>all||s[0]>=t).map(s=>{const r=el('div','tks'+(s[3]?.includes(rank)?' me':''));r.append(el('b','',`${dd(s[0])} ${s[1]}〜`),el('span','',s[2]));return r}),
@@ -528,7 +552,7 @@ function tickets(){
  else{const s=up[0],q=s.steps.find(s=>lot(s)&&s[3]?.includes(rank)&&s[0]>=t);b.append(el('p','note',(rank==='none'?'次の':'次の、')+kind()),row(s,true));if(q)b.append(el('p','',`${q[2]}は ${dd(q[0])} ${q[1]}から`));b.append(all(s.steps,false,up.slice(1)))}
  if(window.KIROKU&&rkSet&&!rkOpen){if(!AND)b.append(calA('発売日をカレンダーに入れる',calU('ticket-'+rank)),el('p','note',(TK.sales.length?'':'いま入れておけば、発表されたあと自動で入ります。')+'発売の前の日と15分前に、スマホが知らせます。「アラームを削除」は、オフのままにしてください。'));
   else{const M=new Map();for(const s of up){const k=gen(s).slice(0,2).join(' ');M.set(k,[...(M.get(k)||[]),...cards(s)])}for(const[k,c]of[...M].slice(0,3)){const[d,h]=k.split(' ');b.append(calA(`${dd(d)}の発売をカレンダーに入れる`,gcal('ドラチケ発売　'+c.join('、'),d,h,30,'','https://dragons-ticket.jp/')))}}}
- b.append(by([TK.sales.length?'本拠地の試合だけです。':'','FCはファンクラブのことです。選んだ会員は、この携帯だけに残ります。',site(TK.src,TK.sales.length?'球団公式の発売日程':'球団公式のチケット案内'),site('https://dragons-ticket.jp/','ドラチケを開く')]));return[b]}
+ b.append(by([TK.sales.length?'本拠地の試合だけです。':'','FCはファンクラブのことです。選んだ会員は、この携帯だけに残ります。',site(TK.src,TK.sales.length?'球団公式の発売日程':'球団公式のチケット案内'),site('https://dragons-ticket.jp/','ドラチケを開く')]));return[b,...plan()]}
 // ---- スタメンと選手の過去の成績 ----
 let PL=null,LU=null,lt='us',lo='',lopen=null;
 const pq=n=>n.replace(/[\s　]/g,'').replace(/^([Ａ-ＺA-Z][．.])+/,'').replace(/髙/g,'高').replace(/﨑/g,'崎'),pid=(t,n)=>{if(!PL)return null;if(!PL.ix){PL.ix=new Map();for(const[i,v]of Object.entries(PL.p))if(v.t){const k=v.t+pq(v.n);PL.ix.has(k)||PL.ix.set(k,i)}}return PL.ix.get(t+pq(n))||null};
@@ -652,7 +676,7 @@ const okM=v=>Number.isInteger(v?.n)&&v.n>3&&typeof v.name==='string'&&v.name.tri
 let vm='past',vlive=false,vis=new Set(),vd='',vy='',vbusy=new Set(),verr='',canW=false;
 const okV=v=>/^\d{4}-\d\d-\d\d$/.test(v?.d||'')&&Number.isInteger(v.n)&&v.n>=0,vset=a=>new Set(a.filter(okV).map(v=>v.d+'_'+v.n));
 const allG=()=>[...Object.values(D.past||{}).flat(),...D.games].filter(g=>!g.off),went=d=>WHO().map(p=>p.n).filter(i=>vis.has(d+'_'+i));
-const redo=()=>{if(got&&!(document.activeElement?.id==='mname'&&mtext&&!mbusy&&madd&&!verr)&&tab!=='news'&&!document.body.classList.contains('reading'))panes()};
+const redo=()=>{if(got&&document.activeElement?.id!=='pmx'&&!(document.activeElement?.id==='mname'&&mtext&&!mbusy&&madd&&!verr)&&tab!=='news'&&!document.body.classList.contains('reading'))panes()};
 async function visit(d,i){const k=d+'_'+i,on=vis.has(k);if(vbusy.has(k)||!db)return;vbusy.add(k);verr='';on?vis.delete(k):vis.add(k);redo();
  try{const x=db.doc('visits/'+k);on?await x.delete():await x.set({d,n:i})}catch{on?vis.add(k):vis.delete(k);verr='保存できませんでした。電波のよいところで、もう一度押してください。'}
  vbusy.delete(k);redo()}
