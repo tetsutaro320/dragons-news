@@ -215,6 +215,10 @@ body.news:not(.reading) #top:not(:empty){background:#fff;color:#0b1738;color-sch
 #stage .floor{-webkit-mask:radial-gradient(50% 62% at 50% 50%,#000 45%,transparent);mask:radial-gradient(50% 62% at 50% 50%,#000 45%,transparent)}
 body:has(#p-game:not([hidden]) canvas.live) #tabs{display:none}
 body.sub header #ryu,body.news header #ryu{--w:92px!important;width:92px!important;margin:0!important}
+@media(max-width:380px){h1,.reading h1{font-size:16px}}
+.ex{display:inline-block;background:light-dark(#fff3d0,#3a2f10);color:light-dark(#6b4a00,#ffd98a);border-radius:99px;font-size:13px;font-weight:700;line-height:1.5;padding:1px 10px;margin:2px 6px 2px 0}
+.y.tap.on,.s.tap.on{border-color:#4f8dff}.y.tap{padding-bottom:14px}.pf h4:first-child{margin-top:0}
+.his{list-style:none;margin:6px 0 4px;padding:0}.pf .his li{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;padding:6px 0 6px 30px;--c:#4d5b7c}.his li::before{content:"";position:absolute;left:4px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--c);border:2px solid #fff;z-index:1}.his li:not(:last-child)::after{content:"";position:absolute;left:10px;top:50%;height:100%;width:3px;background:#4a5f9c}.pf .his li b{margin:0;color:var(--ink);font-size:18px}.pf .his li span{font-size:15px;color:var(--sub)}.his .now::before{width:20px;height:20px;left:1px;margin-top:-10px;box-shadow:0 0 12px var(--c)}.pf .his .now b{font-size:21px}.his .sc b{font-size:16px}
 </style></head><body>
 <header><canvas id="fx" aria-hidden="true"></canvas><p id="ren" hidden></p>
 <div class="bar"><h1><span>てつやの</span>ドラゴンズニュース</h1><button id="go" hidden>最新ニュースを取得</button></div>
@@ -449,15 +453,23 @@ const nowTx=(v,i)=>{const d=LU?.d,y=ST?.year,day1=d===today()&&D.games.find(g=>g
  if(v.p)return r?[yr+'年','防御率 '+r[8],`${r[2]}勝${r[3]}敗`,r[4]&&r[4]+'セーブ']:[yr+'年は1軍の記録なし'];
  const b=r?[r[3],r[4],r[5],r[6]]:[0,0,0,0],add=L&&!(y===yr&&ST.at>new Date(d+'T12:00').getTime()),t=add?b.map((n,k)=>n+L[k]):b;
  return[...(r||add?[yr+'年','打率 '+(t[0]?add?rate3(t[1],t[0]):r[8]:'-'),t[2]+'本',t[3]+'打点']:[yr+'年は1軍の記録なし']),L&&`きょう ${L[0]}打数${L[1]}安打${L[2]?`（${L[2]}本塁打）`:''}`]};
+// これまでの球団。history.json: p[選手番号] = {s:学校など, h:[[球団, 最初の年, 最後の年（0=まだ試合に出ていない）], ...]}
+let HI=null;const HC={'中日':'#1b56e0','近鉄':'#b0182c','横浜':'#075a9c','ダイエー':'#c46a00','オイシックス':'#4d5b7c','ハヤテ':'#4d5b7c'},hcol=t=>HC[t]||TEAMS.find(x=>x[2]===t)?.[3]||'#4d5b7c',REN2={'横浜':'DeNA','ダイエー':'ソフトバンク'},
+ hisOf=i=>HI?.p[i]?.h||[],
+ exOf=(i,c)=>{const L=hisOf(i).map(x=>x[0]),e=L.at(-1),n=c==='dragons'?'中日':T(c)[2];return e&&(REN2[e]||e)!==n?'いまは'+e:[...new Set(L)].filter(t=>t!==e&&REN2[t]!==e)},
+ hisBox=(L,sc,now)=>{const u=el('ol','his');if(sc)u.append((()=>{const l=el('li','sc');l.append(el('b','',sc),el('span','','プロに入る前'));return l})());
+  L.forEach(([t,a,b],k)=>{const l=el('li',now&&k===L.length-1?'now':'');l.style.setProperty('--c',hcol(t));l.append(el('b','',t),el('span','',b?(now&&k===L.length-1?a+'年〜':a===b?a+'年':`${a}〜${b}年`):a+'年から'));u.append(l)});return u};
 function prof(i){
  const v=PL?.p[i],w=el('div','pf');if(!v){w.append(el('p','note','この選手の成績は、まだありません。'));return w}
  w.append(metas([v.pos,v.hand,v.dr,age(v)&&`${v.bd.replace(/-0?/,'年').replace(/-0?/,'月')}日生まれ（${age(v)}）`]));
- const c=now1(v),rs=[...(v.p||v.b)];if(c&&ST.year>PL.last)rs.unshift(v.p?[ST.year,'',c[1],c[2],c[3],c[4],c[5],c[7],c[8]]:[ST.year,'',c[1],c[8],c[5],c[6],c[7],c[9]]);
+ if(HI?.p[i]){const L=hisOf(i),s=HI.p[i].s;if(L.length||s){w.append(el('h4','','これまでの球団'),hisBox(L,s,!!v.t));if(L.some((x,k)=>k&&x[1]-(L[k-1][2]||x[1])>2))w.append(el('p','note','間があいている年は、日本のプロ野球の記録がない年です。'));w.append(el('p','note','年は、1軍か2軍の試合に出た年です。'))}w.append(el('h4','','成績'))}
+ const c1=now1(v),rs=[...(v.p||v.b)];if(c1&&ST.year>PL.last)rs.unshift(v.p?[ST.year,'',c1[1],c1[2],c1[3],c1[4],c1[5],c1[7],c1[8]]:[ST.year,'',c1[1],c1[8],c1[5],c1[6],c1[7],c1[9]]);
  if(rs.length){const t=el('table','st'),ts=new Set(rs.map(r=>r[1]).filter(Boolean)).size>1,line=(a,h)=>{const e=el('tr');e.append(...a.map(x=>el(h?'th':'td','',x)));return e};
   t.append(line(v.p?['年','登板','勝敗','S','H','三振','防御率']:['年','試合','打率','本塁打','打点','盗塁','OPS'],1),...rs.map(r=>{const e=line(v.p?[r[0],r[2],r[3]+'-'+r[4],r[5],r[6],r[7],r[8]]:[r[0],...r.slice(2)]);if(ts&&r[1])e.firstChild.append(el('small','',r[1]));return e}));w.append(t)}
  const ys=PL.years.filter(y=>!rs.some(r=>r[0]===y));if(ys.length)w.append(el('p','note',rs.length?`${ys.sort().join('年、')}年は1軍の記録なし`:`${PL.years.at(-1)}〜${PL.years[0]}年は1軍の記録なし`));
  const a=Object.entries(PL.a[i]||{});w.append(el('h4','','タイトル・表彰'));if(a.length){const u=el('ul');u.append(...a.map(([k,y])=>{const l=el('li');l.append(el('b','',k+(y.length>1?` ${y.length}回`:'')),el('span','',y.join('・')+'年'));return l}));w.append(u)}else w.append(el('p','note','まだありません。'));
  return w}
+const opn=(e,f)=>{let o=null;return tapRow(e,'',false,()=>{if(o){o.remove();o=null}else{o=f();e.after(o)}e.classList.toggle('on',!!o);e.setAttribute('aria-expanded',!!o)})},exTag=a=>a.length?el('span','ex',Array.isArray(a)?'元 '+a.join('・'):a):'';
 const tapRow=(e,i,on,f)=>{e.classList.add('tap');e.tabIndex=0;e.setAttribute('role','button');e.setAttribute('aria-expanded',on);e.onclick=f;e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();f()}};return e};
 function stamen(){
  const t=today(),g=D.games.find(g=>g.d===t&&!g.off),has=LU&&LU.d===t,wait=g&&!has&&!g.score;if(!LU&&!wait)return[];
@@ -467,7 +479,7 @@ function stamen(){
  if(has)b.append(el('h2','','きょうのスタメン'));else{d.open=!!lopen;d.ontoggle=()=>{lopen=d.open};d.append(el('summary','',`前の試合のスタメン（${dd1} ${T(LU.opp)[2]}戦）`))}
  const row=(n,pos,i,nm)=>{const v=PL?.p[i],e=el('div','lu'),w=el('div');w.append(el('b','',v?v.n.replace(/ /g,''):nm),...(age(v)?[el('span','ps',age(v))]:[]),metas(v?nowTx(v,i):[]));e.append(el('span','no',n),el('span','ps1',pos),w,el('span','ar',lo===i?'▲':'▼'));tapRow(e,i,lo===i,()=>{lo=lo===i?'':i;nittei()});return lo===i?[e,prof(i)]:[e]};
  const L=LU[lt],sp=LU.sp?.[lt==='us'?0:1];
- d.append(chips([['us','中日'],['them',T(LU.opp)[2]]],lt,x=>{lt=x;lo='';nittei()}),el('p','note',`選手を押すと、過去3年の成績とタイトルが出ます。名前の下は1軍の成績です。${has&&g?.kind!=='オープン戦'&&LG?.d===LU.d&&Object.keys(LG.bat||{}).length?'打者の打率には、きょうの打席も入っています。':''}`));
+ d.append(chips([['us','中日'],['them',T(LU.opp)[2]]],lt,x=>{lt=x;lo='';nittei()}),el('p','note',`選手を押すと、これまでの球団、過去3年の成績、タイトルが出ます。名前の下は1軍の成績です。${has&&g?.kind!=='オープン戦'&&LG?.d===LU.d&&Object.keys(LG.bat||{}).length?'打者の打率には、きょうの打席も入っています。':''}`));
  if(sp&&!L.some(x=>x[1]==='投'))d.append(...row('先発','投',sp,'先発ピッチャー'));d.append(...L.flatMap(x=>row(x[0],x[1],x[2]||x[3],x[3])));
  if(LG?.d===LU.d&&LG.sub){const S=LG.sub[lt==='us'?0:1];d.append(el('h3','','途中から出た選手'),...(S.length?[el('p','note','数字は入った打順です。'),...S.flatMap(x=>row(x[0],x[1],x[2],x[3]))]:[el('p','note','まだいません。')]))}
  b.append(d);
@@ -506,17 +518,19 @@ function mlb(p,top){
  const S=ML||{rows:[]},jp=mv==='日本人選手',a=S.rows.filter(x=>jp?x.jp:x.d>=3000).sort((x,y)=>y.d-x.d);
  p.replaceChildren(...top,chips(['日本人選手','全体ランキング'].map(x=>[x,x]),mv,v=>{mv=v;nenpo()}),el('h2','',`${S.season?S.season+'年 ':''}MLB ${jp?'日本人選手の年俸':'年俸ランキング'}`));
  if(a.length)p.append(el('p','note',`契約の総額を年数で割った、1年あたりの金額です。円は1ドル${S.rate}円で計算した目安です。${jp?'契約が決まっていない選手や、金額がわからない選手は載っていません。':'3,000万ドル以上の選手です。色つきは日本人選手。'}`),...a.map(x=>{const r=el('div','y'+(!jp&&x.jp?' dr':'')),w=el('div'),v=el('div','r',oku(x.d*S.rate));
-  w.append(el('b','',x.n),el('span','ps',[x.c,x.pos,age(x)].filter(Boolean).join('　')));if(x.note)w.append(metas([x.note]));v.append(el('small','',usd(x.d)));r.append(el('span','',1+a.filter(q=>q.d>x.d).length),w,v);return r}));
+  w.append(el('b','',x.n),el('span','ps',[x.c,x.pos,age(x)].filter(Boolean).join('　')));if(x.note)w.append(metas([x.note]));if(Array.isArray(x.h)&&x.h.length){const f=x.h.slice(0,-1).map(q=>q[0]);w.children[1].after(exTag(f));opn(r,()=>{const b=el('div','pf');b.append(el('h4','','これまでの球団'),hisBox(x.h,x.s||'',true));return b})}v.append(el('small','',usd(x.d)));r.append(el('span','',1+a.filter(q=>q.d>x.d).length),w,v);return r}));
  else p.append(el('p','empty',mlS==='err'?'年俸を読み込めませんでした。もう一度「MLB」を押してください。':'読み込み中…'));
  if(S.asof)p.append(by([`${day(S.asof)}時点の一覧をもとにしています。`,...S.src.map(s=>site(s.url,s.title))]))}
+// 移籍したばかりで、名簿がまだ前の球団の選手。同じ名前が1人だけのときに使う
+const PX=(c,n)=>{if(!PL||n.length<3||/^[ァ-ヶー]+$/.test(n))return null;const a=Object.entries(PL.p).filter(([,v])=>pq(v.n)===pq(n));return a.length===1?a[0][0]:null};
 function nenpo(){
  const all=yk==='全球団ランキング',o=all||yk==='他球団',p=$('p-nenpo'),S=o?YN||{}:Y,top=[chips([...POS,'他球団','全球団ランキング','MLB'].map(x=>[x,x]),yk,v=>{yk=v;if(v==='MLB'){if(!ML){mlS='';loadML()}}else if(!POS.includes(v)&&!YN){ynS='';loadYN()}nenpo()})];
  if(yk==='MLB')return mlb(p,top);
  if(o)top.push(...(all?[]:[pickBox('球団',TEAMS.slice(1).map(t=>[t[0],t[1]]),yo,v=>{yo=v;ls.set('yo',v);nenpo()})]),chips(POS.map(x=>[x,x]),yp,v=>{yp=v;nenpo()}));
  const obj=(t,r)=>({name:r[0],pos:r[1]||'',y:r[2],prev:r[3],c:t}),src=!o?Y.rows.map(x=>({...x,c:'dragons'})):!YN?[]:all?[...Y.rows.map(x=>({...x,c:'dragons'})),...Object.entries(YN.teams).flatMap(([t,L])=>L.map(r=>obj(t,r)))]:(YN.teams[yo]||[]).map(r=>obj(yo,r)),k=o?yp:yk;
  const rs=src.filter(x=>k==='全員'||x.pos===k),a=rs.filter(x=>x.y!=null).sort((x,y)=>y.y-x.y).slice(0,all?100:999),z=all?[]:rs.filter(x=>x.y==null),row=(x,n)=>{const r=el('div','y'+(all&&x.c==='dragons'?' dr':'')),w=el('div'),v=el('div','r',x.y==null?'未発表':yen(x.y)),d=x.prev==null||x.y==null?null:x.y-x.prev;
-  w.append(el('b','',x.name),el('span','ps',[all&&T(x.c)[2],x.pos,ageOf(x.c,x.name)||age(x),x.tag].filter(Boolean).join('　')));{const q=n=>n.replace(/[\s　・]/g,'').replace(/髙/g,'高').replace(/﨑/g,'崎').replace(/會/g,'会').replace(/澤/g,'沢'),k=x.pos==='投手'?'p':'b',L=t=>ST?.teams[t]?.[k].find(r=>q(r[0])===q(x.name)),c=L(x.c)||(o&&x.name.length>3&&!/^[ァ-ー]+$/.test(x.name)?TEAMS.map(t=>L(t[0])).find(Boolean):null);if(c)w.append(metas(k==='b'?['打率 '+c[8],c[5]+'本',c[6]+'打点']:['防御率 '+c[8],`${c[2]}勝${c[3]}敗`,c[4]&&c[4]+'セーブ']))}if(d!=null)v.append(el('small',d>0?'up':d<0?'down':'',d?(d>0?'↑ ':'↓ ')+yen(Math.abs(d)):'変わらず'));if(x.y&&a[0]?.y)r.style.setProperty('--p',100*x.y/a[0].y);r.append(el('span','',n),w,v);return r};
- p.replaceChildren(...top,el('h2','',all?`${S.season?S.season+'年 ':''}全球団の年俸ランキング`:(o?T(yo)[2]+' ':'')+(S.season?`${S.season}年の年俸`:'年俸')),el('p','note',`${all?'12球団の上位100人です。色つきはドラゴンズの選手。':''}報道などによる推定額です。矢印は前の年との差、名前の下は${ST?ST.year+'年の':''}1軍の成績です。${o?'金額が報道された選手だけなので、契約がまだの選手や外国人選手の多くは載っていません。':''}`),...a.map(x=>row(x,1+a.filter(q=>q.y>x.y).length)),...z.map(x=>row(x,'')));
+  w.append(el('b','',x.name),el('span','ps',[all&&T(x.c)[2],x.pos,ageOf(x.c,x.name)||age(x),x.tag].filter(Boolean).join('　')));{const q=n=>n.replace(/[\s　・]/g,'').replace(/髙/g,'高').replace(/﨑/g,'崎').replace(/會/g,'会').replace(/澤/g,'沢'),k=x.pos==='投手'?'p':'b',L=t=>ST?.teams[t]?.[k].find(r=>q(r[0])===q(x.name)),c=L(x.c)||(o&&x.name.length>3&&!/^[ァ-ー]+$/.test(x.name)?TEAMS.map(t=>L(t[0])).find(Boolean):null);if(c)w.append(metas(k==='b'?['打率 '+c[8],c[5]+'本',c[6]+'打点']:['防御率 '+c[8],`${c[2]}勝${c[3]}敗`,c[4]&&c[4]+'セーブ']))}if(d!=null)v.append(el('small',d>0?'up':d<0?'down':'',d?(d>0?'↑ ':'↓ ')+yen(Math.abs(d)):'変わらず'));{const i=pid(x.c,x.name)||PX(x.c,x.name);if(i){w.children[1].after(exTag(exOf(i,x.c)));opn(r,()=>prof(i))}}if(x.y&&a[0]?.y)r.style.setProperty('--p',100*x.y/a[0].y);r.append(el('span','',n),w,v);return r};
+ p.replaceChildren(...top,el('h2','',all?`${S.season?S.season+'年 ':''}全球団の年俸ランキング`:(o?T(yo)[2]+' ':'')+(S.season?`${S.season}年の年俸`:'年俸')),el('p','note',`${all?'12球団の上位100人です。色つきはドラゴンズの選手。':''}選手を押すと、これまでの球団と成績が出ます。報道などによる推定額です。矢印は前の年との差、名前の下は${ST?ST.year+'年の':''}1軍の成績です。${o?'金額が報道された選手だけなので、契約がまだの選手や外国人選手の多くは載っていません。':''}`),...a.map(x=>row(x,1+a.filter(q=>q.y>x.y).length)),...z.map(x=>row(x,'')));
  if(!rs.length)p.append(el('p','empty',o?ynS==='wait'?'読み込み中…':ynS==='err'?'年俸を読み込めませんでした。もう一度ボタンを押してください。':'この守備の選手は、まだ見つかっていません。':got?'年俸を読み込めませんでした。':'読み込み中…'));
  if(S.asof)p.append(by([`${day(S.asof)}時点の一覧をもとにしています。`,...(all?[...S.src,...Y.src]:S.src).map(s=>site(s.url,s.title))]))}
 // ---- 参戦（だれが球場に行った日に勝つか） ----
@@ -635,8 +649,8 @@ function players(p){
  const all=(lg?TEAMS.filter(x=>x[4]===lg).map(x=>x[0]):[t]).flatMap(c=>ST.teams[c][k].map(r=>({r,c,ok:bat?r[2]>=Math.round(ST.g[c]*3.1):r[6]>=ST.g[c]*3}))),rate=i===8,dir=bat||!rate?-1:1,val=r=>rate?(isNaN(parseFloat(r[8]))?99:parseFloat(r[8])):r[i];
  all.sort((a,b)=>dir*(val(a.r)-val(b.r))||(bat?b.r[2]-a.r[2]:b.r[6]-a.r[6]));
  const main=(rate?all.filter(x=>x.ok):lg?all.filter(x=>x.r[i]):all).slice(0,lg?30:99),rest=rate&&!lg?all.filter(x=>!x.ok).sort((a,b)=>bat?b.r[2]-a.r[2]:b.r[6]-a.r[6]):[];
- const row=({r,c},n)=>{const e=el('div','y'),w=el('div'),v=el('div','r',rate?r[8]:r[i]);w.append(el('b','',r[0]),metas([lg&&T(c)[2],...(bat?seasonB(r):seasonP(r))]));v.append(el('small','',rate?(bat?'OPS '+r[9]:s):(bat?'打率 ':'防御率 ')+r[8]));e.append(el('span','',n||''),w,v);const i=pid(c,r[0]);if(i){let o=null;tapRow(e,i,false,()=>{if(o){o.remove();o=null}else{o=prof(i);e.after(o)}e.setAttribute('aria-expanded',!!o)})}return e};
- p.append(el('p','note','選手を押すと、過去3年の成績とタイトルが出ます。'),el('h2','',`${lg?lg+'・リーグ':T(t)[2]}の${sk}（${ST.year}年）`));
+ const row=({r,c},n)=>{const e=el('div','y'),w=el('div'),v=el('div','r',rate?r[8]:r[i]);w.append(el('b','',r[0]),metas([lg&&T(c)[2],...(bat?seasonB(r):seasonP(r))]));v.append(el('small','',rate?(bat?'OPS '+r[9]:s):(bat?'打率 ':'防御率 ')+r[8]));e.append(el('span','',n||''),w,v);const i=pid(c,r[0])||PX(c,r[0]);if(i){opn(e,()=>prof(i));w.firstChild.after(exTag(exOf(i,c)))}return e};
+ p.append(el('p','note','選手を押すと、これまでの球団、過去3年の成績、タイトルが出ます。'),el('h2','',`${lg?lg+'・リーグ':T(t)[2]}の${sk}（${ST.year}年）`));
  if(rate)p.append(el('p','note',bat?'規定打席に届いた選手':'規定投球回に届いた投手'));
  p.append(...main.map(x=>row(x,1+main.filter(z=>dir*(val(z.r)-val(x.r))<0).length)));if(!main.length)p.append(el('p','note','まだいません。'));
  if(rest.length)p.append(el('h3','',bat?'規定打席に届いていない選手（打席の多い順）':'規定投球回に届いていない投手（投球回の多い順）'),...rest.map(x=>row(x)))}
@@ -880,7 +894,7 @@ function panes(){
  if(shown!==tab){$('seg').replaceChildren(...(dt?DATA.map(([v,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',v===tab);b.onclick=()=>go2(v);return b}):[]));if(shown!=null){const m=document.querySelector('main');m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}shown=tab}
  if(tab!=='news'){hero();({'':nittei,sansen,seiseki,kouji,nenpo,game})[tab]()}}
 addEventListener('visibilitychange',()=>{if(!document.hidden&&got&&tab!=='news'&&!document.body.classList.contains('reading')){panes();if(Date.now()-factAt>18e4)facts()}});
-let factAt=0;async function facts(){factAt=Date.now();const j=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),vj=j('visits.json').then(v=>{if(v&&!vlive)vis=vset(v.rows||[]);if(v&&!mlive)mem=mset(v.members||[])}),tk=Promise.all([j('ticket.json').then(v=>{if(v)TK=v}),j('tv.json').then(v=>{if(v&&Array.isArray(v.items))TV=v})]),lu=Promise.all([j('lineup.json'),j('players.json')]).then(([a,b])=>{if(b)PL=b;if(a&&b)LU=a}),sp=j('stats.json').then(async s=>{const ys=s?[s.year,s.year-1].filter(y=>y>2025):[],v=await Promise.all(ys.map(y=>j(`vs-${y}.json`)));return[s,ys.map((y,i)=>[y,v[i]]).filter(x=>x[1])]}),[d,y]=await Promise.all([j('data.json'),j('salary.json')]);await tk;if(d)D=d;if(y)Y=y;mood();if(tab!=='news'&&tab!=='seiseki')panes();const[s,v]=await sp;await vj;await lu;if(s)ST=s;VS=Object.fromEntries(v);DU=null;got=true;mood();if(tab!=='news')panes()}
+let factAt=0;async function facts(){factAt=Date.now();const j=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),vj=j('visits.json').then(v=>{if(v&&!vlive)vis=vset(v.rows||[]);if(v&&!mlive)mem=mset(v.members||[])}),tk=Promise.all([j('ticket.json').then(v=>{if(v)TK=v}),j('tv.json').then(v=>{if(v&&Array.isArray(v.items))TV=v})]),lu=Promise.all([j('lineup.json'),j('players.json'),j('history.json')]).then(([a,b,c])=>{if(b)PL=b;if(c?.p)HI=c;if(a&&b)LU=a}),sp=j('stats.json').then(async s=>{const ys=s?[s.year,s.year-1].filter(y=>y>2025):[],v=await Promise.all(ys.map(y=>j(`vs-${y}.json`)));return[s,ys.map((y,i)=>[y,v[i]]).filter(x=>x[1])]}),[d,y]=await Promise.all([j('data.json'),j('salary.json')]);await tk;if(d)D=d;if(y)Y=y;mood();if(tab!=='news'&&tab!=='seiseki')panes();const[s,v]=await sp;await vj;await lu;if(s)ST=s;VS=Object.fromEntries(v);DU=null;got=true;mood();if(tab!=='news')panes()}
 let items=[],at=0,cat='すべて',db=null,sample=null,uid=null,saved={},fresh=new Set(),busy=false,loaded=false;
 const https=u=>{try{return new URL(u).protocol==='https:'}catch{return false}};
 const key=u=>{try{const x=new URL(u);for(const k of [...x.searchParams.keys()])if(/^(utm_|ref$|source$)/.test(k))x.searchParams.delete(k);return x.host.replace(/^(www|m|amp)\./,'')+x.pathname.replace(/\/$/,'')+x.search}catch{return''}};
