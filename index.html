@@ -219,6 +219,17 @@ body.sub header #ryu,body.news header #ryu{--w:92px!important;width:92px!importa
 .ex{display:inline-block;background:light-dark(#fff3d0,#3a2f10);color:light-dark(#6b4a00,#ffd98a);border-radius:99px;font-size:13px;font-weight:700;line-height:1.5;padding:1px 10px;margin:2px 6px 2px 0}
 .y.tap.on,.s.tap.on{border-color:#4f8dff}.y.tap{padding-bottom:14px}.pf h4:first-child{margin-top:0}
 .his{list-style:none;margin:6px 0 4px;padding:0}.pf .his li{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;padding:6px 0 6px 30px;--c:#4d5b7c}.his li::before{content:"";position:absolute;left:4px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--c);border:2px solid #fff;z-index:1}.his li:not(:last-child)::after{content:"";position:absolute;left:10px;top:50%;height:100%;width:3px;background:#4a5f9c}.pf .his li b{margin:0;color:var(--ink);font-size:18px}.pf .his li span{font-size:15px;color:var(--sub)}.his .now::before{width:20px;height:20px;left:1px;margin-top:-10px;box-shadow:0 0 12px var(--c)}.pf .his .now b{font-size:21px}.his .sc b{font-size:16px}
+/* ガラスとタイル */
+:root,:root[data-theme]{--pan:light-dark(#fff,#13204a);--edge:light-dark(#d5dbea,#33467f)}
+body{background:radial-gradient(460px 380px at 88% 0,#2358e8,transparent),radial-gradient(420px 460px at 0 520px,#0c358f,transparent),#040817;background-repeat:no-repeat}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}@media(min-width:820px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tiles button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:138px;padding:14px;border-radius:22px;background:linear-gradient(150deg,#ffffff26,#ffffff0d);border:1px solid #ffffff33;color:#fff;box-shadow:inset 0 1px #ffffff2e}.tiles button:active{background:#2a66ff}
+.tiles .q{margin-bottom:8px;display:flex;gap:7px;align-items:center;font-size:15px;font-weight:700;line-height:1.3;color:#dbe6ff}.tiles svg{flex:none;width:22px;height:22px;fill:none;stroke:#9cc3ff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tiles b{margin-top:auto;font:700 clamp(25px,8.300vw,33px)/1.2 "Oxanium","Zen Kaku Gothic New",sans-serif;white-space:nowrap}.tiles b.l{font-size:clamp(17px,5.700vw,23px);line-height:1.4}.tiles small{font-size:14px;font-weight:500;line-height:1.4;color:#c9d6fa}
+.bk{margin:14px 0 0}.tip{margin:2px 0 8px}.tip summary{min-height:44px;gap:10px;color:var(--sub);font-weight:500;font-size:16px;line-height:1.45;list-style:none}.tip summary::-webkit-details-marker{display:none}.tip i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--link);font-weight:900;font-size:16px}.tip .note{margin:0 0 8px;padding:10px 12px;border-radius:12px;background:var(--pan)}
+.y.tap>.r::after,.s.tap>.r::after{content:"くわしく ›";display:block;font:700 13px/1.6 "Zen Kaku Gothic New",sans-serif;color:var(--link)}.y.tap.on>.r::after{content:"とじる"}
+#ring .kai{display:flex;align-items:baseline;justify-content:center;gap:4px}#ring .kai b{font-size:clamp(98px,30vw,128px)}#ring .kai.k3 b{font-size:clamp(76px,23vw,98px)}.ps+.ex{margin-left:8px}
+#seg button{padding:0 2px;font-size:clamp(15px,4.300vw,18px)}
 </style></head><body>
 <header><canvas id="fx" aria-hidden="true"></canvas><p id="ren" hidden></p>
 <div class="bar"><h1><span>てつやの</span>ドラゴンズニュース</h1><button id="go" hidden>最新ニュースを取得</button></div>
@@ -246,7 +257,7 @@ body.sub header #ryu,body.news header #ryu{--w:92px!important;width:92px!importa
 <label class="pick"><span>球団</span><select id="team"></select></label>
 <div id="top"></div></header>
 <nav id="tabs" aria-label="画面の切り替え"></nav>
-<nav id="seg" aria-label="データの種類"></nav>
+<nav id="seg" aria-label="選手の画面の切り替え"></nav>
 <main><section class="pane" id="p-nittei" hidden></section><section class="pane" id="p-sansen" hidden></section><section class="pane" id="p-seiseki" hidden></section><section class="pane" id="p-kouji" hidden></section><section class="pane" id="p-game" hidden></section><section class="pane" id="p-nenpo" hidden></section><div id="home"><p id="msg" role="status">読み込み中…</p>
 <section id="big" hidden></section>
 <div class="tools"><div id="cats" role="group" aria-label="分野"></div><input id="q" type="search" placeholder="選手名や言葉で探す" aria-label="記事を探す"></div>
@@ -271,8 +282,12 @@ function setTeam(t){team=t;ls.set('team',t);cat='すべて';$('q').value='';pain
 let owner=false,editor=false;
 // ---- 日程・公示・年俸 ----
 const TABS=[['','日程','nittei'],['sansen','参戦','sansen'],['seiseki','成績','seiseki'],['kouji','公示','kouji'],['nenpo','年俸','nenpo'],['news','ニュース','news'],['game','ゲーム','game']];
-const NAV=[['','ホーム','M4 11 12 4l8 7v9H4zM10 20v-5h4v5'],['sansen','参戦','M4 7h16v3.5a1.8 1.8 0 0 0 0 3V17H4v-3.5a1.8 1.8 0 0 0 0-3zM14 7v10'],['seiseki','データ','M5 20v-7M12 20V4M19 20V9'],['news','ニュース','M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7.5 9h6M7.5 12.5h6M7.5 16h3'],['game','ゲーム','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M6 5.5c3 3.500 3 9.500 0 13M18 5.500c-3 3.500-3 9.500 0 13']],DATA=[['seiseki','成績'],['nenpo','年俸'],['kouji','公示']],NAME={sansen:'参戦',seiseki:'データ',nenpo:'データ',kouji:'データ',game:'ゲーム'};
-const go2=v=>{if(location.hash.slice(1)!==v)location.hash=v;scrollTo(0,0)};
+const NAV=[['','ホーム','M4 11 12 4l8 7v9H4zM10 20v-5h4v5'],['sansen','参戦','M4 7h16v3.5a1.8 1.8 0 0 0 0 3V17H4v-3.5a1.8 1.8 0 0 0 0-3zM14 7v10'],['seiseki','選手','M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 20c1-4.500 4-6 8-6s7 1.500 8 6'],['news','ニュース','M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7.5 9h6M7.5 12.5h6M7.5 16h3'],['game','ゲーム','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M6 5.5c3 3.500 3 9.500 0 13M18 5.500c-3 3.500-3 9.500 0 13']],DATA=[['seiseki','成績'],['nenpo','年俸'],['kouji','登録・移籍']],NAME={sansen:'参戦',seiseki:'選手',nenpo:'選手',kouji:'選手',game:'ゲーム'};
+// ホームのタイルから開く画面。中身は日程のページが描く
+const VIEWS={rank:'順位',tv:'テレビ出演',ticket:'チケット発売日',lineup:'スタメン'};let hv='',hpos=0;const openV=v=>{hpos=scrollY;location.hash=v};
+// 長い説明は「？」にしまう。[いつも見える短い文, しまう文]
+const tips=new Set(),tip=(id,s,l)=>{if(!l)return el('p','note',s);const d=el('details','tip'),u=el('summary');u.append(el('span','',s),el('i','','？'));u.setAttribute('aria-label',(s?s+' ':'')+'くわしい説明');d.open=tips.has(id);d.ontoggle=()=>{d.open?tips.add(id):tips.delete(id)};d.append(u,el('p','note',l));return d};
+const go2=v=>{hpos=0;if(location.hash.slice(1)!==v)location.hash=v;scrollTo(0,0)};
 let shown=null,tab='',D={games:[],moves:[],at:0},Y={rows:[],src:[]},got=false,mon='',mk='すべて',yk='全員';
 const chips=(a,on,f)=>{const w=el('div','chips');w.append(...a.map(([v,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',v===on);b.onclick=()=>f(v);return b}));requestAnimationFrame(()=>{const p=w.querySelector('[aria-pressed=true]');if(p)w.scrollLeft=p.offsetLeft-w.offsetLeft-40});return w};
 const metas=a=>{const m=el('div','meta');m.append(...a.filter(Boolean).map(t=>el('span','bit',t)));return m};
@@ -343,11 +358,11 @@ const dial=(kids,a)=>{const N=60,c=el('div','core'),ns='http://www.w3.org/2000/s
  s.setAttribute('viewBox','0 0 200 200');s.setAttribute('aria-hidden','true');add('circle',{cx:100,cy:100,r:80,fill:'#06102ecc',stroke:'#3f7bff','stroke-width':1.5});add('path',{d:ticks(0,N),stroke:'#2d4a96','stroke-width':3,'stroke-linecap':'round',fill:'none'});if(on)add('path',{d:ticks(0,on),stroke:'#ffd34d','stroke-width':3.4,'stroke-linecap':'round',fill:'none',class:'tk2'});c.append(s,...kids);return c};
 function hero(){
  useLive();
- const t=today(),live=D.games.filter(g=>!g.off),op=opener(),wait=op&&op.n>0&&!(KAI==null&&live.some(g=>g.d===t)),g=wait?op.g:live.find(g=>g.d===t)||live.find(g=>g.d>t),box=$('top'),ring=$('ring');box.replaceChildren();if(tab)box.append(el('h2','',NAME[tab]||''));else ring.replaceChildren();
- if(!g&&tab)return;
+ const t=today(),live=D.games.filter(g=>!g.off),op=opener(),wait=op&&op.n>0&&!(KAI==null&&live.some(g=>g.d===t)),g=wait?op.g:live.find(g=>g.d===t)||live.find(g=>g.d>t),box=$('top'),ring=$('ring');box.replaceChildren();const sec=tab||hv;if(sec)box.append(el('h2','',NAME[tab]||VIEWS[hv]||''));else ring.replaceChildren();
+ if(!g&&sec)return;
  if(!g){box.append(el('h2','',got?'次の試合の日程はまだ出ていません':'読み込んでいます'));return}
- if(tab&&wait){box.append(el('p','kl',`開幕まで あと${op.n}日`));return}
- if(tab){box.append(el('p','',`${g.d===t?'きょう':'次は'+day(g.d).replace(/^\d+年/,'')}　${opp(g)}戦${g.d===t&&g.score?' '+wl(g)+' '+g.score.join('-'):liveOf(g.d)?' '+(liveOf(g.d).end===2?'中止':liveOf(g.d).st+' '+liveOf(g.d).us+'-'+liveOf(g.d).them):''}`));return}
+ if(sec&&wait){box.append(el('p','kl',`開幕まで あと${op.n}日`));return}
+ if(sec){box.append(el('p','',`${g.d===t?'きょう':'次は'+day(g.d).replace(/^\d+年/,'')}　${opp(g)}戦${g.d===t&&g.score?' '+wl(g)+' '+g.score.join('-'):liveOf(g.d)?' '+(liveOf(g.d).end===2?'中止':liveOf(g.d).st+' '+liveOf(g.d).us+'-'+liveOf(g.d).them):''}`));return}
  const n=Math.round((new Date(g.d+'T00:00')-new Date(t+'T00:00'))/864e5),now=g.d===t;
  const L=now?liveOf(t):null,going=L&&!L.end&&!g.score;
  box.append(el('div',going?'lnow':'',going?`試合中　${L.st}`:L?.end===2?'きょうの試合　中止':now&&g.score?'きょうの試合　終了':now?op?.n===0?'きょう開幕！':'きょうの試合':wait?g.d.slice(0,4)+'年 開幕まで':`次の試合　あと${n}日`),el('h2','',going?`中日 ${L.us}-${L.them} ${opp(g)}`:now&&g.score?`${wl(g)} ${g.score.join('-')} ${opp(g)}`:`${opp(g)}戦`),(()=>{const e=el('p');e.append(...[day(g.d).replace(/^\d+年/,''),g.time||'開始時刻は未発表',g.place,g.kind].filter(Boolean).map(x=>el('span','sp',x)));return e})());
@@ -360,13 +375,12 @@ function hero(){
   w.append(one('dragons','中日',g.sp[0]),one(g.opp,opp(g),g.sp[1]));box.insertBefore(el('p','spt','先発ピッチャー'+(ST?`（${ST.year}年の成績）`:'')),box.children[2]);box.insertBefore(w,box.children[3])}
  else if(now&&!g.score&&g.kind!=='オープン戦')box.insertBefore(el('p','spt','先発ピッチャーは、まだ発表されていません'),box.children[2]);
  if(L&&L.end!==2&&L.in[0].length+L.in[1].length){const b=board(L,g);h2.after(b);if(going)b.after(el('p','lat',`${new Date(L.at).toLocaleTimeString('ja-JP',{hour:'numeric',minute:'2-digit'})}の点数${Date.now()-L.at>6e5?'（更新が止まっているようです）':'。1分半ほどおきに変わります。'}`))}
- const b=el('button','btn',g.sp&&!g.score?'先発との一対一を見る':`${opp(g)}との相性を見る`);b.onclick=()=>{so='';dn=null;da='us';sv=g.sp&&!g.score?'duel':'vs';location.hash='seiseki';scrollTo(0,0)};box.append(b);
+ if(g.sp&&!g.score){const b=el('button','btn','この先発を打てるのは？');b.onclick=()=>{so='';dn=null;da='us';sv='duel';go2('seiseki')};box.append(b)}
  if(!(now&&(g.score||L?.end))){const a=airBox(g);if(a)box.append(el('p','spt','中継'),a);else if(now&&got)box.append(el('p','','中継の予定は、球団のページにまだ出ていません。'))}
  if(now&&L?.end!==2){const a=el('a','btn',g.score?'公式の試合結果を見る':'公式の速報を見る');a.href=L?.u||'https://npb.jp/';a.target='_blank';a.rel='noopener';box.append(a)}
  if(!now&&went(g.d).length)box.append(el('p','',`行く予定　${went(g.d).map(nameOf).join('・')}`));
  if(now){const w=went(t);if(canW&&mine()){const e=el('div','tdy');e.append(goBtn(t,`✓ ${mine().name}は参戦！`,'きょう行く・行った'));const o=w.filter(i=>i!==mine().n);if(o.length)e.append(el('p','',`ほかに ${o.map(nameOf).join('・')}`));if(verr)e.append(el('p','err',verr));box.append(e)}else if(w.length)box.append(el('p','',`きょうの参戦　${w.map(nameOf).join('・')}`))}
  if(TK){const y=new Date(t+'T12:00');y.setDate(y.getDate()+1);const m=[y.getFullYear(),y.getMonth()+1,y.getDate()].map(v=>String(v).padStart(2,'0')).join('-');for(const s of TK.sales)for(const x of s.steps)if((x[0]===t||x[0]===m)&&(x===gen(s)||lot(x)&&x[3]?.includes(rank)))box.append(el('p','tkh',`${x[0]===t?'きょう':'あした'}${x[1]}から　ドラチケ${lot(x)?'の'+x[2]:rank==='none'?'一般発売':'（あなたの発売日）'}　${cards(s).join('、')}`))}
- box.append(...tvHead());
  const z=last();if(z&&z.d!==t)box.append(el('p','',`きのうは${opp(z)}に${z.score.join('-')}で${{'○':'勝ち！','●':'負け…','△':'引き分け'}[wl(z)]}`));
  if(now&&g.kind!=='オープン戦'){const m=D.moves.filter(m=>m.d===t),w=el('div','tdy'),noon=g.time&&+g.time.split(':')[0]<17,due=new Date(t+'T'+(noon?g.time.padStart(5,'0'):'18:00')).getTime()-18e5;w.append(...(m.length?m.map(move):[el('p','',D.at>=due?`${new Date(D.at).toLocaleTimeString('ja-JP',{hour:'numeric',minute:'2-digit'})}の時点で、ドラゴンズの登録・抹消は出ていません。`:noon?'きょうの公示は、試合開始の30分前ごろに取り込みます。':'きょうの公示は、17時30分すぎに取り込みます。')]));box.append(w)}
 }
@@ -479,7 +493,7 @@ function stamen(){
  if(has)b.append(el('h2','','きょうのスタメン'));else{d.open=!!lopen;d.ontoggle=()=>{lopen=d.open};d.append(el('summary','',`前の試合のスタメン（${dd1} ${T(LU.opp)[2]}戦）`))}
  const row=(n,pos,i,nm)=>{const v=PL?.p[i],e=el('div','lu'),w=el('div');w.append(el('b','',v?v.n.replace(/ /g,''):nm),...(age(v)?[el('span','ps',age(v))]:[]),metas(v?nowTx(v,i):[]));e.append(el('span','no',n),el('span','ps1',pos),w,el('span','ar',lo===i?'▲':'▼'));tapRow(e,i,lo===i,()=>{lo=lo===i?'':i;nittei()});return lo===i?[e,prof(i)]:[e]};
  const L=LU[lt],sp=LU.sp?.[lt==='us'?0:1];
- d.append(chips([['us','中日'],['them',T(LU.opp)[2]]],lt,x=>{lt=x;lo='';nittei()}),el('p','note',`選手を押すと、これまでの球団、過去3年の成績、タイトルが出ます。名前の下は1軍の成績です。${has&&g?.kind!=='オープン戦'&&LG?.d===LU.d&&Object.keys(LG.bat||{}).length?'打者の打率には、きょうの打席も入っています。':''}`));
+ d.append(chips([['us','中日'],['them',T(LU.opp)[2]]],lt,x=>{lt=x;lo='';nittei()}),tip('lu','選手を押すと、くわしく出ます',`これまでの球団、過去3年の成績、タイトルが出ます。名前の下は1軍の成績です。${has&&g?.kind!=='オープン戦'&&LG?.d===LU.d&&Object.keys(LG.bat||{}).length?'打者の打率には、きょうの打席も入っています。':''}`));
  if(sp&&!L.some(x=>x[1]==='投'))d.append(...row('先発','投',sp,'先発ピッチャー'));d.append(...L.flatMap(x=>row(x[0],x[1],x[2]||x[3],x[3])));
  if(LG?.d===LU.d&&LG.sub){const S=LG.sub[lt==='us'?0:1];d.append(el('h3','','途中から出た選手'),...(S.length?[el('p','note','数字は入った打順です。'),...S.flatMap(x=>row(x[0],x[1],x[2],x[3]))]:[el('p','note','まだいません。')]))}
  b.append(d);
@@ -490,21 +504,42 @@ const monthCal=(gs,y,m,row)=>{const t=today(),b=el('div','mc'),n=new Date(y,m,0)
  for(let i=1;i<=n;i++){const d=`${y}-${String(m).padStart(2,'0')}-${String(i).padStart(2,'0')}`,G=of(d),g=G.find(g=>!g.off)||G[0];if(!g){b.append(el('div','',i));continue}
   const c=el('button',(g.home?'h':'')+(g.off?' off':'')+(d===t?' t':'')),w=g.score?wl(g):'';c.append(String(i),el('b','',SH[g.opp]||opp(g)),el('small',w==='○'?'win':w==='●'?'lose':'',g.off?'中止':g.score?w+g.score.join('-'):g.time||'未定'));if(went(d).length)c.append(el('i'));c.setAttribute('aria-pressed',d===sel);c.setAttribute('aria-label',`${dd(d)} ${opp(g)}戦を見る`);c.onclick=()=>{cd=d;nittei()};b.append(c)}
  const lg=el('div','lg');lg.append(el('span','a','ホーム'),el('span','','敵地'),el('span','c','参戦'));return[b,lg,...of(sel).map(row)]};
+const TI={cup:'M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3 5M17 6h3c0 3-1 5-3 5M12 15v5M8 20h8',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',tk:'M4 7h16v3.500a1.800 1.800 0 0 0 0 3V17H4v-3.500a1.800 1.800 0 0 0 0-3zM14 7v10',tv:'M3 7h18v12H3zM8 3l4 4 4-4',yen:'M4 8h16v10H4zM8 8V5h8v3M4 12h16',team:'M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M16 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6M3 19c.5-3 2-5 5-5s4.500 2 5 5M14.500 14c3.500-.5 5.500 1.500 6 5',move:'M4 8h14l-4-4M20 16H6l4 4',bat:'M5 19 17 5l2 2L7 21zM4 20l2-2M18 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4'};
+// ホームのタイル。題名は質問、大きい字がその答え。押すとくわしい画面
+function tiles(){
+ const t=today(),live=D.games.filter(g=>!g.off),g=live.find(g=>g.d>=t&&!(g.d<t)),w=el('section','tiles'),add=(k,q,a,m,f,c)=>{const b=el('button',c||''),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path'),n=el('span','q');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',TI[k]);s.append(p);n.append(s,q);b.append(n,el('b',a.replace(/[ -~]/g,'').length>4?'l':'',a),el('small','',m));b.onclick=f;w.append(b)},
+  dy=d=>d===t?'きょう':d===nextDay(t)?'あした':`${+d.slice(5,7)}/${+d.slice(8)}`;
+ w.setAttribute('aria-label','知りたいことを選ぶ');
+ if(g){const L=liveOf(g.d);add('cal',g.d===t?'きょうの試合は？':'次の試合は？',g.d===t?(g.score?wl(g)+g.score.join('-'):L&&!L.end?`${L.us}-${L.them}`:g.time||'未定'):dy(g.d),[opp(g)+'戦',g.d!==t&&g.time].filter(Boolean).join('　'),()=>{cd=g.d;mon=g.d.slice(0,7);nittei();document.querySelector('.ch')?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
+ const T0=D.table;if(T0)add('cup',D.season>T0.year?T0.year+'年は何位？':'いま何位？',T0.rank+'位',`${T0.w}勝${T0.l}敗${T0.t?T0.t+'分':''}`,()=>openV('rank'));
+ {const gs=allG().filter(g=>g.d<=t),R=WHO().map(p=>({p,...tally(gs.filter(g=>vis.has(g.d+'_'+p.n)))})).filter(r=>r.n).sort((a,b)=>b.x-a.x||b.n-a.n)[0];add('tk','勝ち運1位は？',R&&R.x>0?R.p.name:'まだ記録なし',R&&R.x>0?`勝率${pct(R)}　${R.n}回参戦`:'行った日を付ける',()=>go2('sansen'))}
+ if(TV){const i=tvOn().find(i=>i.k==='dragons');add('tv','次のテレビは？',i?dy(i.d):'まだなし',i?[i.s,i.ch].filter(Boolean).join('　'):'見つかったら出ます',()=>openV('tv'))}
+ if(TK&&!(D.season&&TK.year<D.season)){const s=TK.sales.filter(s=>gen(s)[0]>=t).sort((a,b)=>gen(a)[0]<gen(b)[0]?-1:1)[0];add('yen','チケットは？',s?dy(gen(s)[0]):TK.sales.length?'発売中':'発表まち',s?`${gen(s)[1]}　${kind()}`:TK.sales.length?'全部売り出しずみ':'発表されたら出ます',()=>openV('ticket'))}
+ if(LU){const on=LU.d===t;add('team','スタメンは？',on?'発表ずみ':g?.d===t?'発表まち':'前の試合',on?T(LU.opp)[2]+'戦':g?.d===t?'試合の30分くらい前':`${dy(LU.d)}　${T(LU.opp)[2]}戦`,()=>{lopen=true;openV('lineup')})}
+ {const m=D.moves[0];if(m)add('move','登録・移籍は？',m.name.replace(/ /g,''),`${dy(m.d)}　${{'出場選手登録':'1軍登録','登録抹消':'1軍抹消'}[m.kind]||m.kind}`,()=>go2('kouji'))}
+ if(g){const o=opener(),k=o&&o.n>0?o.g:g;add('bat',`${opp(k)}に強いのは？`,'選手を見る','成績と、対戦の記録',()=>{so=o&&o.n>0?k.opp:'';sv='vs';go2('seiseki')})}
+ return[w]}
+// タイルから開いた画面
+function view(p){
+ const b=el('button','btn bk','← ホームにもどる'),none=x=>x.length?x:[el('p','empty',got?'いまは出せるものがありません。':'読み込み中…')];b.onclick=()=>{location.hash=''};if(hv==='rank'&&!stSeen){stSeen=true;stOpen=true}if(hv==='lineup'&&lopen==null)lopen=true;
+ p.replaceChildren(b,...none(({rank:record,tv:tvBox,ticket:tickets,lineup:stamen})[hv]()));if(hv==='rank'&&D.table){const n=el('button','btn','相手ごとに強い選手を見る');n.onclick=()=>{sv='vs';go2('seiseki')};p.append(n)}}
+let stSeen=false;
 function nittei(){
+ if(hv){view($('p-nittei'));return}
  const p=$('p-nittei'),t=today(),ms=[...new Set(D.games.map(g=>g.d.slice(0,7)))];if(!ms.length){p.replaceChildren(el('p','empty',got?'日程を読み込めませんでした。時間をおいて開き直してください。':'読み込み中…'));return}
  // 自分で月を選んでいなければ、その日の月を出す（試合のない月は次の試合の月）
  const cur=ms.includes(mon)?mon:ms.find(m=>m>=t.slice(0,7))||ms.at(-1),gs=D.games.filter(g=>g.d.slice(0,7)===cur),c=k=>gs.filter(g=>wl(g)===k&&g.kind!=='オープン戦').length,[w,l,e]=['○','●','△'].map(c),[y,m]=cur.split('-').map(Number);
  const rec=w+l+e?`公式戦 ${w}勝${l}敗${e?e+'分':''}`:'',noT=gs.some(g=>!g.time&&!g.off);
- const sm=stamen(),td=D.games.some(g=>g.d===t&&!g.off);p.replaceChildren(...(canW&&noMe()?[askMe()]:[]),...(td?sm:[]),...hoka(),...record(),...(td?[]:sm),chips(ms.map(x=>[x,+x.slice(5)+'月']),cur,v=>{mon=v;nittei()}),(()=>{const h=el('div','ch');h.append(el('h2','',`${y}年${m}月`),chips([['cal','カレンダー'],['list','一覧']],nv,v=>{nv=v;ls.set('nv',v);nittei()}));return h})(),el('p','note',[rec,noT?'開始時刻は、発表されしだい入ります。':''].filter(Boolean).join('　')),...(f=>nv==='cal'?monthCal(gs,y,m,f):gs.map(f))(g=>{
+ const sm=stamen(),td=D.games.some(g=>g.d===t&&!g.off);p.replaceChildren(...(canW&&noMe()?[askMe()]:[]),...tiles(),...(td?sm:[]),...hoka(),chips(ms.map(x=>[x,+x.slice(5)+'月']),cur,v=>{mon=v;nittei()}),(()=>{const h=el('div','ch');h.append(el('h2','',`${y}年${m}月`),chips([['cal','カレンダー'],['list','一覧']],nv,v=>{nv=v;ls.set('nv',v);nittei()}));return h})(),el('p','note',[rec,noT?'開始時刻は、発表されしだい入ります。':''].filter(Boolean).join('　')),...(f=>nv==='cal'?monthCal(gs,y,m,f):gs.map(f))(g=>{
   const r=el('div','g'+(g.off?' off':'')+(g.d===t?' now':'')),k=wd(g.d),d=el('time',k===0?'sun':k===6?'sat':'',md(g.d)),b=el('div'),h=el('div'),x=el('div','r');d.dateTime=g.d;
   h.append(el('span','ha'+(g.home?' h':''),g.home?'ホーム':'敵地'),el('b','',opp(g)));const go=g.off?[]:went(g.d);b.append(h,metas([g.place,g.kind,g.note,...(g.pit||[]),g.sp&&!g.score&&`先発 ${g.sp.map(x=>x||'未定').join(' × ')}`]));if(go.length)b.append(el('div','go',`${g.d>t?'行く予定':'参戦'}　${go.map(nameOf).join('・')}`));if(g.d>=t&&!g.off&&!g.score&&airOf(g))b.append(el('div','meta','中継　'+airOf(g).slice(0,3).flat().join('・')));if(g.home&&!g.off){const s=TK?.sales.find(s=>s.games.includes(g.d)&&gen(s)[0]>=t);if(s)b.append(el('div','meta',`${rank==='none'?'チケット一般発売':'チケット'+kind()}　${dd(gen(s)[0])} ${gen(s)[1]}`))}
   x.append(g.off||(g.score?`${wl(g)} ${g.score.join('-')}`:g.time||''));r.append(d,b,x);return r}));
- p.append(...tvBox(),...tickets(),...calBox());const nw=feeds.dragons.items.slice(0,3);if(nw.length)p.append(el('h2','','最新ニュース'),...nw.map(i=>{const a=open(i.url);a.className='more';a.textContent=name(i);return a}));
+ p.append(...calBox());const nw=feeds.dragons.items.slice(0,3);if(nw.length)p.append(el('h2','','最新ニュース'),...nw.map(i=>{const a=open(i.url);a.className='more';a.textContent=name(i);return a}));
  p.append(by([`${hm(D.at)}に確認`,site(`https://npb.jp/games/${D.season}/`,'NPB公式の日程'),site('https://dragons.jp/game/schedule/','球団公式の日程'),site('https://dragons.jp/game/airdate/','球団公式の放送予定')]))}
 function kouji(){
  const G={'登録・抹消':['出場選手登録','登録抹消'],'支配下・育成':['支配下登録','育成登録'],'移籍・退団':['トレード','FA','自由契約','任意引退']},ms=D.moves.filter(m=>mk==='すべて'||G[mk].includes(m.kind)),ds=new Map();
  for(const m of ms){ds.has(m.d)||ds.set(m.d,[]);ds.get(m.d).push(m)}
- $('p-kouji').replaceChildren(chips(['すべて',...Object.keys(G)].map(x=>[x,x]),mk,v=>{mk=v;kouji()}),el('p','note','ドラゴンズの選手の公示です。シーズン中は、試合のある日の17時30分すぎ（デーゲームは試合開始の30分前ごろ）に取り込みます。'),...[...ds].map(([d,a])=>{const s=el('section','day'),w=el('div');w.append(...a.map(move));s.append(el('h3','',day(d)),w);return s}));
+ $('p-kouji').replaceChildren(chips(['すべて',...Object.keys(G)].map(x=>[x,x]),mk,v=>{mk=v;kouji()}),tip('ko','1軍に上がった選手、落ちた選手、移籍した選手','ドラゴンズの選手の公示です。シーズン中は、試合のある日の17時30分すぎ（デーゲームは試合開始の30分前ごろ）に取り込みます。'),...[...ds].map(([d,a])=>{const s=el('section','day'),w=el('div');w.append(...a.map(move));s.append(el('h3','',day(d)),w);return s}));
  if(!ms.length)$('p-kouji').append(el('p','empty',got?'当てはまる公示はありません。':'読み込み中…'));
  $('p-kouji').append(by(['「保留されない選手」には、そのあと契約し直した選手もいます。',D.at?`${hm(D.at)}に確認`:'',site('https://npb.jp/announcement/','NPB公式の公示')]))}
 // 他球団は salary-npb.json: {season, asof, src, teams:{球団id:[[名前, 守備, 年俸, 前の年]]}}。押したときに読む
@@ -517,7 +552,7 @@ const usd=v=>v.toLocaleString()+'万ドル',oku=v=>{const o=v/1e4;return`約${o>
 function mlb(p,top){
  const S=ML||{rows:[]},jp=mv==='日本人選手',a=S.rows.filter(x=>jp?x.jp:x.d>=3000).sort((x,y)=>y.d-x.d);
  p.replaceChildren(...top,chips(['日本人選手','全体ランキング'].map(x=>[x,x]),mv,v=>{mv=v;nenpo()}),el('h2','',`${S.season?S.season+'年 ':''}MLB ${jp?'日本人選手の年俸':'年俸ランキング'}`));
- if(a.length)p.append(el('p','note',`契約の総額を年数で割った、1年あたりの金額です。円は1ドル${S.rate}円で計算した目安です。${jp?'契約が決まっていない選手や、金額がわからない選手は載っていません。':'3,000万ドル以上の選手です。色つきは日本人選手。'}`),...a.map(x=>{const r=el('div','y'+(!jp&&x.jp?' dr':'')),w=el('div'),v=el('div','r',oku(x.d*S.rate));
+ if(a.length)p.append(tip('ml','1年あたりの目安の金額',`契約の総額を年数で割った、1年あたりの金額です。円は1ドル${S.rate}円で計算した目安です。${jp?'契約が決まっていない選手や、金額がわからない選手は載っていません。':'3,000万ドル以上の選手です。色つきは日本人選手。'}`),...a.map(x=>{const r=el('div','y'+(!jp&&x.jp?' dr':'')),w=el('div'),v=el('div','r',oku(x.d*S.rate));
   w.append(el('b','',x.n),el('span','ps',[x.c,x.pos,age(x)].filter(Boolean).join('　')));if(x.note)w.append(metas([x.note]));if(Array.isArray(x.h)&&x.h.length){const f=x.h.slice(0,-1).map(q=>q[0]);w.children[1].after(exTag(f));opn(r,()=>{const b=el('div','pf');b.append(el('h4','','これまでの球団'),hisBox(x.h,x.s||'',true));return b})}v.append(el('small','',usd(x.d)));r.append(el('span','',1+a.filter(q=>q.d>x.d).length),w,v);return r}));
  else p.append(el('p','empty',mlS==='err'?'年俸を読み込めませんでした。もう一度「MLB」を押してください。':'読み込み中…'));
  if(S.asof)p.append(by([`${day(S.asof)}時点の一覧をもとにしています。`,...S.src.map(s=>site(s.url,s.title))]))}
@@ -530,7 +565,7 @@ function nenpo(){
  const obj=(t,r)=>({name:r[0],pos:r[1]||'',y:r[2],prev:r[3],c:t}),src=!o?Y.rows.map(x=>({...x,c:'dragons'})):!YN?[]:all?[...Y.rows.map(x=>({...x,c:'dragons'})),...Object.entries(YN.teams).flatMap(([t,L])=>L.map(r=>obj(t,r)))]:(YN.teams[yo]||[]).map(r=>obj(yo,r)),k=o?yp:yk;
  const rs=src.filter(x=>k==='全員'||x.pos===k),a=rs.filter(x=>x.y!=null).sort((x,y)=>y.y-x.y).slice(0,all?100:999),z=all?[]:rs.filter(x=>x.y==null),row=(x,n)=>{const r=el('div','y'+(all&&x.c==='dragons'?' dr':'')),w=el('div'),v=el('div','r',x.y==null?'未発表':yen(x.y)),d=x.prev==null||x.y==null?null:x.y-x.prev;
   w.append(el('b','',x.name),el('span','ps',[all&&T(x.c)[2],x.pos,ageOf(x.c,x.name)||age(x),x.tag].filter(Boolean).join('　')));{const q=n=>n.replace(/[\s　・]/g,'').replace(/髙/g,'高').replace(/﨑/g,'崎').replace(/會/g,'会').replace(/澤/g,'沢'),k=x.pos==='投手'?'p':'b',L=t=>ST?.teams[t]?.[k].find(r=>q(r[0])===q(x.name)),c=L(x.c)||(o&&x.name.length>3&&!/^[ァ-ー]+$/.test(x.name)?TEAMS.map(t=>L(t[0])).find(Boolean):null);if(c)w.append(metas(k==='b'?['打率 '+c[8],c[5]+'本',c[6]+'打点']:['防御率 '+c[8],`${c[2]}勝${c[3]}敗`,c[4]&&c[4]+'セーブ']))}if(d!=null)v.append(el('small',d>0?'up':d<0?'down':'',d?(d>0?'↑ ':'↓ ')+yen(Math.abs(d)):'変わらず'));{const i=pid(x.c,x.name)||PX(x.c,x.name);if(i){w.children[1].after(exTag(exOf(i,x.c)));opn(r,()=>prof(i))}}if(x.y&&a[0]?.y)r.style.setProperty('--p',100*x.y/a[0].y);r.append(el('span','',n),w,v);return r};
- p.replaceChildren(...top,el('h2','',all?`${S.season?S.season+'年 ':''}全球団の年俸ランキング`:(o?T(yo)[2]+' ':'')+(S.season?`${S.season}年の年俸`:'年俸')),el('p','note',`${all?'12球団の上位100人です。色つきはドラゴンズの選手。':''}選手を押すと、これまでの球団と成績が出ます。報道などによる推定額です。矢印は前の年との差、名前の下は${ST?ST.year+'年の':''}1軍の成績です。${o?'金額が報道された選手だけなので、契約がまだの選手や外国人選手の多くは載っていません。':''}`),...a.map(x=>row(x,1+a.filter(q=>q.y>x.y).length)),...z.map(x=>row(x,'')));
+ p.replaceChildren(...top,el('h2','',all?`${S.season?S.season+'年 ':''}全球団の年俸ランキング`:(o?T(yo)[2]+' ':'')+(S.season?`${S.season}年の年俸`:'年俸')),tip('ne','推定額です。選手を押すと、くわしく出ます',`${all?'12球団の上位100人です。色つきはドラゴンズの選手。':''}報道などによる推定額です。矢印は前の年との差、名前の下は${ST?ST.year+'年の':''}1軍の成績です。${o?'金額が報道された選手だけなので、契約がまだの選手や外国人選手の多くは載っていません。':''}`),...a.map(x=>row(x,1+a.filter(q=>q.y>x.y).length)),...z.map(x=>row(x,'')));
  if(!rs.length)p.append(el('p','empty',o?ynS==='wait'?'読み込み中…':ynS==='err'?'年俸を読み込めませんでした。もう一度ボタンを押してください。':'この守備の選手は、まだ見つかっていません。':got?'年俸を読み込めませんでした。':'読み込み中…'));
  if(S.asof)p.append(by([`${day(S.asof)}時点の一覧をもとにしています。`,...(all?[...S.src,...Y.src]:S.src).map(s=>site(s.url,s.title))]))}
 // ---- 参戦（だれが球場に行った日に勝つか） ----
@@ -574,7 +609,7 @@ function sansen(){
  const R=WHO().map(({n:i,name:who})=>({who,i,...tally(gs.filter(g=>vis.has(g.d+'_'+i)))})).sort((a,b)=>b.x-a.x||b.n-a.n);
  p.append(...R.map(r=>{const k=1+R.filter(q=>q.x>r.x).length,top=k===1&&r.x>0,e=el('div','p1'+(top?' top':'')),w=el('div'),b=el('b','',r.who);w.append(b);if(top)w.append(el('span','bdg','勝ち運1位'));if(canW&&String(r.i)===me)w.append(el('span','bdg you','あなた'));w.append(metas(r.n?[r.n+'回参戦',wlt(r)]:['まだ記録がありません']));const av=el('span','av',r.who[0]);if(r.x>=0)av.append(el('i','',k+'位'));e.style.setProperty('--p',Math.max(0,r.x)*100);e.append(av,w,el('div','r',pct(r)));return e}));
  const base=tally(done.filter(g=>y?g.d.startsWith(y):ys.length?ys.includes(g.d.slice(0,4)):false));
- p.append(el('p','note end','右の数字は勝率です。引き分けは勝率に入れません。オープン戦も数えません。'+(base.n?`参考：同じ年の中日ぜんぶの試合は${wlt(base)}で、勝率${pct(base)}です。`:'')));
+ p.append(tip('sa','右の数字は勝率です','引き分けは勝率に入れません。オープン戦も数えません。'+(base.n?`参考：同じ年の中日ぜんぶの試合は${wlt(base)}で、勝率${pct(base)}です。`:'')));
  const soon=D.games.filter(g=>!g.off&&g.d>t),plan=soon.filter(g=>went(g.d).length),gd=g=>`${+g.d.slice(5,7)}/${+g.d.slice(8)}(${'日月火水木金土'[wd(g.d)]})`;
  if(canW&&(noMe()||mch))p.prepend(askMe(true));
  else if(canW&&!mine()){const c=el('div','box'),b=el('button','btn','名前を選ぶ');b.onclick=()=>{mch=true;panes();scrollTo(0,0)};c.append(el('h2','','参戦を付ける'),el('p','note','いまは「見るだけ」です。名前を選ぶと、自分の参戦を付けられます。'),b);p.append(c)}
@@ -600,9 +635,9 @@ const block=(t,bad,rows,none)=>{const s=el('section',bad==null?'':bad?'neg':'pos
 function versus(p){
  const next=D.games.find(g=>!g.off&&g.d>=today()),o=so||next?.opp||'giants',ys=Object.keys(VS).map(Number).sort((a,b)=>b-a).filter(y=>VS[y].vs[o]),y=ys.includes(sy)?sy:ys.find(y=>VS[y].vs[o].g>=5)||ys.reduce((a,b)=>VS[b].vs[o].g>(VS[a]?.vs[o].g||0)?b:a,0),v=VS[y]?.vs[o],nm=T(o)[2];
  p.append(pickBox('相手',TEAMS.slice(1).map(t=>[t[0],t[2]+(t[0]===next?.opp?'（次の相手）':'')]),o,x=>{so=x;seiseki()}));if(ys.length>1)p.append(chips(ys.map(x=>[x,x+'年']),y,x=>{sy=x;seiseki()}));
- p.append(chips([['打者','打者'],['投手','投手']],sk,x=>{sk=x;sq='';seiseki()}),el('h2','',`${nm}との相性`));
+ p.append(chips([['打者','打者'],['投手','投手']],sk,x=>{sk=x;sq='';seiseki()}),el('h2','',`${nm}に強い選手・弱い選手`));
  if(!v){p.append(el('p','empty','対戦成績はまだありません。'));return}
- p.append(el('p','note',`${y}年の公式戦${v.g}試合の成績です。${v.g<10?'試合が少ないので、参考くらいに見てください。':''}選手は、その年にいた球団で出しています。`));
+ p.append(tip('vs',`${y}年の公式戦${v.g}試合`,`${y}年の公式戦${v.g}試合の成績です。${v.g<10?'試合が少ないので、参考くらいに見てください。':''}選手は、その年にいた球団で出しています。`));
  const tm=ST?.teams||{},se=(t,k,n)=>ST?.year===y&&tm[t]?.[k].find(r=>r[0]===n),own=t=>t==='dragons'?v.us:v.them;
  if(o===next?.opp&&next.sp&&sk==='投手'){const f=(t,n)=>{if(!n)return null;const q=n.replace(/[\s　]/g,''),r=tm[t]?.p.find(r=>r[0]===q)||tm[t]?.p.find(r=>r[0].startsWith(q)),nn=r?.[0]||q,a=own(t).p[nn];return line(nn+(t==='dragons'?'（中日）':`（${nm}）`),r?seasonP(r):['1軍の成績なし'],r?r[8]:'-',a?`対${t==='dragons'?nm:'中日'} ${er(a[6],a[3])}（${a[0]}登板）`:`${y}年は対戦なし`)};p.append(block('予告先発（右は防御率）',null,[f('dragons',next.sp[0]),f(o,next.sp[1])].filter(Boolean)))}
  const c=el('div','cols');
@@ -625,7 +660,7 @@ function duel(p){
  DU??=makeDuel();
  const next=D.games.find(g=>!g.off&&g.d>=today()),o=so||next?.opp||'giants',nm=T(o)[2],us=da==='us',M=DU.m[o]?.[da],q=n=>n.replace(/[\s　]/g,'').replace(/髙/g,'高');
  p.append(pickBox('相手',TEAMS.slice(1).map(t=>[t[0],t[2]+(t[0]===next?.opp?'（次の相手）':'')]),o,x=>{so=x;dn=null;seiseki()}),chips([['us','中日が打つとき'],['them','中日が投げるとき']],da,x=>{da=x;dn=null;seiseki()}));
- if(!M){p.append(el('h2','',`${nm}との一対一`),el('p','empty',DU.ys.length?'対戦成績はまだありません。':'読み込めませんでした。時間をおいて開き直してください。'));return}
+ if(!M){p.append(el('h2','',`${nm}との対決`),el('p','empty',DU.ys.length?'対戦成績はまだありません。':'読み込めませんでした。時間をおいて開き直してください。'));return}
  const P={},B={};for(const[b,ps]of Object.entries(M))for(const[x,a]of Object.entries(ps)){P[x]=plus(P[x],a);B[b]=plus(B[b],a)}
  const by0=X=>Object.keys(X).sort((a,b)=>X[b][0]-X[a][0]),sp=o===next?.opp&&!next.score&&next.sp?.[us?1:0],hit=sp&&(by0(P).find(x=>q(x)===q(sp))||by0(P).find(x=>q(x).startsWith(q(sp)))),pt=us?nm:'中日',bt=us?'中日':nm;
  let c=dn;if(c==null||c&&!(c[0]==='p'?P:B)[c.slice(2)])c=hit?'p:'+hit:'';
@@ -650,14 +685,14 @@ function players(p){
  all.sort((a,b)=>dir*(val(a.r)-val(b.r))||(bat?b.r[2]-a.r[2]:b.r[6]-a.r[6]));
  const main=(rate?all.filter(x=>x.ok):lg?all.filter(x=>x.r[i]):all).slice(0,lg?30:99),rest=rate&&!lg?all.filter(x=>!x.ok).sort((a,b)=>bat?b.r[2]-a.r[2]:b.r[6]-a.r[6]):[];
  const row=({r,c},n)=>{const e=el('div','y'),w=el('div'),v=el('div','r',rate?r[8]:r[i]);w.append(el('b','',r[0]),metas([lg&&T(c)[2],...(bat?seasonB(r):seasonP(r))]));v.append(el('small','',rate?(bat?'OPS '+r[9]:s):(bat?'打率 ':'防御率 ')+r[8]));e.append(el('span','',n||''),w,v);const i=pid(c,r[0])||PX(c,r[0]);if(i){opn(e,()=>prof(i));w.firstChild.after(exTag(exOf(i,c)))}return e};
- p.append(el('p','note','選手を押すと、これまでの球団、過去3年の成績、タイトルが出ます。'),el('h2','',`${lg?lg+'・リーグ':T(t)[2]}の${sk}（${ST.year}年）`));
+ p.append(el('p','note','選手を押すと、くわしく出ます'),el('h2','',`${lg?lg+'・リーグ':T(t)[2]}の${sk}（${ST.year}年）`));
  if(rate)p.append(el('p','note',bat?'規定打席に届いた選手':'規定投球回に届いた投手'));
  p.append(...main.map(x=>row(x,1+main.filter(z=>dir*(val(z.r)-val(x.r))<0).length)));if(!main.length)p.append(el('p','note','まだいません。'));
  if(rest.length)p.append(el('h3','',bat?'規定打席に届いていない選手（打席の多い順）':'規定投球回に届いていない投手（投球回の多い順）'),...rest.map(x=>row(x)))}
 function seiseki(){
- const p=$('p-seiseki');p.replaceChildren(chips([['vs','相性'],['duel','一対一'],['all','選手の成績']],sv,x=>{sv=x;seiseki()}));
+ const p=$('p-seiseki');p.replaceChildren(chips([['vs','相手に強い選手'],['duel','投手と打者の対決'],['all','全員の成績']],sv,x=>{sv=x;seiseki()}));
  if(!ST){p.append(el('p','empty',got?'成績を読み込めませんでした。時間をおいて開き直してください。':'読み込み中…'));return}
- ({vs:versus,duel,all:players})[sv](p);p.append(by([`${hm(ST.at)}に確認。相性と一対一は、NPB公式の試合ごとの記録を足して計算しています。`,site(`https://npb.jp/bis/${ST.year}/stats/`,'NPB公式の成績')]))}
+ ({vs:versus,duel,all:players})[sv](p);p.append(by([`${hm(ST.at)}に確認。相手に強い選手と、投手と打者の対決は、NPB公式の試合ごとの記録を足して計算しています。`,site(`https://npb.jp/bis/${ST.year}/stats/`,'NPB公式の成績')]))}
 // ---- ゲーム（ホームラン競争） ----
 // 世界の座標はメートル（x=右, y=高さ, z=奥）。打つ所から見た絵にして描く。eは打ったタイミングのずれ（ミリ秒、マイナスが早い）
 // 3アウト勝負の計算。画面とは別。守備: [角度, 本塁からの距離, 名前]
@@ -888,10 +923,10 @@ function mkGame(p){
  return{rank(){if(!p.hidden)share();const b=S.k==='title'||S.k==='over';if(b)ui()},wake(){share();if(S.k==='title')ui();size();if(S.k!=='title')loop()}}}
 function panes(){
  mood();
- document.body.classList.toggle('news',tab==='news');document.body.classList.toggle('sub',!!tab&&tab!=='news');for(const x of TABS)if(x[2]!=='news')$('p-'+x[2]).hidden=x[0]!==tab;
+ document.body.classList.toggle('news',tab==='news');document.body.classList.toggle('sub',!!hv||!!tab&&tab!=='news');for(const x of TABS)if(x[2]!=='news')$('p-'+x[2]).hidden=x[0]!==tab;
  const dt=DATA.some(x=>x[0]===tab);if(!$('tabs').firstChild)for(const[v,t,d]of NAV){const b=el('button'),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),q=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');q.setAttribute('d',d);s.append(q);b.append(s,t);b.dataset.v=v;b.onclick=()=>go2(v);$('tabs').append(b)}
  for(const b of $('tabs').children)b.dataset.v===(dt?'seiseki':tab)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
- if(shown!==tab){$('seg').replaceChildren(...(dt?DATA.map(([v,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',v===tab);b.onclick=()=>go2(v);return b}):[]));if(shown!=null){const m=document.querySelector('main');m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}shown=tab}
+ if(shown!==tab+hv){$('seg').replaceChildren(...(dt?DATA.map(([v,t])=>{const b=el('button','',t);b.setAttribute('aria-pressed',v===tab);b.onclick=()=>go2(v);return b}):[]));if(shown!=null){const m=document.querySelector('main');m.classList.remove('in');void m.offsetWidth;m.classList.add('in')}shown=tab+hv}
  if(tab!=='news'){hero();({'':nittei,sansen,seiseki,kouji,nenpo,game})[tab]()}}
 addEventListener('visibilitychange',()=>{if(!document.hidden&&got&&tab!=='news'&&!document.body.classList.contains('reading')){panes();if(Date.now()-factAt>18e4)facts()}});
 let factAt=0;async function facts(){factAt=Date.now();const j=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),vj=j('visits.json').then(v=>{if(v&&!vlive)vis=vset(v.rows||[]);if(v&&!mlive)mem=mset(v.members||[])}),tk=Promise.all([j('ticket.json').then(v=>{if(v)TK=v}),j('tv.json').then(v=>{if(v&&Array.isArray(v.items))TV=v})]),lu=Promise.all([j('lineup.json'),j('players.json'),j('history.json')]).then(([a,b,c])=>{if(b)PL=b;if(c?.p)HI=c;if(a&&b)LU=a}),sp=j('stats.json').then(async s=>{const ys=s?[s.year,s.year-1].filter(y=>y>2025):[],v=await Promise.all(ys.map(y=>j(`vs-${y}.json`)));return[s,ys.map((y,i)=>[y,v[i]]).filter(x=>x[1])]}),[d,y]=await Promise.all([j('data.json'),j('salary.json')]);await tk;if(d)D=d;if(y)Y=y;mood();if(tab!=='news'&&tab!=='seiseki')panes();const[s,v]=await sp;await vj;await lu;if(s)ST=s;VS=Object.fromEntries(v);DU=null;got=true;mood();if(tab!=='news')panes()}
@@ -970,7 +1005,7 @@ async function prep(){
  await Promise.all([work(),work()]);prepping=false}
 function route(){
  const k=location.hash.slice(1),i=loaded&&find(k),was=cur;
- if(TABS.some(t=>t[0]===k)&&k!==tab){tab=k;paint();panes();draw()}
+ if(TABS.some(t=>t[0]===k)||VIEWS[k]){const nh=VIEWS[k]?k:'',nt=nh?'':k,bk=hv&&!nh&&!nt;if(nt!==tab||nh!==hv){tab=nt;hv=nh;paint();panes();draw();scrollTo(0,bk?hpos:0)}}
  if(!i){cur='';$('view').hidden=true;document.body.classList.remove('reading');if(was){draw(true);scrollTo(0,pos)}return}
  if(k===was)return;if(!was)pos=scrollY;cur=k;document.body.classList.add('reading');
  const v=$('view'),h=el('h2','',name(i)),act=el('div','act'),back=el('button','','← 一覧に戻る'),sv=el('button'),nav=el('div','nav');
@@ -1021,7 +1056,7 @@ async function update(){
  if(tm!==team&&$('msg').className!=='err')say(stamp());
  busy=false;$('go').disabled=false;$('go').textContent='最新ニュースを取得';draw();prep()}
 async function boot(){
- {const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h}panes();facts();
+ {const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))tab=h;else if(VIEWS[h])hv=h}panes();facts();
  $('auto').checked=ls.get('auto')!=='0';$('auto').onchange=()=>ls.set('auto',$('auto').checked?'1':'0');
  $('q').oninput=()=>draw();$('pre').checked=ls.get('pre')!=='0';$('pre').onchange=()=>{ls.set('pre',$('pre').checked?'1':'0');prep()};$('go').onclick=update;
  for(const g of['セ','パ']){const o=el('optgroup');o.label=g+'・リーグ';for(const t of TEAMS)if(t[4]===g){const x=el('option','',t[1]);x.value=t[0];o.append(x)}$('team').append(o)}$('team').onchange=()=>setTeam($('team').value);paint();draw();
