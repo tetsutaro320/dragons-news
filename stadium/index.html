@@ -62,6 +62,11 @@ body.rot{left:100%;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-are
 .low .chars{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
 .low .chars button{border-width:2px}
 .low .chars canvas{max-width:74px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cols>div{display:grid;gap:12px;align-content:start}
+.narrow:not(.low) .cols{grid-template-columns:minmax(0,1fr)}
+.low.narrow .cols{gap:14px}.low.narrow #onote{display:none}.low.narrow #keys10{grid-template-columns:repeat(4,minmax(0,1fr))}.low.narrow #keys10 button{font-size:17px;padding:2px}.low.narrow #online .row{gap:6px}.low.narrow #online #code{width:4.2em;padding:4px;letter-spacing:.05em}.low.narrow #online .row button{padding:8px 11px}
+#keys10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#keys10 button{font-size:20px;padding:4px}
+.low #online .sheet{width:min(100%,800px)}.low #online #code{width:4.6em;font-size:22px;padding:6px}.low #online .cols>div{gap:9px}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="ゲーム画面"></canvas>
 <div id="bar"><button id="snd" aria-pressed="true">音 オン</button><button id="pause" hidden>メニュー</button></div>
@@ -82,12 +87,12 @@ body.rot{left:100%;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-are
 <div class="row"><button class="go" id="bStart">対戦スタート</button><button data-home>もどる</button></div></div></section>
 
 <section class="scr" id="online" hidden><div class="sheet"><h2>友達と対戦</h2>
-<div class="row"><b>名前</b><input id="nick" maxlength="8" autocomplete="off" placeholder="8文字まで" style="flex:1"></div>
-<div class="row"><button class="go" id="bMake">部屋をつくる</button></div>
-<div class="row"><label for="code"><b>部屋番号</b></label><input id="code" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"><button id="bJoin">入る</button></div>
+<div class="cols"><div><div class="row"><label for="nick"><b>名前</b></label><input id="nick" maxlength="8" autocomplete="off" enterkeyhint="done" placeholder="8文字まで" style="flex:1"></div>
+<div class="row"><button class="go" id="bMake">部屋をつくる</button><button data-home>もどる</button></div>
 <p id="msg" role="status"></p>
-<p>部屋をつくると番号が出ます。友達が同じ番号を入れると、最大4人で戦えます。</p>
-<div class="row"><button data-home>もどる</button></div></div></section>
+<p id="onote">部屋をつくると番号が出ます。友達が同じ番号を入れると、最大4人で戦えます。</p></div>
+<div><div class="row"><label for="code"><b>部屋番号</b></label><input id="code" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"><button id="bJoin">入る</button></div>
+<div id="keys10" hidden></div></div></div></div></section>
 
 <section class="scr" id="lobby" hidden><div class="sheet"><div class="who"><h2>部屋番号</h2><span class="big" id="lcode"></span></div>
 <ul id="plist"></ul><div id="lpick"></div>

@@ -274,8 +274,8 @@ function makeBg(){ // ballpark at dusk
  c.save();c.beginPath();c.moveTo(0,745);c.quadraticCurveTo(800,885,1600,745);c.lineTo(1600,1000);c.lineTo(0,1000);c.clip();for(let i=-1;i<13;i++){c.fillStyle=i%2?'#4fa558':'#5cb565';c.beginPath();c.moveTo(500+i*60,700);c.lineTo(560+i*60,700);c.lineTo(i*170-100,1000);c.lineTo(i*170-270,1000);c.fill()}c.restore();
  return b}
 let rot=false,scr='title';
-// phones held upright get the game turned sideways; the text-entry screen stays upright for the keyboard
-function resize(){const iw=innerWidth,ih=innerHeight,B=document.body;rot=touch&&ih>iw&&scr!=='online';D=Math.min(2,devicePixelRatio||1);W=rot?ih:iw;H=rot?iw:ih;
+// 縦に持ったスマホでは、どの画面も横向きにする。文字を打つ間はキーボードで窓の高さが変わるので、向きを決め直さない
+function resize(){const iw=innerWidth,ih=innerHeight,B=document.body;if(document.activeElement===$('nick')&&touch)return;rot=touch&&ih>iw;D=Math.min(2,devicePixelRatio||1);W=rot?ih:iw;H=rot?iw:ih;
  B.classList.toggle('rot',rot);B.classList.toggle('low',H<500&&W>H);B.classList.toggle('narrow',W<600);B.style.width=W+'px';B.style.height=H+'px';cv.width=W*D;cv.height=H*D}
 addEventListener('resize',resize);resize();BG=makeBg();
 
@@ -488,6 +488,9 @@ $('bHome').onclick=()=>{if(net)leave();else home()};
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=home);
 $('bMake').onclick=()=>enter(String(1000+rnd(9000)),true);
 $('bJoin').onclick=()=>{const c=$('code').value.normalize('NFKC').trim();if(!/^\d{4}$/.test(c))return err('4けたの番号を入れてください。');enter(c,false)};
+if(touch){const k=$('keys10'),c=$('code');k.hidden=false;c.readOnly=true;c.inputMode='none';k.append(...['1','2','3','4','5','6','7','8','9','消す','0'].map(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{c.value=t==='消す'?c.value.slice(0,-1):(c.value+t).slice(0,4)};return b}));
+ $('nick').onblur=()=>setTimeout(()=>{scrollTo(0,0);resize()},250)}
+$('nick').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()};
 $('code').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('bJoin').click()};
 $('bGo').onclick=()=>{if(!net||net.peers.length<2)return;net.room.presence({m:{id:Date.now().toString(36)+rnd(999),s:opt.stage,k:opt.stock,p:net.peers.map(p=>({p:p.peer,c:int(p.presence.c,0,NC-1),n:nm(p.presence.n)}))}}).catch(()=>{})};
 const invite=()=>{const c=net?.code;if(!c)return;const url=location.origin+location.pathname+'?openExternalBrowser=1#'+c,text=`「ぶっとびスタジアム」で対戦しよう！部屋番号は ${c}`;
