@@ -322,12 +322,18 @@ function kouji(){
  $('p-kouji').replaceChildren(chips(['すべて',...Object.keys(G)].map(x=>[x,x]),mk,v=>{mk=v;kouji()}),el('p','note','ドラゴンズの選手の公示です。シーズン中は、試合のある日の17時30分すぎ（デーゲームは試合開始の30分前ごろ）に取り込みます。'),...[...ds].map(([d,a])=>{const s=el('section','day'),w=el('div');w.append(...a.map(move));s.append(el('h3','',day(d)),w);return s}));
  if(!ms.length)$('p-kouji').append(el('p','empty',got?'当てはまる公示はありません。':'読み込み中…'));
  $('p-kouji').append(by(['「保留されない選手」には、そのあと契約し直した選手もいます。',D.at?`${hm(D.at)}に確認`:'',site('https://npb.jp/announcement/','NPB公式の公示')]))}
+// 他球団は salary-npb.json: {season, asof, src, teams:{球団id:[[名前, 守備, 年俸, 前の年]]}}。押したときに読む
+let YN=null,yo=TEAMS.some((t,i)=>i&&t[0]===ls.get('yo'))?ls.get('yo'):'giants',yp='全員',ynS='';const POS=['全員','投手','捕手','内野手','外野手'];
+async function loadYN(){if(ynS==='wait'||YN)return;ynS='wait';try{const r=await fetch('salary-npb.json',{cache:'no-cache'});if(!r.ok)throw 0;const v=await r.json();if(!v?.teams)throw 0;YN=v;ynS=''}catch{ynS='err'}if(tab==='nenpo')nenpo()}
 function nenpo(){
- const rs=Y.rows.filter(x=>yk==='全員'||x.pos===yk),a=rs.filter(x=>x.y!=null),z=rs.filter(x=>x.y==null),row=(x,n)=>{const r=el('div','y'),w=el('div'),v=el('div','r',x.y==null?'未発表':yen(x.y)),d=x.prev==null||x.y==null?null:x.y-x.prev;
-  w.append(el('b','',x.name),el('span','ps',[x.pos,x.tag].filter(Boolean).join('　')));{const q=n=>n.replace(/髙/g,'高'),k=x.pos==='投手'?'p':'b',c=ST?.teams.dragons[k].find(r=>q(r[0])===q(x.name));if(c)w.append(metas(k==='b'?['打率 '+c[8],c[5]+'本',c[6]+'打点']:['防御率 '+c[8],`${c[2]}勝${c[3]}敗`,c[4]&&c[4]+'セーブ']))}if(d!=null)v.append(el('small',d>0?'up':d<0?'down':'',d?(d>0?'↑ ':'↓ ')+yen(Math.abs(d)):'変わらず'));r.append(el('span','',n),w,v);return r};
- $('p-nenpo').replaceChildren(chips(['全員','投手','捕手','内野手','外野手'].map(x=>[x,x]),yk,v=>{yk=v;nenpo()}),el('h2','',Y.season?`${Y.season}年の年俸`:'年俸'),el('p','note',`報道などによる推定額です。矢印は前の年との差、名前の下は${ST?ST.year+'年の':''}1軍の成績です。`),...a.map(x=>row(x,1+a.filter(q=>q.y>x.y).length)),...z.map(x=>row(x,'')));
- if(!rs.length)$('p-nenpo').append(el('p','empty',got?'年俸を読み込めませんでした。':'読み込み中…'));
- if(Y.asof)$('p-nenpo').append(by([`${day(Y.asof)}時点の一覧をもとにしています。`,...Y.src.map(s=>site(s.url,s.title))]))}
+ const o=yk==='他球団',p=$('p-nenpo'),S=o?YN||{}:Y,top=[chips([...POS,'他球団'].map(x=>[x,x]),yk,v=>{yk=v;if(v==='他球団'&&!YN){ynS='';loadYN()}nenpo()})];
+ if(o)top.push(pickBox('球団',[...TEAMS.slice(1).map(t=>[t[0],t[1]]),['all','11球団の高い順（50人）']],yo,v=>{yo=v;ls.set('yo',v);nenpo()}),chips(POS.map(x=>[x,x]),yp,v=>{yp=v;nenpo()}));
+ const obj=(t,r)=>({name:r[0],pos:r[1]||'',y:r[2],prev:r[3],c:t}),src=!o?Y.rows.map(x=>({...x,c:'dragons'})):!YN?[]:yo==='all'?Object.entries(YN.teams).flatMap(([t,L])=>L.map(r=>obj(t,r))):(YN.teams[yo]||[]).map(r=>obj(yo,r)),k=o?yp:yk,all=o&&yo==='all';
+ const rs=src.filter(x=>k==='全員'||x.pos===k),a=rs.filter(x=>x.y!=null).sort((x,y)=>y.y-x.y).slice(0,all?50:999),z=all?[]:rs.filter(x=>x.y==null),row=(x,n)=>{const r=el('div','y'),w=el('div'),v=el('div','r',x.y==null?'未発表':yen(x.y)),d=x.prev==null||x.y==null?null:x.y-x.prev;
+  w.append(el('b','',x.name),el('span','ps',[all&&T(x.c)[2],x.pos,x.tag].filter(Boolean).join('　')));{const q=n=>n.replace(/[\s　・]/g,'').replace(/髙/g,'高').replace(/﨑/g,'崎').replace(/會/g,'会').replace(/澤/g,'沢'),k=x.pos==='投手'?'p':'b',L=t=>ST?.teams[t]?.[k].find(r=>q(r[0])===q(x.name)),c=L(x.c)||(o&&x.name.length>3&&!/^[ァ-ー]+$/.test(x.name)?TEAMS.map(t=>L(t[0])).find(Boolean):null);if(c)w.append(metas(k==='b'?['打率 '+c[8],c[5]+'本',c[6]+'打点']:['防御率 '+c[8],`${c[2]}勝${c[3]}敗`,c[4]&&c[4]+'セーブ']))}if(d!=null)v.append(el('small',d>0?'up':d<0?'down':'',d?(d>0?'↑ ':'↓ ')+yen(Math.abs(d)):'変わらず'));r.append(el('span','',n),w,v);return r};
+ p.replaceChildren(...top,el('h2','',(o?(all?'11球団':T(yo)[2])+' ':'')+(S.season?`${S.season}年の年俸`:'年俸')),el('p','note',`報道などによる推定額です。矢印は前の年との差、名前の下は${ST?ST.year+'年の':''}1軍の成績です。${o?'金額が報道された選手だけなので、契約がまだの選手や外国人選手の多くは載っていません。':''}`),...a.map(x=>row(x,1+a.filter(q=>q.y>x.y).length)),...z.map(x=>row(x,'')));
+ if(!rs.length)p.append(el('p','empty',o?ynS==='wait'?'読み込み中…':ynS==='err'?'年俸を読み込めませんでした。もう一度「他球団」を押してください。':'この守備の選手は、まだ見つかっていません。':got?'年俸を読み込めませんでした。':'読み込み中…'));
+ if(S.asof)p.append(by([`${day(S.asof)}時点の一覧をもとにしています。`,...S.src.map(s=>site(s.url,s.title))]))}
 // ---- 参戦（だれが球場に行った日に勝つか） ----
 // 1人1試合で1文書: visits/2027-05-16_0 = {d, n}。勝ち負けは試合結果から出すので、保存しない
 // 足した人は members/<n> = {n, name}。最初の4人は 0〜3
