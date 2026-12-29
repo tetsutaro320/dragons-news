@@ -67,6 +67,8 @@ body.rot{left:100%;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-are
 .low.narrow .cols{gap:14px}.low.narrow #onote{display:none}.low.narrow #keys10{grid-template-columns:repeat(4,minmax(0,1fr))}.low.narrow #keys10 button{font-size:17px;padding:2px}.low.narrow #online .row{gap:6px}.low.narrow #online #code{width:4.2em;padding:4px;letter-spacing:.05em}.low.narrow #online .row button{padding:8px 11px}
 #keys10{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#keys10 button{font-size:20px;padding:4px}
 .low #online .sheet{width:min(100%,800px)}.low #online #code{width:4.6em;font-size:22px;padding:6px}.low #online .cols>div{gap:9px}
+#pad #ult{width:78px;height:78px;background:#ffe066;color:#a81f0c;font-size:17px;border-color:#a81f0c;box-shadow:0 0 0 6px #ff5a3699,0 0 26px 8px #ffe066}
+@media(prefers-reduced-motion:no-preference){#pad #ult{animation:glow .5s ease-in-out infinite alternate}@keyframes glow{to{transform:scale(1.09)}}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="ゲーム画面"></canvas>
 <div id="bar"><button id="snd" aria-pressed="true">音 オン</button><button id="pause" hidden>メニュー</button></div>
@@ -74,7 +76,8 @@ body.rot{left:100%;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-are
 <button data-k="a" style="right:calc(92px + var(--r));bottom:calc(22px + var(--b));background:#dd3a24;color:#fff">攻撃</button>
 <button data-k="j" style="right:calc(14px + var(--r));bottom:calc(42px + var(--b));background:#ffc62b">ジャンプ</button>
 <button data-k="s" style="right:calc(92px + var(--r));bottom:calc(100px + var(--b));background:#2a78c8;color:#fff">必殺</button>
-<button data-k="g" style="right:calc(14px + var(--r));bottom:calc(120px + var(--b))">ガード</button></div>
+<button data-k="g" style="right:calc(14px + var(--r));bottom:calc(120px + var(--b))">ガード</button>
+<button data-k="x" id="ult" hidden style="right:calc(172px + var(--r));bottom:calc(58px + var(--b))">超必殺</button></div>
 
 <section class="scr" id="title"><h1>ぶっとび<br>スタジアム</h1>
 <nav><button class="go" id="bOnline">友達とオンライン対戦</button><button id="bSolo">ひとりで遊ぶ（CPU戦）</button><button id="bLocal">同じ画面でふたり対戦</button><button id="bHow">遊び方</button><a class="btn" href="../#game">アプリにもどる</a></nav></section>
@@ -103,7 +106,7 @@ body.rot{left:100%;transform-origin:0 0;transform:rotate(90deg);--l:env(safe-are
 <section class="scr" id="how" hidden><div class="sheet"><h2>遊び方</h2>
 <p>攻撃を当てるとダメージ％がたまり、たまるほど遠くへ飛びます。相手を画面の外か、ボールの海へ落とせば残り数が1つ減ります。最後まで残ったら勝ち。選手の性能は、成績をもとにした遊び用のものです。非公式のゲームです。</p>
 <dl id="keys"></dl>
-<dl><dt>強攻撃</dt><dd>地上で方向＋攻撃でメガホンをふる。押しっぱなしでためると強くなる</dd><dt>空中攻撃</dt><dd>ジャンプ中に方向＋攻撃。下は相手をたたき落とす</dd><dt>必殺技</dt><dd>必殺だけ／横／上／下で4種類。上＋必殺は復帰に使える</dd><dt>復帰</dt><dd>2段ジャンプと上必殺で戻り、足場のふちにつかまる</dd><dt>回避</dt><dd>ガード中に横で転がる。空中でガードを押すと空中回避</dd><dt>すりぬけ</dt><dd>うすい足場の上で下を押すと降りる</dd></dl>
+<dl><dt>強攻撃</dt><dd>地上で方向＋攻撃でメガホンをふる。押しっぱなしでためると強くなる</dd><dt>空中攻撃</dt><dd>ジャンプ中に方向＋攻撃。下は相手をたたき落とす</dd><dt>必殺技</dt><dd>必殺だけ／横／上／下で4種類。上＋必殺は復帰に使える</dd><dt>超必殺技</dt><dd>攻撃を当てたり受けたりするとMPがたまる。満タンで「超必殺」を押すと、カットインのあとに選手ごとの大技が出る</dd><dt>復帰</dt><dd>2段ジャンプと上必殺で戻り、足場のふちにつかまる</dd><dt>回避</dt><dd>ガード中に横で転がる。空中でガードを押すと空中回避</dd><dt>すりぬけ</dt><dd>うすい足場の上で下を押すと降りる</dd></dl>
 <button data-home>もどる</button></div></section>
 
 <section class="scr" id="paused" hidden><div class="sheet" style="width:min(100%,360px)"><h2>メニュー</h2><button class="go" id="bResume">つづける</button><button id="bQuit">対戦をやめる</button></div></section>
