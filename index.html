@@ -397,8 +397,13 @@ function ten(){
  const a=p.us-p.them,b=L.us-L.them,hrs=Object.keys(hr).filter(i=>hr[i]>(p.hr?.[i]||0)&&PL?.p[i]),ids=hrs.filter(i=>PL.p[i].t==='dragons'),k=L.end===1&&g.home&&a<=0&&b>0?'サヨナラ':a<0?b>0?'逆転':b?'反撃':'同点':b<0?'反撃':b===0?'得点':a?'追加点':p.us||p.them?'勝ち越し':'先制';
  if(L.us===p.us){const x=hrs.filter(i=>PL.p[i].t===g.opp);return doyon({n:L.them-p.them,k:L.end===1&&!g.home&&a>=0&&b<0&&L.in[0].length>8?'サヨナラ負け…':a>0?b<0?'逆転された…':b?'失点…':'追いつかれた…':a<0?'また取られた…':p.us||p.them?'勝ち越された…':'先制された…',hr:x.length?PL.p[x[0]].n.split(/[ 　]/)[0]+(x.length>1?'ほか':''):'',us:L.us,them:L.them,st:L.st,o:opp(g),gap,end:L.end===1})}
  tenPlay({n:L.us-p.us,k,hr:ids.map(i=>PL?.p[i]?.n).filter(Boolean),ids,us:L.us,them:L.them,st:L.st,o:opp(g),gap})}
-// だれが、いつ開いたか（友達用ページだけ）。1人1日1回だけ、暗号にして残す（kiroku.js）。画面には出さない。名前を選んでいない人は、まとめて1つ
-let opT=0;async function opLog(){if(!window.KIROKU||!canW||!db||document.hidden)return;const u=mine(),n=u?u.n:'x',k=today()+'_'+n;if(ls.get('op')===k||Date.now()-opT<6e4)return;opT=Date.now();try{await db.doc('opens/'+n).set({at:Date.now()});ls.set('op',k);opT=0}catch{}}
+// だれが、いつ開いたか（友達用ページだけ）。暗号にして残す（kiroku.js）。画面には出さない。名前を選んでいない人は、まとめて1つ
+// 開くたび（1分以上はなれて戻ったときも）に足す。このスマホの分をここに覚えておき、まとめて送る
+let opT=0,opFor=null,opAdd=null,opHid=0;const opD=()=>{let d=ls.get('opd');if(!/^\w\w$/.test(d||'')){d=(Math.random()*1296|0).toString(36).padStart(2,'0');ls.set('opd',d)}return d};
+async function opLog(){if(!window.KIROKU||!canW||!db||document.hidden)return;const u=mine(),n=String(u?u.n:'x'),t=Date.now(),m=Math.floor(t/6e4);if(opFor===n||t-opT<2e4)return;opT=t;
+ let L={};try{L=JSON.parse(ls.get('opl'))||{}}catch{}const a=(Array.isArray(L[n])?L[n]:[]).filter(x=>m-x<4320);if(opAdd!==n){opAdd=n;if(!a.length||m-a.at(-1)>0)a.push(m)}L[n]=a.slice(-28);ls.set('opl',JSON.stringify(L));
+ const was=opHid;try{await db.doc('opens/'+n).set({at:t,t:L[n].map(x=>x.toString(36)).join('.'),d:opD()});if(was===opHid)opFor=n;opT=0}catch{}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)opHid=Date.now();else if(opHid&&Date.now()-opHid>6e4){opFor=opAdd=null;opLog()}});
 // お正月おみくじ。1月1日〜3日だけ、ホームに出る。1人1年1回。友達用ページでは kuji/<人> = {n, y, r:運勢, p:ラッキー選手} に残して、みんなの結果を見せる。?kuji=1〜5 で見本（記録しない）、0は引く前から
 const KJT=(()=>{const v=new URLSearchParams(location.search).get('kuji');return/^[0-5]$/.test(v||'')?+v:null})();
 const KJR=[['竜吉','大吉より上の、特別な当たり！',10],['大吉','今年は最高の1年！',30],['中吉','いいことが、つぎつぎ来る！',25],['吉','楽しい1年になる！',20],['小吉','小さな幸せが、たくさん来る！',15]],
